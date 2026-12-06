@@ -1,0 +1,410 @@
+"""収集 → 台本 → 自動ゲート → 動画生成 → アップロード を1本分まわす。"""
+from __future__ import annotations
+
+import copy
+import math
+import json
+import logging
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import attention, gates
+from . import topics as tp
+from .config import DISCLAIMER, Settings, find_font
+from .ledger import Ledger
+from .llm import GeminiLLM, OfflineLLM
+from .models import GateResult, NewsItem, Reaction, RunRecord, Script
+from .audio import bgm_tempo, mix
+from .render import assemble, build_segments, probe_duration
+from .charts import Series, chart_asset, choose_series, render_chart
+from .visuals import Asset, generated_visual, logo_search, name_card, pick_assets, portrait_search
+from .sources import gdelt
+from .sources import news as news_src
+from .sources import reactions as rx
+from .tts import VoiceVox
+from .upload import access_token, build_metadata, upload
+
+log = logging.getLogger(__name__)
+JST = timezone(timedelta(hours=9))
+MAX_SECONDS = 90.0  # 横型の通常動画なので約1分〜1分半まで
+
+
+# ---------- 収集 ----------
+
+def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Bluesky | None) -> list[Reaction]:
+    since = datetime.fromisoformat(news.published_at) - timedelta(hours=6)
+    since_iso = since.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out: list[Reaction] = []
+
+    def safe(fn, *a):
+        try:
+            return fn(*a)
+        except Exception as exc:  # 1つのソースが落ちても続ける
+            log.warning("reaction source failed: %s", exc)
+            return []
+
+    if bsky and bsky.ready:
+        out += safe(bsky.search, queries.get("en_query", ""), "en", since_iso, "overseas")
+        out += safe(bsky.search, queries.get("ja_query", ""), "ja", since_iso, "jp")
+    if s.enable_hackernews:
+        out += safe(rx.hackernews, queries.get("en_query", ""), int(since.timestamp()))
+    if s.enable_hatena:
+        out += safe(rx.hatena, news.url)
+    return rx.dedupe(out)
+
+
+def enough_for(news: NewsItem, cands: list[Reaction], n: int) -> bool:
+    jp = sum(r.side == "jp" for r in cands)
+    ov = sum(r.side == "overseas" for r in cands)
+    return jp >= n or ov >= n  # 片側だけでも作る（足りない側は入れない）
+
+
+# ---------- 台本 ----------
+
+def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, topic: dict | None = None) -> Script:
+    by_id = {r.id: r for r in cands}
+    chosen: list[Reaction] = []
+    for item in raw.get("reactions", []):
+        base = by_id.get(item.get("id"))
+        if base is None:
+            continue  # LLMが候補にないIDを作った場合は捨てる
+        r = copy.deepcopy(base)
+        r.translation_ja = "" if r.lang == "ja" else (item.get("translation_ja") or "").strip()
+        r.stance = item.get("stance", "")
+        r.context_ok = bool(item.get("context_ok", False))
+        shown = r.translation_ja or r.text
+        # 強調語は画面の文に実際に含まれる語だけ（引用文は変えない）
+        r.highlights = [h for h in (item.get("highlights") or []) if isinstance(h, str) and h and h in shown][:3]
+        if r.context_ok:
+            chosen.append(r)
+    per_side = {"jp": [], "overseas": []}
+    for r in chosen:
+        if len(per_side[r.side]) < s.max_reactions_per_side:
+            per_side[r.side].append(r)
+    # 件数が足りない側は入れない（片側だけの回にする）
+    for side in ("jp", "overseas"):
+        if len(per_side[side]) < s.min_reactions_per_side:
+            per_side[side] = []
+    reactions = per_side["jp"] + per_side["overseas"]
+    kf = raw.get("key_figure")
+    return Script(
+        hook=(raw.get("hook") or "").strip(),
+        news_points=[p.strip() for p in raw.get("news_points", []) if p and p.strip()],
+        key_figure=kf if isinstance(kf, dict) and kf.get("value") else None,
+        reactions=reactions,
+        summary_line=(raw.get("summary_line") or "").strip(),
+        title=(raw.get("title") or "").strip(),
+        confidence=float(raw.get("confidence") or 0),
+        usable=bool(raw.get("usable", False)),
+        skip_reason=raw.get("skip_reason", ""),
+        # 左上の◆ラベルはジャンル名（決まらないときだけ LLM の短いラベル）
+        category=((topic or {}).get("label") or raw.get("category") or "").strip()[:8],
+        impact=(raw.get("impact") or "").strip(),
+    )
+
+
+def verified_people(raw: dict, news: NewsItem) -> list[dict]:
+    """LLMが挙げた人物のうち、出典の本文に名前（英語の姓、または日本語名）が実際に出てくる人だけ。
+
+    「今の総裁は誰か」をAIの記憶に頼らず、発表文に書かれている人に限ることで、前任者の写真を使う事故を防ぐ。
+    """
+    text = news.source_text()
+    low = text.lower()
+    out = []
+    for p in raw.get("people") or []:
+        if not isinstance(p, dict):
+            continue
+        en = (p.get("name_en") or "").strip()
+        ja = (p.get("name_ja") or "").strip()
+        if (en and en.split()[-1].lower() in low and len(en.split()[-1]) > 2) or (ja and ja in text):
+            out.append(p)
+    return out
+
+
+def choose_assets(news: NewsItem, script: Script, raw: dict, workdir: Path, font: str, offline: bool) -> list[Asset]:
+    """ニュースの話題ごとに画像を選ぶ（要点の数＋反応パート用に最大3枚）。"""
+    kf = script.key_figure or {}
+
+    def fallback(i: int) -> Asset:
+        heads = [script.hook] + script.news_points + [script.summary_line]
+        return generated_visual(workdir, f"visual_{i}", heads[0] if i == 0 else "", kf.get("label", "") if i == 0 else "",
+                                kf.get("value", "") if i == 0 else "", font, f"{news.id}-{i}",
+                                badge=kf.get("change", "") if i == 0 else "")
+
+    want = min(3, max(2, len(script.news_points) + 1))
+    if offline:
+        return [fallback(i) for i in range(want)]
+    queries = [q for q in raw.get("visual_queries", []) if isinstance(q, str) and q.strip()][:4]
+    assets: list[Asset] = []
+    # ニュースの中心人物（出典に名前が出てくる人だけ）の写真を最初に使う
+    for person in verified_people(raw, news)[:1]:
+        try:
+            pic = portrait_search(person["name_en"], workdir)
+        except Exception as exc:
+            log.warning("portrait search failed: %s", exc)
+            pic = None
+        if pic:
+            assets.append(pic)
+    for a in pick_assets(queries, workdir, want - len(assets), fallback) if len(assets) < want else []:
+        if a.kind != "generated" or not assets:
+            assets.append(a)
+    # 足りない分は自作の図（数値ボード）で補う
+    i = len(assets)
+    while len(assets) < want:
+        assets.append(fallback(i))
+        i += 1
+    return assets
+
+
+def choose_chart(raw: dict, news: NewsItem, workdir: Path, font: str, offline: bool,
+                 topic: dict | None = None) -> Asset | None:
+    """ニュースに関係する実データのグラフ（FRED）。オフラインではサンプル用の架空データを使う。"""
+    if offline:
+        smp = raw.get("chart_sample")
+        if not smp:
+            return None
+        ser = Series("SAMPLE", smp["title"], smp.get("unit", ""), "架空のサンプルデータ", "CC0")
+        path = render_chart([tuple(p) for p in smp["points"]], ser, font, workdir / "chart_sample.png")
+        return Asset(path=str(path), kind="chart", title=ser.title, source_url="https://example.com/sample-data",
+                     author="架空のサンプルデータ", license="CC0")
+    # LLM の選択 → ジャンルの既定グラフ → キーワード の順
+    key = choose_series(raw.get("chart_series") or (topic or {}).get("chart"), news.source_text(), news.region)
+    return chart_asset(key, workdir, font) if key else None
+
+
+def choose_logo(raw: dict, workdir: Path, font: str, offline: bool) -> Asset | None:
+    """特定の企業のニュースなら、その企業のロゴ（無ければ社名カード）を右上に出す。"""
+    co = raw.get("company") or {}
+    if not isinstance(co, dict) or not (co.get("name_ja") or co.get("name_en")):
+        return None
+    if not offline:
+        try:
+            found = logo_search(co.get("name_en", ""), workdir)
+            if found:
+                return found
+        except Exception as exc:
+            log.warning("logo search failed: %s", exc)
+    return name_card(workdir, co.get("name_ja") or co.get("name_en"), font)
+
+
+def build_description(news: NewsItem, script: Script, credit: str, assets: list[Asset] | None = None) -> str:
+    lines = [script.summary_line, *([script.impact] if getattr(script, "impact", "") else []), "", "■ニュースの出典", f"{news.source_name}: {news.url}", "",
+             "■紹介した反応（引用元）"]
+    for i, r in enumerate(script.reactions, 1):
+        side = "日本" if r.side == "jp" else "海外"
+        lines.append(f"{i}. [{side}] {r.url}")
+    lines += [
+        "",
+        "■この動画について",
+        "ニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。"
+        "反応は公開投稿から短く引用し、翻訳には原文を併記しています。"
+        "引用の削除をご希望の方はコメントでお知らせください。",
+        f"音声: {credit}",
+        *(["", "■画像"] + [f"・{a.credit()}" for a in assets] if assets else []),
+        "",
+        DISCLAIMER,
+        "",
+        "#経済ニュース" + (f" #{script.category.replace('・', '')}" if script.category else "") + "".join(t for side, t in (("overseas", " #海外の反応"), ("jp", " #日本の反応"))
+                                  if any(r.side == side for r in script.reactions)),
+    ]
+    return "\n".join(lines)
+
+
+# ---------- 実行 ----------
+
+def run(s: Settings, fixture_path: Path | None = None) -> RunRecord:
+    run_id = datetime.now(JST).strftime("%Y-%m-%dT%H%M%S")
+    rec = RunRecord(run_id=run_id, mode=s.mode)
+    ledger = Ledger(s.ledger_dir)
+    sources_cfg = s.sources()
+    banned = sources_cfg.get("banned_reaction_patterns", [])
+
+    topics_cfg = sources_cfg.get("topics", [])
+    pre: dict[str, tuple] = {}
+    if s.offline:
+        fx = json.loads(fixture_path.read_text(encoding="utf-8"))
+        llm = OfflineLLM(fx)
+        candidates_news = [NewsItem(**fx["news"])]
+        fixed_reactions = [Reaction(**r) for r in fx["reactions"]]
+        bsky = None
+    else:
+        llm = GeminiLLM(s.gemini_api_key, s.gemini_model, s.gemini_verify_model)
+        fixed_reactions = None
+        bsky = rx.Bluesky(s.bsky_handle, s.bsky_app_password) if s.bsky_handle else None
+        candidates_news = rank_today(s, sources_cfg, topics_cfg, ledger)
+        if not candidates_news:
+            rec.status, rec.skip_reason = "skipped", "使える新しいニュースがない"
+            ledger.save_run(rec)
+            return rec
+        # 上位候補は反応も集めて、SNS での盛り上がりを足して並べ直す
+        for news in candidates_news:
+            try:
+                q = llm.search_queries(news)
+                cands = collect_reactions(news, q, s, bsky)
+            except Exception as exc:
+                log.warning("reaction collection failed: %s", exc)
+                q, cands = {}, []
+            pre[news.id] = (q, cands)
+            eng = attention.engagement(cands)
+            news.attention = {**news.attention, "engagement": eng,
+                              "final": round(news.attention.get("rank_score", 0) + eng["total"], 2)}
+        candidates_news.sort(key=lambda n: n.attention.get("final", 0), reverse=True)
+
+    for news in candidates_news:
+        if not news.topic:
+            t = tp.classify(news, topics_cfg)
+            news.topic = t["key"] if t else ""
+        rec = RunRecord(run_id=run_id, mode=s.mode, news=news, topic=news.topic)
+        try:
+            done = _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre.get(news.id))
+        except Exception as exc:
+            log.exception("attempt failed")
+            rec.status, rec.skip_reason = "failed", f"{type(exc).__name__}: {exc}"
+            done = False
+        if not s.offline:
+            ledger.mark(news.id, rec.status, run_id)
+        ledger.save_run(rec)
+        if done:
+            return rec
+        log.info("skip %s: %s", news.title, rec.skip_reason)
+    return rec
+
+
+def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: Ledger, top: int = 5) -> list[NewsItem]:
+    """その日のニュースを全ジャンルから集め、注目度の高い順に上位を返す。"""
+    items = news_src.fetch_feeds(sources_cfg["news_feeds"])
+    gd = sources_cfg.get("gdelt", {})
+    if gd.get("enabled"):
+        queries = gd.get("queries") or (tp.gdelt_queries(topics_cfg) if topics_cfg else None)
+        items += gdelt.fetch_news(queries, gd.get("min_outlets", 2))
+    try:
+        trending = rx.hn_front_page_titles()
+    except Exception as exc:
+        log.warning("HN front page failed: %s", exc)
+        trending = []
+    for it in items:
+        t = tp.classify(it, topics_cfg)
+        it.topic = t["key"] if t else ""
+    bal = sources_cfg.get("topic_balance", {})
+    recent = tp.recent_topics(s.ledger_dir, bal.get("recent_runs", 4))
+    per = bal.get("penalty_per_recent", 0.5)
+    return news_src.pick_candidates(
+        items, ledger.skip_ids(), sources_cfg["priority_keywords"], sources_cfg["skip_keywords"],
+        s.max_news_age_hours, trending_titles=trending,
+        topic_bonus=lambda it: -tp.balance_penalty(it.topic, recent, per),
+        used_titles=attention.recent_titles(s.ledger_dir),
+    )[:top]
+
+
+def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=None) -> bool:
+    if news.source_kind == "official" and not news.body_text:
+        news.body_text = news_src.fetch_body(news.url)
+
+    if fixed_reactions is not None:
+        raw_cands = fixed_reactions
+    elif pre is not None:
+        raw_cands = pre[1]
+    else:
+        raw_cands = collect_reactions(news, llm.search_queries(news), s, bsky)
+    cands = gates.filter_candidates(raw_cands, banned)
+    cands = [r for r in cands if r.side == "jp"][:25] + [r for r in cands if r.side == "overseas"][:25]
+    rec.candidates = cands
+    if not enough_for(news, cands, s.min_reactions_per_side):
+        rec.status = "skipped"
+        rec.skip_reason = (f"反応候補が不足（日本{sum(r.side == 'jp' for r in cands)}件 / "
+                           f"海外{sum(r.side == 'overseas' for r in cands)}件）")
+        return False
+
+    topics_cfg = sources_cfg.get("topics", [])
+    raw = llm.write_script(news, cands, s.max_reactions_per_side, s.max_reactions_per_side,
+                           topic_keys=", ".join(t["key"] for t in topics_cfg))
+    if not news.topic and tp.by_key(topics_cfg, raw.get("topic")):
+        news.topic = rec.topic = raw["topic"]
+    topic = tp.by_key(topics_cfg, news.topic)
+    script = to_script(raw, cands, news, s, topic)
+    rec.script = script
+    desc = build_description(news, script, s.voicevox_credit)
+    rec.description = desc
+    verify = llm.verify(news, raw, script.reactions)
+    originals = {r.id: r.text for r in raw_cands}
+
+    rec.gates = [
+        gates.gate_usable(script, s.min_confidence),
+        gates.gate_sources(news, script.reactions, sources_cfg),
+        gates.gate_balance(news, script.reactions, s.min_reactions_per_side, script.summary_line),
+        gates.gate_provenance(script.reactions),
+        gates.gate_quote_fidelity(script.reactions, originals),
+        gates.gate_context(script.reactions),
+        gates.gate_numbers(script, news, script.reactions),
+        gates.gate_no_advice(script, script.reactions, desc),
+        gates.gate_rumor(news, script),
+        gates.gate_impact(script),
+        gates.gate_lengths(script, script.reactions),
+        gates.gate_llm_verify(verify, s.min_confidence),
+        gates.gate_disclaimer(desc),
+        gates.gate_publish_mode(s.mode, news, s.offline),
+    ]
+    failed = [g for g in rec.gates if not g.passed]
+    if failed:
+        rec.status = "skipped"
+        rec.skip_reason = " / ".join(f"{g.name}: {g.detail}" for g in failed)
+        return False
+
+    # ---- 動画生成 ----
+    workdir = s.out_dir / rec.run_id
+    workdir.mkdir(parents=True, exist_ok=True)
+    font = find_font(s.font_path)
+    tts = VoiceVox(s.voicevox_url, s.voicevox_speaker, allow_silent_fallback=(s.mode == "dry-run"))
+    video = workdir / "video.mp4"
+    assets = choose_assets(news, script, raw, workdir, font, s.offline)
+    logo = choose_logo(raw, workdir, font, s.offline)
+    chart = choose_chart(raw, news, workdir, font, s.offline, topic)
+    credited = assets + ([logo] if logo else []) + ([chart] if chart else [])
+    rec.assets = [a.to_dict() for a in credited]
+    rec.gates.append(gates.gate_assets(credited))
+    desc = build_description(news, script, s.voicevox_credit, credited)
+    rec.description = desc
+    for narrate in (s.narrate_reactions, False):
+        segs = build_segments(news, script, assets, workdir, font, narrate, s.voicevox_credit,
+                              sample=news.source_kind == "sample", logo=logo, chart=chart)
+        wavs, durs = [], []
+        beat = 60 / bgm_tempo(news.id, s.bgm_style) if s.enable_bgm else 0.25
+        for i, seg in enumerate(segs):
+            wav = workdir / f"seg_{i:02d}.wav"
+            d = tts.synth(seg.narration, wav)
+            wavs.append(wav)
+            # 場面の切り替えをBGMの拍に合わせる（効果音も拍の頭で鳴る）
+            durs.append(math.ceil(max(seg.min_seconds, d + 0.15) / beat) * beat)
+        if sum(durs) <= MAX_SECONDS:
+            break
+    if s.enable_bgm:
+        voice_only = workdir / "video_voice.mp4"
+        assemble(segs, wavs, durs, voice_only)
+        rec.audio = mix(voice_only, video, [(g.kind, g.side) for g in segs], durs, seed=news.id,
+                        style=s.bgm_style)
+        total = probe_duration(video)
+    else:
+        total = assemble(segs, wavs, durs, video)
+    rec.gates.append(GateResult(f"尺（{MAX_SECONDS:.0f}秒以内）", total <= MAX_SECONDS + 0.5, f"{total:.1f}秒"))
+    rec.gates.append(GateResult("音声", tts.available or s.mode == "dry-run",
+                                "VOICEVOX" if tts.available else "無音で代用（dry-runのみ可）"))
+    (workdir / "description.txt").write_text(desc, encoding="utf-8")
+    rec.video_path = str(video)
+    if not all(g.passed for g in rec.gates):
+        rec.status = "skipped"
+        rec.skip_reason = " / ".join(f"{g.name}: {g.detail}" for g in rec.gates if not g.passed)
+        return False
+    rec.status = "rendered"
+
+    # ---- アップロード ----
+    if s.mode == "dry-run":
+        return True
+    if not s.can_upload:
+        rec.status, rec.skip_reason = "failed", "YouTube の認証情報（YT_*）が未設定"
+        return False
+    token = access_token(s.yt_client_id, s.yt_client_secret, s.yt_refresh_token)
+    meta = build_metadata(script.title, desc, ["経済ニュース", "海外の反応", "日本の反応"], s.mode)
+    res = upload(video, meta, token)
+    rec.youtube_video_id = res.get("id", "")
+    rec.status = "uploaded"
+    return True

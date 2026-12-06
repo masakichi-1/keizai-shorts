@@ -1,0 +1,503 @@
+{
+  "_comment": "enabled=true のフィードだけを自動取得する。press（報道）は各社のRSS利用規約を確認してから有効化すること。本文は事実確認にのみ使い、画面・説明欄には自前の要約と出典URLだけを出す。",
+  "news_feeds": [
+    {
+      "name": "FRB（米連邦準備制度理事会）",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "region": "overseas",
+      "kind": "official",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "米労働統計局（BLS）",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
+      "region": "overseas",
+      "kind": "official",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "欧州中央銀行（ECB）",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "region": "overseas",
+      "kind": "official",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "日本銀行",
+      "url": "https://www.boj.or.jp/rss/whatsnew.xml",
+      "region": "jp",
+      "kind": "official",
+      "lang": "ja",
+      "enabled": true
+    },
+    {
+      "name": "財務省",
+      "url": "https://www.mof.go.jp/english/news.rss",
+      "region": "jp",
+      "kind": "official",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "NHK 経済",
+      "url": "https://www.nhk.or.jp/rss/news/cat5.xml",
+      "region": "jp",
+      "kind": "press",
+      "lang": "ja",
+      "enabled": false
+    },
+    {
+      "name": "NVIDIA ニュースルーム",
+      "url": "https://nvidianews.nvidia.com/releases.xml",
+      "region": "overseas",
+      "kind": "company",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "Apple Newsroom",
+      "url": "https://www.apple.com/newsroom/rss-feed.rss",
+      "region": "overseas",
+      "kind": "company",
+      "lang": "en",
+      "enabled": true
+    },
+    {
+      "name": "SEC プレスリリース",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "region": "overseas",
+      "kind": "official",
+      "lang": "en",
+      "enabled": false,
+      "_comment": "SECはUser-Agentに連絡先の明記を求めるため、SEC_USER_AGENT を設定してから有効化"
+    }
+  ],
+  "priority_keywords": [
+    "政策金利",
+    "利上げ",
+    "利下げ",
+    "金融政策",
+    "物価",
+    "消費者物価",
+    "雇用",
+    "失業率",
+    "為替",
+    "円安",
+    "円高",
+    "GDP",
+    "国債",
+    "賃金",
+    "interest rate",
+    "rate decision",
+    "monetary policy",
+    "FOMC",
+    "CPI",
+    "consumer price",
+    "inflation",
+    "employment situation",
+    "payroll",
+    "unemployment",
+    "GDP",
+    "yen",
+    "tariff",
+    "treasury",
+    "earnings",
+    "revenue",
+    "results",
+    "IPO",
+    "listing",
+    "上場",
+    "決算",
+    "CEO",
+    "AI",
+    "semiconductor",
+    "半導体"
+  ],
+  "skip_keywords": [
+    "採用",
+    "職員募集",
+    "入札",
+    "調達",
+    "人事",
+    "speech schedule",
+    "job opening",
+    "procurement",
+    "vacancy",
+    "maintenance",
+    "メンテナンス"
+  ],
+  "banned_reaction_patterns": [
+    "死ね",
+    "殺す",
+    "ガイジ",
+    "在日",
+    "チョン",
+    "シナ人",
+    "nigger",
+    "faggot",
+    "retard",
+    "kill yourself"
+  ],
+  "gdelt": {
+    "enabled": true,
+    "min_outlets": 2,
+    "_comment": "一般報道の見出しだけを使う（本文は取得しない）。GDELT はオープンデータで、出典表示のうえ商用利用可。"
+  },
+  "topics": [
+    {
+      "key": "jp_economy",
+      "label": "日本経済",
+      "chart": "jp_10y",
+      "keywords": [
+        "日本経済",
+        "日本株",
+        "日経平均",
+        "TOPIX",
+        "東証",
+        "GDP",
+        "賃金",
+        "Nikkei",
+        "Japan economy",
+        "Tokyo stocks"
+      ],
+      "gdelt_en": "(Nikkei OR \"Japan economy\" OR \"Tokyo stocks\" OR TOPIX)",
+      "gdelt_ja": "(日経平均 OR 東証 OR 日本経済 OR 日本株)"
+    },
+    {
+      "key": "us_economy",
+      "label": "米国経済",
+      "chart": "us_unemployment",
+      "keywords": [
+        "米国経済",
+        "米国株",
+        "ダウ",
+        "ナスダック",
+        "S&P",
+        "Wall Street",
+        "Dow",
+        "Nasdaq",
+        "S&P 500",
+        "jobs report",
+        "payrolls",
+        "US economy"
+      ],
+      "gdelt_en": "(\"Wall Street\" OR Nasdaq OR \"S&P 500\" OR \"Dow Jones\" OR \"US economy\" OR payrolls)",
+      "gdelt_ja": "(米国株 OR ダウ OR ナスダック OR 米国経済)"
+    },
+    {
+      "key": "fx",
+      "label": "為替",
+      "chart": "usd_jpy",
+      "keywords": [
+        "為替",
+        "ドル円",
+        "ユーロ円",
+        "円安",
+        "円高",
+        "yen",
+        "dollar",
+        "euro",
+        "forex",
+        "currency"
+      ],
+      "gdelt_en": "(yen OR \"dollar index\" OR forex OR \"euro dollar\")",
+      "gdelt_ja": "(ドル円 OR ユーロ円 OR 円安 OR 円高 OR 為替)"
+    },
+    {
+      "key": "monetary",
+      "label": "金融政策",
+      "chart": "us_policy_rate",
+      "keywords": [
+        "金利",
+        "利上げ",
+        "利下げ",
+        "日銀",
+        "日本銀行",
+        "FRB",
+        "FOMC",
+        "ECB",
+        "Fed",
+        "rate cut",
+        "rate hike",
+        "interest rate",
+        "central bank",
+        "Powell"
+      ],
+      "gdelt_en": "(Fed OR FOMC OR \"rate cut\" OR \"rate hike\" OR \"Bank of Japan\" OR ECB)",
+      "gdelt_ja": "(日銀 OR 利上げ OR 利下げ OR FRB OR 金融政策)"
+    },
+    {
+      "key": "crypto",
+      "label": "暗号資産",
+      "chart": null,
+      "keywords": [
+        "暗号資産",
+        "仮想通貨",
+        "ビットコイン",
+        "イーサリアム",
+        "bitcoin",
+        "ethereum",
+        "crypto",
+        "stablecoin"
+      ],
+      "gdelt_en": "(bitcoin OR ethereum OR crypto OR stablecoin)",
+      "gdelt_ja": "(ビットコイン OR 暗号資産 OR 仮想通貨)"
+    },
+    {
+      "key": "geopolitics",
+      "label": "世界情勢",
+      "chart": null,
+      "keywords": [
+        "関税",
+        "制裁",
+        "選挙",
+        "首脳",
+        "外交",
+        "戦争",
+        "停戦",
+        "tariff",
+        "sanction",
+        "election",
+        "summit",
+        "trade war",
+        "ceasefire",
+        "geopolitic"
+      ],
+      "gdelt_en": "(tariff OR sanctions OR \"trade war\" OR summit OR election) (economy OR markets)",
+      "gdelt_ja": "(関税 OR 制裁 OR 首脳会談 OR 選挙) (経済 OR 株価)"
+    },
+    {
+      "key": "tech",
+      "label": "AI・半導体",
+      "chart": null,
+      "keywords": [
+        "AI",
+        "人工知能",
+        "半導体",
+        "生成AI",
+        "NVIDIA",
+        "エヌビディア",
+        "TSMC",
+        "OpenAI",
+        "Anthropic",
+        "chip",
+        "semiconductor"
+      ],
+      "gdelt_en": "(AI OR semiconductor OR chip OR Nvidia OR OpenAI OR Anthropic) (stock OR investment OR IPO OR earnings OR CEO)",
+      "gdelt_ja": "(AI OR 半導体 OR 生成AI OR エヌビディア)"
+    },
+    {
+      "key": "corporate",
+      "label": "企業・決算",
+      "chart": null,
+      "keywords": [
+        "決算",
+        "上場",
+        "IPO",
+        "買収",
+        "M&A",
+        "大型投資",
+        "設備投資",
+        "CEO",
+        "社長",
+        "earnings",
+        "revenue",
+        "IPO",
+        "acquisition",
+        "merger",
+        "investment",
+        "CEO"
+      ],
+      "gdelt_en": "(earnings OR IPO OR acquisition OR merger OR \"billion investment\" OR CEO)",
+      "gdelt_ja": "(決算 OR 上場 OR 買収 OR 大型投資 OR 社長)"
+    },
+    {
+      "key": "energy",
+      "label": "資源・エネルギー",
+      "chart": "wti",
+      "keywords": [
+        "原油",
+        "WTI",
+        "OPEC",
+        "天然ガス",
+        "LNG",
+        "金価格",
+        "ガソリン",
+        "crude",
+        "oil price",
+        "OPEC",
+        "natural gas",
+        "gold price",
+        "Brent"
+      ],
+      "gdelt_en": "(\"oil prices\" OR \"crude oil\" OR OPEC OR \"natural gas\" OR \"gold prices\" OR Brent)",
+      "gdelt_ja": "(原油 OR OPEC OR 天然ガス OR 金価格 OR ガソリン価格)"
+    },
+    {
+      "key": "real_estate",
+      "label": "不動産・住宅",
+      "chart": "us_housing_starts",
+      "keywords": [
+        "不動産",
+        "住宅",
+        "地価",
+        "マンション",
+        "住宅ローン",
+        "housing",
+        "home sales",
+        "mortgage",
+        "real estate",
+        "property market"
+      ],
+      "gdelt_en": "(\"housing market\" OR \"home sales\" OR \"mortgage rates\" OR \"real estate\" OR \"housing starts\")",
+      "gdelt_ja": "(不動産 OR 住宅ローン OR 地価 OR マンション価格)"
+    },
+    {
+      "key": "trade",
+      "label": "貿易・関税",
+      "chart": "us_trade_balance",
+      "keywords": [
+        "貿易",
+        "関税",
+        "輸出",
+        "輸入",
+        "通商",
+        "tariff",
+        "trade deal",
+        "exports",
+        "imports",
+        "trade deficit",
+        "trade war"
+      ],
+      "gdelt_en": "(tariff OR tariffs OR \"trade deal\" OR \"trade deficit\" OR exports OR \"trade war\")",
+      "gdelt_ja": "(関税 OR 貿易 OR 輸出 OR 通商交渉)"
+    },
+    {
+      "key": "labor_prices",
+      "label": "雇用・物価",
+      "chart": "us_cpi",
+      "keywords": [
+        "雇用",
+        "賃金",
+        "賃上げ",
+        "春闘",
+        "物価",
+        "インフレ",
+        "値上げ",
+        "最低賃金",
+        "CPI",
+        "inflation",
+        "wages",
+        "jobs report",
+        "payrolls",
+        "minimum wage"
+      ],
+      "gdelt_en": "(inflation OR CPI OR wages OR \"jobs report\" OR payrolls OR \"minimum wage\")",
+      "gdelt_ja": "(物価 OR 賃上げ OR 春闘 OR 値上げ OR 最低賃金 OR 雇用統計)"
+    },
+    {
+      "key": "climate_food",
+      "label": "災害・気候・食料",
+      "chart": null,
+      "keywords": [
+        "災害",
+        "地震",
+        "台風",
+        "猛暑",
+        "気候",
+        "干ばつ",
+        "不作",
+        "食料",
+        "コメ",
+        "米価",
+        "drought",
+        "hurricane",
+        "earthquake",
+        "climate",
+        "food prices",
+        "harvest"
+      ],
+      "gdelt_en": "(\"food prices\" OR drought OR hurricane OR earthquake OR \"crop\" OR \"climate change\") (economy OR prices OR insurers)",
+      "gdelt_ja": "(米価 OR 食料価格 OR 不作 OR 災害 OR 猛暑) (経済 OR 価格 OR 影響)"
+    },
+    {
+      "key": "fiscal",
+      "label": "税・財政",
+      "chart": "us_federal_debt",
+      "keywords": [
+        "年金",
+        "税制",
+        "増税",
+        "減税",
+        "新NISA",
+        "NISA",
+        "iDeCo",
+        "財政",
+        "国債",
+        "予算",
+        "debt ceiling",
+        "budget",
+        "tax cut",
+        "tax",
+        "Treasury",
+        "pension",
+        "deficit"
+      ],
+      "gdelt_en": "(\"tax cut\" OR \"debt ceiling\" OR \"budget deficit\" OR \"Treasury auction\" OR pension OR \"tax bill\")",
+      "gdelt_ja": "(増税 OR 減税 OR 新NISA OR 年金 OR 国債 OR 予算案 OR 税制改正)"
+    },
+    {
+      "key": "china_em",
+      "label": "中国・新興国",
+      "chart": null,
+      "keywords": [
+        "中国",
+        "人民元",
+        "香港",
+        "インド",
+        "新興国",
+        "ブラジル",
+        "ASEAN",
+        "China",
+        "yuan",
+        "Hong Kong",
+        "India",
+        "emerging markets",
+        "Brazil",
+        "Chinese economy"
+      ],
+      "gdelt_en": "(\"China economy\" OR \"Chinese economy\" OR yuan OR \"emerging markets\" OR \"India economy\" OR \"Hang Seng\")",
+      "gdelt_ja": "(中国経済 OR 人民元 OR 新興国 OR インド経済 OR 香港株)"
+    },
+    {
+      "key": "healthcare",
+      "label": "ヘルスケア",
+      "chart": null,
+      "keywords": [
+        "製薬",
+        "医薬品",
+        "承認",
+        "バイオ",
+        "創薬",
+        "買収",
+        "FDA",
+        "drug",
+        "pharma",
+        "biotech",
+        "approval",
+        "acquisition",
+        "obesity drug"
+      ],
+      "gdelt_en": "(FDA approval OR pharma OR biotech OR drugmaker) (shares OR deal OR acquisition OR approval)",
+      "gdelt_ja": "(製薬 OR 新薬 OR 承認 OR バイオ) (買収 OR 株価 OR 承認)"
+    }
+  ],
+  "topic_balance": {
+    "recent_runs": 4,
+    "penalty_per_recent": 0.5,
+    "_comment": "注目度を優先し、直近4回で同じジャンルが続いたときだけ少し点数を下げる"
+  }
+}

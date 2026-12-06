@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+out/
+.env
+client_secret*.json
+token*.json
+*.egg-info/

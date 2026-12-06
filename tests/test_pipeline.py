@@ -1,0 +1,84 @@
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from keizai_shorts.config import ROOT, load_settings
+from keizai_shorts.models import NewsItem, Reaction
+from keizai_shorts.pipeline import build_description, run, to_script
+
+FIXTURE = ROOT / "fixtures" / "sample_run.json"
+
+
+def _cands():
+    fx = json.loads(FIXTURE.read_text())
+    return NewsItem(**fx["news"]), [Reaction(**r) for r in fx["reactions"]], fx["script"]
+
+
+def test_to_script_ignores_unknown_ids_and_out_of_context():
+    news, cands, raw = _cands()
+    raw = dict(raw, reactions=raw["reactions"] + [{"id": "made-up", "context_ok": True},
+                                                   {"id": "sample:ov4", "translation_ja": "x", "context_ok": False}])
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    ids = [r.id for r in sc.reactions]
+    assert "made-up" not in ids and "sample:ov4" not in ids
+    # 原文は候補のまま
+    assert all(r.text == next(c.text for c in cands if c.id == r.id) for r in sc.reactions)
+
+
+def test_jp_news_drops_partial_overseas():
+    news, cands, raw = _cands()
+    news.region = "jp"
+    raw = dict(raw, reactions=[r for r in raw["reactions"] if r["id"] != "sample:ov2" and r["id"] != "sample:ov3"])
+    sc = to_script(raw, cands, news, load_settings(offline=True))
+    assert all(r.side == "jp" for r in sc.reactions)
+
+
+def test_description_lists_every_source():
+    news, cands, raw = _cands()
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    d = build_description(news, sc, s.voicevox_credit)
+    assert news.url in d and all(r.url in d for r in sc.reactions) and "VOICEVOX" in d
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg required")
+def test_offline_end_to_end(tmp_path: Path):
+    s = load_settings(offline=True, mode="dry-run", out_dir=tmp_path / "out", ledger_dir=tmp_path / "ledger",
+                      voicevox_url="http://127.0.0.1:9")
+    rec = run(s, FIXTURE)
+    assert rec.status == "rendered", rec.skip_reason
+    assert Path(rec.video_path).stat().st_size > 10_000
+    assert all(g.passed for g in rec.gates)
+    ids = {r.id for r in rec.script.reactions}
+    assert "sample:ov4" not in ids and "sample:jp4" not in ids  # 投資助言の反応は除外
+    assert list((tmp_path / "ledger" / "runs").rglob("*.json"))
+
+
+def test_offline_refuses_upload(tmp_path: Path):
+    s = load_settings(offline=True, mode="private", out_dir=tmp_path / "out", ledger_dir=tmp_path / "ledger")
+    rec = run(s, FIXTURE)
+    assert rec.status == "skipped" and "公開モード" in rec.skip_reason
+
+
+def test_wrap_keeps_numbers_together():
+    from keizai_shorts.config import find_font
+    from keizai_shorts.render import Canvas
+    c = Canvas(find_font())
+    text = "サンプル国の中央銀行が政策金利を0.25%引き上げた"
+    for w in range(400, 1100, 20):
+        lines = c.wrap(text, 58, w)
+        assert "".join(lines) == text
+        assert not any(l.endswith("0.") or l.startswith("25%") for l in lines)
+
+
+def test_missing_japanese_side_makes_overseas_only_video():
+    news, cands, raw = _cands()
+    raw = dict(raw, reactions=[r for r in raw["reactions"] if r["id"].startswith("sample:ov")],
+               summary_line="海外ではローンへの不安と評価が半々")
+    sc = to_script(raw, [c for c in cands if c.side == "overseas"], news, load_settings(offline=True))
+    assert sc.reactions and all(r.side == "overseas" for r in sc.reactions)
+    d = build_description(news, sc, "VOICEVOX:x")
+    assert "#海外の反応" in d and "#日本の反応" not in d

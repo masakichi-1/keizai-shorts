@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Test
+        run: pytest -q
+      - name: Wait for VOICEVOX
+        run: |
+          for i in $(seq 1 90); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 2; done
+          echo "VOICEVOX が起動しませんでした" && exit 1
+      - name: Offline sample video with narration (dry-run)
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+        run: python -m keizai_shorts run --offline --out out --ledger /tmp/ledger | tee sample.log && grep -q "音声 VOICEVOX" sample.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-video
+          path: out/**/video.mp4
+          retention-days: 7
+
+  secrets-check:
+    # 登録した Secrets が使えるかの確認（値は表示しない）。フォークからのPRでは Secrets が渡らないので実行しない。
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/check_secrets.py

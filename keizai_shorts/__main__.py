@@ -1,0 +1,50 @@
+"""使い方:
+  python -m keizai_shorts run                 # 本番（環境変数で設定、PUBLISH_MODE 既定は dry-run）
+  python -m keizai_shorts run --offline       # ネットなしでサンプル動画を1本作る
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from pathlib import Path
+
+from .config import ROOT, load_settings
+from .pipeline import run
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="keizai_shorts")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="1本分の制作を実行")
+    r.add_argument("--offline", action="store_true", help="サンプルデータで動かす（アップロードしない）")
+    r.add_argument("--fixture", type=Path, default=ROOT / "fixtures" / "sample_run.json")
+    r.add_argument("--mode", choices=["dry-run", "private", "unlisted", "public"])
+    r.add_argument("--out", type=Path)
+    r.add_argument("--ledger", type=Path)
+    args = ap.parse_args(argv)
+
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    s = load_settings(
+        mode=args.mode,
+        offline=True if args.offline else None,
+        out_dir=args.out,
+        ledger_dir=args.ledger,
+    )
+    rec = run(s, args.fixture if s.offline else None)
+    print(f"status={rec.status} mode={rec.mode}")
+    if rec.news:
+        print(f"news={rec.news.title}")
+    for g in rec.gates:
+        print(f"  [{'OK' if g.passed else 'NG'}] {g.name} {g.detail}")
+    if rec.skip_reason:
+        print(f"skip_reason={rec.skip_reason}")
+    if rec.video_path:
+        print(f"video={rec.video_path}")
+    if rec.youtube_video_id:
+        print(f"youtube=https://youtu.be/{rec.youtube_video_id}")
+    return 0 if rec.status in ("rendered", "uploaded", "skipped") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

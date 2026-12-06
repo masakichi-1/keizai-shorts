@@ -1,0 +1,96 @@
+"""パイプライン全体で使うデータ構造。"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from typing import Any
+
+
+@dataclass
+class NewsItem:
+    id: str
+    title: str
+    summary: str
+    url: str
+    source_name: str
+    region: str  # "jp" or "overseas"
+    published_at: str  # ISO 8601
+    source_kind: str = "official"  # official / press / sample
+    body_text: str = ""  # 事実確認用に取得した本文（画面には出さない）
+    topic: str = ""  # ジャンル（config の topics の key）
+    attention: dict = field(default_factory=dict)  # その日の注目度の内訳
+
+    def source_text(self) -> str:
+        """事実確認の照合対象になるテキスト。"""
+        return "\n".join(t for t in (self.title, self.summary, self.body_text) if t)
+
+
+@dataclass
+class Reaction:
+    id: str
+    platform: str  # bluesky / hackernews / hatena / sample
+    lang: str  # "ja" / "en" など
+    side: str  # "jp" (日本の反応) or "overseas" (海外の反応)
+    text: str  # 取得したままの原文（改変禁止）
+    url: str
+    author: str  # 台帳にのみ保存。画面には出さない
+    posted_at: str
+    fetched_at: str
+    translation_ja: str = ""  # LLMの翻訳（日本語原文なら空）
+    stance: str = ""
+    context_ok: bool = True
+    highlights: list = field(default_factory=list)  # 画面で強調する語（表示文に含まれる語のみ）
+    engagement: int = 0  # いいね＋リポスト数など（注目度の計算にだけ使う）
+
+    def display_author(self) -> str:
+        labels = {
+            "bluesky": "Blueskyユーザー",
+            "hackernews": "Hacker Newsユーザー",
+            "hatena": "はてなブックマークユーザー",
+            "sample": "サンプル投稿",
+        }
+        base = labels.get(self.platform, self.platform)
+        region = "日本" if self.side == "jp" else "海外"
+        return f"{region}の{base}"
+
+
+@dataclass
+class Script:
+    hook: str
+    news_points: list[str]
+    key_figure: dict[str, str] | None
+    reactions: list[Reaction]
+    summary_line: str
+    title: str
+    confidence: float
+    usable: bool = True
+    skip_reason: str = ""
+    category: str = ""  # 左上のラベル（例: 利上げ）
+    impact: str = ""  # 株価・為替・経済への影響の一言（断定・投資助言なし）
+
+
+@dataclass
+class GateResult:
+    name: str
+    passed: bool
+    detail: str = ""
+
+
+@dataclass
+class RunRecord:
+    run_id: str
+    mode: str
+    news: NewsItem | None = None
+    script: Script | None = None
+    gates: list[GateResult] = field(default_factory=list)
+    status: str = "started"  # started / skipped / rendered / uploaded / failed
+    skip_reason: str = ""
+    video_path: str = ""
+    youtube_video_id: str = ""
+    description: str = ""
+    candidates: list[Reaction] = field(default_factory=list)
+    assets: list = field(default_factory=list)  # 使った画像の出典・ライセンス
+    audio: dict = field(default_factory=dict)  # BGMの生成パラメータとライセンス
+    topic: str = ""  # ジャンル（config の topics の key）
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)

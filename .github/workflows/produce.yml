@@ -1,0 +1,88 @@
+name: produce
+
+# 1日2回、1本ずつ制作する。自動ゲートを1つでも落ちた回は何も出さない。
+on:
+  schedule:
+    - cron: "30 22 * * *"  # 07:30 JST
+    - cron: "30 9 * * *"   # 18:30 JST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run / private / unlisted / public（空ならリポジトリ変数 PUBLISH_MODE）"
+        required: false
+        default: ""
+
+concurrency:
+  group: produce
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+      - name: Install
+        run: pip install -e .
+      - name: Wait for VOICEVOX
+        run: |
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && exit 0; sleep 2; done
+          echo "VOICEVOX が起動しませんでした" && exit 1
+      - name: Decide publish mode
+        id: mode
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+          VAR_MODE: ${{ vars.PUBLISH_MODE }}
+          HAS_YT: ${{ secrets.YT_REFRESH_TOKEN != '' }}
+        run: |
+          MODE="${INPUT_MODE:-$VAR_MODE}"
+          if [ -z "$MODE" ]; then
+            # 既定: 認証情報があれば「非公開アップロード」、なければ dry-run
+            if [ "$HAS_YT" = "true" ]; then MODE=private; else MODE=dry-run; fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "PUBLISH_MODE=$MODE"
+      - name: Produce one short
+        env:
+          PUBLISH_MODE: ${{ steps.mode.outputs.mode }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ENABLE_HATENA: ${{ vars.ENABLE_HATENA }}
+          VOICEVOX_URL: http://127.0.0.1:50021
+        run: python -m keizai_shorts run | tee run.log
+      - name: Keep video for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: |
+            out/**/video.mp4
+            out/**/description.txt
+            run.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Commit ledger (引用元・ゲート結果の記録)
+        if: always()
+        run: |
+          git config user.name "keizai-shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger
+          git diff --cached --quiet || (git commit -m "ledger: run ${{ github.run_id }}" && git push)

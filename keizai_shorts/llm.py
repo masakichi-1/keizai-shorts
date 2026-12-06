@@ -1,0 +1,201 @@
+"""LLM呼び出し。予算0円のため Gemini API の無料枠を使う。
+
+OfflineLLM はネット接続なしの動作確認・テスト用。翻訳はサンプルデータに入っている値を使い、
+事実確認は決定的チェック（gates.py）だけに任せる。本番では必ず GeminiLLM を使う。
+"""
+from __future__ import annotations
+
+import json
+import logging
+import re
+import time
+
+import requests
+
+from .models import NewsItem, Reaction
+
+log = logging.getLogger(__name__)
+
+API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+def _reactions_block(rs: list[Reaction]) -> str:
+    return "\n".join(
+        json.dumps({"id": r.id, "side": r.side, "lang": r.lang, "text": r.text}, ensure_ascii=False)
+        for r in rs
+    )
+
+
+QUERY_PROMPT = """あなたは経済ニュースのリサーチャーです。次のニュースについて、SNSで一般の人の反応を探すための短い検索語を作ってください。
+- en_query: 英語の検索語（2〜4語、固有名詞中心）
+- ja_query: 日本語の検索語（1〜3語）
+JSONだけを返す: {{"en_query": "...", "ja_query": "..."}}
+
+ニュース: {title}
+要約: {summary}
+"""
+
+SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横型動画（16:9、約55秒）の構成作家です。
+以下のルールを必ず守り、JSONだけを返してください。
+
+ルール:
+1. ニュースの説明は「出典テキスト」に書かれている事実だけを使い、自分の言葉で要約する（文の丸写し禁止）。出典にない数字・固有名詞・推測は書かない。
+2. 投資助言をしない（「買い」「売り」「今が買い時」「儲かる」「おすすめ銘柄」などの表現や、それに類する誘導を禁止）。
+3. 反応は候補の中から選ぶ。side="overseas" から {n_over} 件、side="jp" から {n_jp} 件（足りなければあるだけ。片側の候補しかなければ片側だけでよい）。
+   選んだ反応の原文は絶対に書き換えない。英語などは意味を変えずに自然な日本語へ翻訳する（translation_ja）。日本語の反応は translation_ja を空にする。
+4. 皮肉・冗談・別の話題への返信など、本題への意見として文脈が確かでないものは context_ok=false にする（使われない）。
+5. 個人攻撃・差別・誹謗中傷・誤情報を含む反応は選ばない。賛否の比率を恣意的に偏らせない。
+6. summary_line は、両側の反応があるときは国内外の受け止め方の違いを一言で（例:「日本では〇〇、海外では△△」）。片側の反応しかない場合はその側の傾向だけを一言で書き、もう一方（ない側）には触れない。断定的な予測や投資判断は書かない。
+   title も同様に、片側しかないときは「国内外の反応」と書かず「海外の反応」などにする。
+7. 出典が報道の見出しの場合、複数社の見出しに共通して書かれている事実だけを使う。「関係者によると」「検討」「噂」など未確定の情報は、必ず「〜と報じられている」「〜を検討していると伝えられている」のように報道ベースで書き、断定しない。企業経営者などの発言は短く要約し、誰の発言かと出典を明記する。
+8. impact は株価・為替・景気への影響の一言。出典か反応で裏付けられる範囲で、「〜が注目されている」「〜との見方がある」「〜の可能性が指摘されている」など断定しない言い方にする。値上がり・値下がりの予言、売買の推奨、特定銘柄の推奨はしない。裏付けがなければ空文字。
+9. 少しでも事実関係に自信がない、または反応が本題とずれている場合は usable=false にして skip_reason を書く。
+10. confidence は0〜1で、事実の正確さと反応の適切さへの自信。
+
+出力JSONの形:
+{{"usable": true, "skip_reason": "",
+ "category": "話題の短いラベル（6字以内、例: 利上げ、雇用統計）",
+ "hook": "冒頭3秒の見出し（20字以内、疑問形可、煽りすぎない）",
+ "news_points": ["何が起きたかを説明する文1（40字以内）", "文2（40字以内）"],
+ "key_figure": {{"label": "数値の名前（例: 政策金利）", "value": "出典にある数値（例: 4.25%）", "change": "出典で確認できる変化だけ（例: +0.25%（3会合連続））。前回値や連続回数が出典に書かれていなければ空文字"}} または null,
+ "reactions": [{{"id": "候補のid", "translation_ja": "翻訳（日本語原文なら空）", "stance": "positive|negative|neutral|mixed", "context_ok": true, "highlights": ["画面に出す文（翻訳、日本語原文ならその原文）にそのまま含まれる重要語を1〜2個（例: 住宅ローン更新、インフレ率3.1%）"]}}],
+ "summary_line": "まとめの一言（45字以内）",
+ "impact": "株価・為替・経済への影響の一言（40字以内、断定しない。裏付けがなければ空文字）",
+ "topic": "ジャンル。次から1つ: {topic_keys}",
+ "title": "YouTubeタイトル（40字以内、ハッシュタグは付けない）",
+ "people": [{{"name_ja": "出典テキストに名前が出てくる中心人物（例: 日銀総裁、FRB議長）の日本語名", "name_en": "英語名（姓名）", "role": "肩書き"}}]（出典に名前がなければ空配列。記憶で補わない）,
+ "company": {{"name_ja": "特定の企業のニュースならその社名（例: キオクシア）", "name_en": "英語の正式名（例: Kioxia）"}} または null,
+ "chart_series": "背景グラフにする実データの系列。次から1つ選ぶ（合うものがなければ null）: us_policy_rate, us_cpi, us_unemployment, us_payrolls, us_10y, usd_jpy, us_gdp, ecb_deposit_rate, jp_cpi, jp_10y, jp_unemployment, jp_short_rate, wti, us_natgas, us_housing_starts, us_trade_balance, us_wages, us_federal_debt",
+ "visual_queries": ["Wikimedia Commons で画像を探す英語の検索語を3つ（話題の順。例: Federal Reserve Eccles Building / Japanese yen banknotes / Tokyo Stock Exchange。建物・紙幣・街並み・グラフなど。個人の顔写真や報道写真になりそうな語は避ける）"],
+ "confidence": 0.0}}
+
+ニュースの出どころ: {region}
+出典名: {source_name}
+出典テキスト:
+<<<
+{source_text}
+>>>
+
+反応候補（1行1件のJSON）:
+<<<
+{reactions}
+>>>
+"""
+
+VERIFY_PROMPT = """あなたは厳格なファクトチェッカーです。以下の動画台本を、出典テキストだけを根拠に検証し、JSONだけを返してください。
+
+チェック項目:
+- claims: 台本の hook / news_points / key_figure / summary_line / impact に含まれる事実の主張それぞれについて、出典テキストで裏付けられるか（supported）。意見・感想の要約（summary_line の「〜という声」など）は、反応一覧で裏付けられれば supported とする。
+- translations: 各反応の翻訳が原文の意味を変えていないか（faithful）。誇張・付け足し・省略による意味の変化があれば false。
+- investment_advice: 台本全体が特定の金融商品の売買を勧める内容を含むなら true。
+- defamation_risk: 個人・企業への断定的な中傷や事実でない批判を含むなら true。
+- confidence: 検証結果への自信（0〜1）。
+
+出力: {{"claims": [{{"text": "...", "supported": true, "evidence": "出典の該当箇所"}}],
+ "translations": [{{"id": "...", "faithful": true, "note": ""}}],
+ "investment_advice": false, "defamation_risk": false, "confidence": 0.0}}
+
+出典テキスト:
+<<<
+{source_text}
+>>>
+
+台本:
+<<<
+{script}
+>>>
+
+反応（原文と翻訳）:
+<<<
+{reactions}
+>>>
+"""
+
+
+def _extract_json(text: str) -> dict:
+    text = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
+    if m:
+        text = m.group(1)
+    start, end = text.find("{"), text.rfind("}")
+    return json.loads(text[start : end + 1])
+
+
+class GeminiLLM:
+    name = "gemini"
+
+    def __init__(self, api_key: str, model: str, verify_model: str = ""):
+        if not api_key:
+            raise ValueError("GEMINI_API_KEY が未設定です（Google AI Studio で無料発行できます）")
+        self.api_key = api_key
+        self.model = model
+        self.verify_model = verify_model or model
+
+    def _call(self, prompt: str, model: str, temperature: float = 0.4) -> dict:
+        body = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
+        }
+        last = None
+        for attempt in range(4):
+            r = requests.post(
+                API.format(model=model), params={"key": self.api_key}, json=body, timeout=120
+            )
+            if r.status_code in (429, 500, 503):  # 無料枠のレート制限は待って再試行
+                last = r.text[:300]
+                time.sleep(15 * (attempt + 1))
+                continue
+            r.raise_for_status()
+            data = r.json()
+            parts = data["candidates"][0]["content"]["parts"]
+            return _extract_json("".join(p.get("text", "") for p in parts))
+        raise RuntimeError(f"Gemini API が応答しません: {last}")
+
+    def search_queries(self, news: NewsItem) -> dict:
+        return self._call(QUERY_PROMPT.format(title=news.title, summary=news.summary), self.model, 0.2)
+
+    def write_script(self, news: NewsItem, candidates: list[Reaction], n_over: int, n_jp: int,
+                     topic_keys: str = "") -> dict:
+        prompt = SCRIPT_PROMPT.format(
+            n_over=n_over, n_jp=n_jp, topic_keys=topic_keys or "（指定なし）",
+            region="日本" if news.region == "jp" else "海外",
+            source_name=news.source_name,
+            source_text=news.source_text()[:8000],
+            reactions=_reactions_block(candidates),
+        )
+        return self._call(prompt, self.model, 0.5)
+
+    def verify(self, news: NewsItem, script: dict, reactions: list[Reaction]) -> dict:
+        rs = "\n".join(
+            json.dumps({"id": r.id, "original": r.text, "translation_ja": r.translation_ja}, ensure_ascii=False)
+            for r in reactions
+        )
+        prompt = VERIFY_PROMPT.format(
+            source_text=news.source_text()[:8000],
+            script=json.dumps(script, ensure_ascii=False, indent=1),
+            reactions=rs,
+        )
+        return self._call(prompt, self.verify_model, 0.0)
+
+
+class OfflineLLM:
+    """ネットなしの動作確認用。サンプルデータに埋め込んだ台本と翻訳を返す。"""
+
+    name = "offline"
+
+    def __init__(self, fixture: dict):
+        self.fixture = fixture
+
+    def search_queries(self, news: NewsItem) -> dict:
+        return self.fixture.get("queries", {"en_query": "", "ja_query": ""})
+
+    def write_script(self, news, candidates, n_over, n_jp, topic_keys="") -> dict:
+        return self.fixture["script"]
+
+    def verify(self, news, script, reactions) -> dict:
+        # 本番の LLM 検証の代わりに「すべて裏付けあり」を返す。決定的チェックは gates.py が別途行う。
+        return {
+            "claims": [], "translations": [{"id": r.id, "faithful": True} for r in reactions],
+            "investment_advice": False, "defamation_risk": False, "confidence": 1.0,
+            "_note": "offline stub",
+        }

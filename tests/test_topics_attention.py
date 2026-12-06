@@ -1,0 +1,110 @@
+"""ジャンル分け・注目度順・影響の一言のゲート。"""
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from keizai_shorts import attention, gates, llm, topics
+from keizai_shorts.models import NewsItem, Reaction, Script
+from keizai_shorts.sources import gdelt
+from keizai_shorts.sources import news as ns
+
+CFG = json.loads((Path(__file__).parent.parent / "config" / "sources.json").read_text())
+TOPICS = CFG["topics"]
+NOW = datetime(2026, 12, 6, 12, tzinfo=timezone.utc)
+
+
+def _n(id, title, summary="", hours=1, kind="press", src="a"):
+    return NewsItem(id=id, title=title, summary=summary, url=f"https://x/{id}", source_name=src, region="overseas",
+                    published_at=(NOW - timedelta(hours=hours)).isoformat(), source_kind=kind)
+
+
+def test_sixteen_genres_with_labels_that_fit():
+    keys = [t["key"] for t in TOPICS]
+    assert len(keys) == 16 and len(set(keys)) == 16
+    assert all(len(t["label"]) <= 8 for t in TOPICS)
+    from keizai_shorts.charts import SERIES
+    assert all(t["chart"] in SERIES for t in TOPICS if t["chart"])
+
+
+def test_classify():
+    assert topics.classify(_n("1", "Oil prices jump as OPEC extends cuts"), TOPICS)["key"] == "energy"
+    assert topics.classify(_n("2", "新NISAの非課税枠、拡充へ"), TOPICS)["key"] == "fiscal"
+    assert topics.classify(_n("3", "Pfizer wins FDA approval for obesity drug"), TOPICS)["key"] == "healthcare"
+    assert topics.classify(_n("4", "Weather is nice today"), TOPICS) is None
+
+
+def test_gdelt_queries_cover_all_genres_in_english_and_japanese():
+    q = topics.gdelt_queries(TOPICS)
+    assert len(q) == 32
+    assert all(v.endswith(("sourcelang:english", "sourcelang:japanese")) for v in q.values())
+
+
+def test_ranked_by_attention_not_keywords():
+    many = _n("hot", "Chipmaker shares soar after record AI demand", "9媒体が報道: a、b")
+    few = _n("cold", "Central bank interest rate FOMC CPI inflation statement", "2媒体が報道: a、b")
+    ranked = ns.pick_candidates([few, many], set(), CFG["priority_keywords"], [], 36, NOW)
+    assert [n.id for n in ranked] == ["hot", "cold"]
+    assert ranked[0].attention["outlets"] == 9
+
+
+def test_hn_trend_and_cross_source_boost():
+    a = _n("a", "Anthropic files for IPO", "2媒体が報道: x、y", src="x.com ほか1媒体（GDELT経由）")
+    b = _n("b", "Tariff talks resume", "2媒体が報道: x、y", src="y.com ほか1媒体（GDELT経由）")
+    ranked = ns.pick_candidates([b, a], set(), CFG["priority_keywords"], [], 36, NOW,
+                                trending_titles=["Anthropic files for IPO at $X valuation"])
+    assert ranked[0].id == "a"
+
+
+def test_same_story_not_repeated():
+    item = _n("x", "Nvidia CEO Jensen Huang unveils new AI chip roadmap", "3媒体が報道: a")
+    assert ns.pick_candidates([item], set(), CFG["priority_keywords"], [], 36, NOW,
+                              used_titles=["Jensen Huang unveils Nvidia AI chip roadmap"]) == []
+
+
+def test_balance_penalty_is_small_tiebreaker():
+    assert topics.balance_penalty("energy", ["energy", "energy", "fx"], 0.5) == 1.0
+    assert topics.balance_penalty("", ["energy"], 0.5) == 0
+
+
+def test_engagement_uses_likes():
+    r = Reaction(id="1", platform="bluesky", lang="en", side="overseas", text="t", url="u", author="a",
+                 posted_at="", fetched_at="", engagement=200)
+    assert attention.engagement([r])["likes"] > attention.engagement([])["likes"]
+
+
+def _script(impact):
+    return Script(hook="h", news_points=["p"], key_figure=None, reactions=[], summary_line="s", title="t",
+                  confidence=0.9, impact=impact)
+
+
+def test_impact_gate():
+    assert gates.gate_impact(_script("")).passed
+    assert gates.gate_impact(_script("円相場への影響に注目が集まっている")).passed
+    assert not gates.gate_impact(_script("株価は上がる")).passed
+    assert not gates.gate_impact(_script("円安が進むのは確実との見方")).passed
+
+
+def test_rumor_gate():
+    n = _n("r", "Company said to weigh sale, sources say", kind="press")
+    n.body_text = "a: Company weighing sale, sources say"
+    s = Script(hook="売却を検討", news_points=["売却を検討している"], key_figure=None, reactions=[],
+               summary_line="s", title="t", confidence=0.9)
+    assert not gates.gate_rumor(n, s).passed
+    s.news_points = ["売却を検討していると報じられている"]
+    assert gates.gate_rumor(n, s).passed
+
+
+def test_gdelt_cluster_requires_two_outlets():
+    arts = [
+        {"title": "Oil prices surge as OPEC extends output cuts", "domain": "a.com", "url": "1", "seendate": "20261206T100000Z"},
+        {"title": "OPEC extends output cuts, oil prices surge", "domain": "b.com", "url": "2", "seendate": "20261206T100000Z"},
+        {"title": "Local bakery wins award for croissants", "domain": "c.com", "url": "3", "seendate": "20261206T100000Z"},
+    ]
+    out = gdelt.to_news(gdelt.cluster(arts), 2)
+    assert len(out) == 1 and out[0].source_kind == "press" and "2媒体" in out[0].summary
+
+
+def test_script_prompt_formats():
+    txt = llm.SCRIPT_PROMPT.format(n_over=1, n_jp=1, region="海外", source_name="x", source_text="x",
+                                   reactions="x", topic_keys="energy, fx")
+    assert '"impact"' in txt and "energy, fx" in txt
