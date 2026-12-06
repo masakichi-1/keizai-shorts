@@ -1,0 +1,390 @@
+{
+  "run_id": "2026-12-07T032650",
+  "mode": "private",
+  "news": {
+    "id": "wp-7bda26d286",
+    "title": "Gambians vote to elect a president amid high unemployment and a cost-of-living crisis.",
+    "summary": "1媒体が報道: AP（話題: 2026 Gambian presidential election）",
+    "url": "https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306",
+    "source_name": "AP（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-05T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Politics and elections\n話題: 2026 Gambian presidential election\nGambians vote to elect a president amid high unemployment and a cost-of-living crisis. Incumbent president and National People's Party leader Adama Barrow faces challenges from both United Democratic Party leader Ousainou Darboe and UNITE leader Talib Ahmed Bensouda.\n出典: AP https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_5",
+    "topic": "geopolitics",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 0.31,
+      "total": 1.31,
+      "keywords": 1.0,
+      "rank_score": 1.61,
+      "engagement": {
+        "reactions": 3.0,
+        "likes": 2.56,
+        "total": 5.56
+      },
+      "final": 7.17
+    }
+  },
+  "script": {
+    "hook": "ガンビアで大統領選挙が投票日を迎える",
+    "news_points": [
+      "高失業率や物価高の中で大統領選の投票が実施されている",
+      "現職のアダマ・バロウ氏に対し、野党指導者らが挑む構図となっている"
+    ],
+    "key_figure": null,
+    "reactions": [
+      {
+        "id": "bsky:3n3ww4u7vvl2y",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "The Gambia holds presidential election as incumbent Adama Barrow seeks third term amid broken promises\n\nAI-drafted, source-cited brief\n\n#AdamaBarrow #OusainouDarboe #WorldNews #News",
+        "url": "https://bsky.app/profile/citelink.news/post/3n3ww4u7vvl2y",
+        "author": "citelink.news",
+        "posted_at": "2026-12-05T18:18:40.071Z",
+        "fetched_at": "2026-12-06T18:31:51.293062+00:00",
+        "translation_ja": "現職のアダマ・バロウ氏が3期目を求めて立候補する中、ガンビアで大統領選挙が行われている",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0
+      },
+      {
+        "id": "bsky:3n3ykxhmpoi2v",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Gambians vote Saturday in presidential election as President Adama Barrow seeks third term, using marble voting system voters say they are proud of\n#Gambia #Elections #Africa",
+        "url": "https://bsky.app/profile/sagire.online/post/3n3ykxhmpoi2v",
+        "author": "sagire.online",
+        "posted_at": "2026-12-06T10:04:07.305891+00:00",
+        "fetched_at": "2026-12-06T18:31:51.293133+00:00",
+        "translation_ja": "ガンビアの有権者が土曜日に大統領選で投票。現職のバロウ氏が3期目を目指す中、住民が誇るビー玉投票システムが使われている",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0
+      },
+      {
+        "id": "bsky:3n3wvn4gywi2d",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "\"A person who gives promises and does not follow up on it – he is not to be trusted,\" said Ousainou Darboe, Barrow's former VP and challenger, on the incumbent's failure to institute term limits.",
+        "url": "https://bsky.app/profile/curiouscats.ai/post/3n3wvn4gywi2d",
+        "author": "curiouscats.ai",
+        "posted_at": "2026-12-05T18:09:51.763935+00:00",
+        "fetched_at": "2026-12-06T18:31:51.293171+00:00",
+        "translation_ja": "「約束を守らない人は信頼に値しない」と、バロウ氏の元副大統領であり対立候補のウサイヌ・ダルボエ氏は、現職が任期制限を設けなかったことを批判した",
+        "stance": "negative",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0
+      }
+    ],
+    "summary_line": "海外ではガンビアの大統領選やアナログな投票方式に関心が寄せられている",
+    "title": "高失業率と物価高の中で行われるガンビア大統領選の海外の反応",
+    "confidence": 0.9,
+    "usable": true,
+    "skip_reason": "",
+    "category": "世界情勢",
+    "impact": ""
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.9"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": true,
+      "detail": "日本0件 / 海外3件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "3件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    },
+    {
+      "name": "画像の権利",
+      "passed": true,
+      "detail": "4枚（CC BY 2.0, CC BY-SA 4.0, CC0, Public domain）"
+    },
+    {
+      "name": "尺（90秒以内）",
+      "passed": true,
+      "detail": "39.4秒"
+    },
+    {
+      "name": "音声",
+      "passed": true,
+      "detail": "VOICEVOX"
+    }
+  ],
+  "status": "failed",
+  "skip_reason": "RuntimeError: アップロード開始に失敗: 401 {\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"Unauthorized\",\n    \"errors\": [\n      {\n        \"message\": \"Unauthorized\",\n        \"domain\": \"youtube.header\",\n        \"reason\": \"youtubeSignupRequired\",\n        \"location\": \"Authorization\",\n        \"locationType\": \"header\"\n      }\n    ]\n  }\n}\n",
+  "video_path": "/home/runner/work/keizai-reaction-shorts/keizai-reaction-shorts/out/2026-12-07T032650/video.mp4",
+  "youtube_video_id": "",
+  "description": "海外ではガンビアの大統領選やアナログな投票方式に関心が寄せられている\n\n■ニュースの出典\nAP（Wikipedia Current events経由）: https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306\n出来事の一覧: Wikipedia「Portal:Current events」（CC BY-SA 4.0） https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_5\n\n■紹介した反応（引用元）\n1. [海外] https://bsky.app/profile/citelink.news/post/3n3ww4u7vvl2y\n2. [海外] https://bsky.app/profile/sagire.online/post/3n3ykxhmpoi2v\n3. [海外] https://bsky.app/profile/curiouscats.ai/post/3n3wvn4gywi2d\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。引用の削除をご希望の方はコメントでお知らせください。\n音声: VOICEVOX:青山龍星\n\n■画像\n・Adama Barrow, President, Republic of the Gambia - 2018 (cropped).jpg / Chatham House / CC BY 2.0 / https://commons.wikimedia.org/wiki/File:Adama_Barrow,_President,_Republic_of_the_Gambia_-_2018_(cropped).jpg\n・Banjul Gambia skyline.jpg / IsaacTuray / CC0 / https://commons.wikimedia.org/wiki/File:Banjul_Gambia_skyline.jpg\n・South African 1994 election ballot paper (description).jpg / Minnekon / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:South_African_1994_election_ballot_paper_(description).jpg\n・米失業率 / BLS（FRED経由） / Public domain / https://fred.stlouisfed.org/series/UNRATE\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #世界情勢 #海外の反応",
+  "candidates": [
+    {
+      "id": "bsky:3n3xy3roaas2f",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Even as the world hurtles towards an increasingly digital future, here's Gambia sticking to an election process that's even more quaintly analog than paper ballots!",
+      "url": "https://bsky.app/profile/beastoftraal.bsky.social/post/3n3xy3roaas2f",
+      "author": "beastoftraal.bsky.social",
+      "posted_at": "2026-12-06T04:26:31.151Z",
+      "fetched_at": "2026-12-06T18:31:51.293048+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    },
+    {
+      "id": "bsky:3n3ykneklht2g",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "ECSL Chairman Edmond Alpha Joins ECOWAS Electoral Peer Support Mission Ahead of Gambia Presidential Election",
+      "url": "https://bsky.app/profile/sierraloaded.bsky.social/post/3n3ykneklht2g",
+      "author": "sierraloaded.bsky.social",
+      "posted_at": "2026-12-06T09:58:28.519Z",
+      "fetched_at": "2026-12-06T18:31:51.293058+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3ww4u7vvl2y",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "The Gambia holds presidential election as incumbent Adama Barrow seeks third term amid broken promises\n\nAI-drafted, source-cited brief\n\n#AdamaBarrow #OusainouDarboe #WorldNews #News",
+      "url": "https://bsky.app/profile/citelink.news/post/3n3ww4u7vvl2y",
+      "author": "citelink.news",
+      "posted_at": "2026-12-05T18:18:40.071Z",
+      "fetched_at": "2026-12-06T18:31:51.293062+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3y3mjdla22q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Developing story – details may change\nTVC News: “Gambia Uses Marble Voting System In Presidential Election”\nGovernment and politics · Nigeria · 1 report\nRead: TVC News\n#NigeriaNow",
+      "url": "https://bsky.app/profile/unusualsnews.users.unusuals.worldofchampionsnetwork.com.ng/post/3n3y3mjdla22q",
+      "author": "unusualsnews.users.unusuals.worldofchampionsnetwork.com.ng",
+      "posted_at": "2026-12-06T05:29:01.603637Z",
+      "fetched_at": "2026-12-06T18:31:51.293091+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3ymzlbvqc2z",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "The Gambia held its presidential election on December 5, with seven candidates contesting the presidency, according to the Independent Electoral Commission (IEC).\n\niec.gm/the-2026-pre...",
+      "url": "https://bsky.app/profile/pollsnpols.bsky.social/post/3n3ymzlbvqc2z",
+      "author": "pollsnpols.bsky.social",
+      "posted_at": "2026-12-06T10:41:05.933Z",
+      "fetched_at": "2026-12-06T18:31:51.293096+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3tztzru5c2q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Developing story – details may change\nBusinessAMLive: “Gambia Election: Rights groups warn against internet shutdown, media crackdown”\nTechnology · Nigeria · 1 report\nRead: BusinessAMLive\n#NigeriaNow",
+      "url": "https://bsky.app/profile/unusualsnews.users.unusuals.worldofchampionsnetwork.com.ng/post/3n3tztzru5c2q",
+      "author": "unusualsnews.users.unusuals.worldofchampionsnetwork.com.ng",
+      "posted_at": "2026-12-04T14:46:50.015638Z",
+      "fetched_at": "2026-12-06T18:31:51.293100+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3ykxhmpoi2v",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Gambians vote Saturday in presidential election as President Adama Barrow seeks third term, using marble voting system voters say they are proud of\n#Gambia #Elections #Africa",
+      "url": "https://bsky.app/profile/sagire.online/post/3n3ykxhmpoi2v",
+      "author": "sagire.online",
+      "posted_at": "2026-12-06T10:04:07.305891+00:00",
+      "fetched_at": "2026-12-06T18:31:51.293133+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3xkbpopxd2b",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Barrow says his chances are high after voting in Gambian presidential election\n\nAI summary from 10 sources. #News #WorldNews #Gambia",
+      "url": "https://bsky.app/profile/ungated.fyi/post/3n3xkbpopxd2b",
+      "author": "ungated.fyi",
+      "posted_at": "2026-12-06T00:17:59Z",
+      "fetched_at": "2026-12-06T18:31:51.293152+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3wvn4gywi2d",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "\"A person who gives promises and does not follow up on it – he is not to be trusted,\" said Ousainou Darboe, Barrow's former VP and challenger, on the incumbent's failure to institute term limits.",
+      "url": "https://bsky.app/profile/curiouscats.ai/post/3n3wvn4gywi2d",
+      "author": "curiouscats.ai",
+      "posted_at": "2026-12-05T18:09:51.763935+00:00",
+      "fetched_at": "2026-12-06T18:31:51.293171+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    }
+  ],
+  "assets": [
+    {
+      "path": "/home/runner/work/keizai-reaction-shorts/keizai-reaction-shorts/out/2026-12-07T032650/person_6b988ff14f.jpg",
+      "kind": "photo",
+      "title": "Adama Barrow, President, Republic of the Gambia - 2018 (cropped).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Adama_Barrow,_President,_Republic_of_the_Gambia_-_2018_(cropped).jpg",
+      "author": "Chatham House",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "path": "/home/runner/work/keizai-reaction-shorts/keizai-reaction-shorts/out/2026-12-07T032650/asset_65c6105b68.jpg",
+      "kind": "photo",
+      "title": "Banjul Gambia skyline.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Banjul_Gambia_skyline.jpg",
+      "author": "IsaacTuray",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "path": "/home/runner/work/keizai-reaction-shorts/keizai-reaction-shorts/out/2026-12-07T032650/asset_d864412b4a.jpg",
+      "kind": "photo",
+      "title": "South African 1994 election ballot paper (description).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:South_African_1994_election_ballot_paper_(description).jpg",
+      "author": "Minnekon",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "path": "/home/runner/work/keizai-reaction-shorts/keizai-reaction-shorts/out/2026-12-07T032650/chart_UNRATE.png",
+      "kind": "chart",
+      "title": "米失業率",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+      "author": "BLS（FRED経由）",
+      "license": "Public domain",
+      "license_url": ""
+    }
+  ],
+  "audio": {
+    "style": "pop",
+    "bpm": 148,
+    "key": "F",
+    "progression": [
+      0,
+      5,
+      7,
+      0,
+      0,
+      5,
+      7,
+      7
+    ],
+    "source": "generated-in-repo (CC0)",
+    "bgm_volume": 0.16
+  },
+  "topic": "geopolitics"
+}
