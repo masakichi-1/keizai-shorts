@@ -148,3 +148,32 @@ def test_reaction_search_falls_back_to_broader_queries(monkeypatch):
     q = {"en_query": "Nvidia Blackwell delay", "ja_query": "エヌビディア 遅延", "en_more": ["Nvidia"], "ja_more": ["半導体"]}
     got = pipeline.collect_reactions(_n("n", "t"), q, s, B())
     assert sum(r.side == "overseas" for r in got) == 10 and sum(r.side == "jp" for r in got) == 10
+
+
+def test_ascii_keywords_match_whole_words_only():
+    assert topics.classify(_n("s", "Garth Brooks said he will tour again"), TOPICS) is None
+    assert topics.classify(_n("a", "AI chip demand lifts shares"), TOPICS)["key"] == "tech"
+
+
+def test_gemini_falls_back_to_lite_model(monkeypatch):
+    calls = []
+
+    class R:
+        def __init__(self, code, text=""):
+            self.status_code, self.text = code, text
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]}
+
+    def post(url, **k):
+        calls.append(url)
+        return R(429, "You exceeded your current quota") if "3.6" in url else R(200)
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    g = llm.GeminiLLM("k", "gemini-3.6-flash")
+    assert g._call("x", g.model) == {"ok": True}
+    assert g._call("x", g.model) == {"ok": True}
+    assert sum("3.6" in u for u in calls) == 1  # 上限に達したモデルは2回目から飛ばす

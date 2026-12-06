@@ -13,10 +13,12 @@ from .models import NewsItem
 
 def classify(item: NewsItem, topics: list[dict]) -> dict | None:
     """見出し＋要約に含まれるキーワードの数が最も多いジャンル。1つも当たらなければ None。"""
-    text = f"{item.title} {item.summary}".lower()
+    from .sources.news import has_term
+
+    text = f"{item.title} {item.summary}"
     best, best_n = None, 0
     for t in topics:
-        n = sum(1 for k in t.get("keywords", []) if k.lower() in text)
+        n = sum(1 for k in t.get("keywords", []) if has_term(text, k))
         if n > best_n:
             best, best_n = t, n
     return best

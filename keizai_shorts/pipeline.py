@@ -302,6 +302,8 @@ def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: L
     for it in items:
         t = tp.classify(it, topics_cfg)
         it.topic = t["key"] if t else ""
+    # 一般報道は、どれかの経済ジャンルに当てはまるものだけ（事件・芸能などを除く）
+    items = [it for it in items if it.source_kind != "press" or it.topic]
     bal = sources_cfg.get("topic_balance", {})
     recent = tp.recent_topics(s.ledger_dir, bal.get("recent_runs", 4))
     per = bal.get("penalty_per_recent", 0.5)

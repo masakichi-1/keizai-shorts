@@ -124,11 +124,19 @@ def fetch_body(url: str, max_chars: int = 12000) -> str:
         return ""
 
 
+def has_term(text: str, term: str) -> bool:
+    """英数字の語は単語として一致したときだけ（"AI" が "said" に当たらないように）。日本語は部分一致。"""
+    t = term.lower()
+    if re.fullmatch(r"[a-z0-9&.$%' -]+", t):
+        return re.search(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])", text.lower()) is not None
+    return t in text.lower()
+
+
 def score(item: NewsItem, priority: list[str], skip: list[str]) -> float:
-    text = f"{item.title} {item.summary}".lower()
-    if any(k.lower() in text for k in skip):
+    text = f"{item.title} {item.summary}"
+    if any(has_term(text, k) for k in skip):
         return -1
-    return float(sum(1 for k in priority if k.lower() in text))
+    return float(sum(1 for k in priority if has_term(text, k)))
 
 
 def trend_score(item: NewsItem, trending_titles: list[str]) -> float:

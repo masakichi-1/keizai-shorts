@@ -127,12 +127,17 @@ def _extract_json(text: str) -> dict:
 class GeminiLLM:
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str, verify_model: str = ""):
+    # 混雑（503）や無料枠の上限（429）のときに順に切り替える予備のモデル。無料枠はモデルごとに別枠。
+    FALLBACKS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+
+    def __init__(self, api_key: str, model: str, verify_model: str = "", fallbacks: tuple[str, ...] | None = None):
         if not api_key:
             raise ValueError("GEMINI_API_KEY が未設定です（Google AI Studio で無料発行できます）")
         self.api_key = api_key
         self.model = model
         self.verify_model = verify_model or model
+        self.fallbacks = tuple(fallbacks if fallbacks is not None else self.FALLBACKS)
+        self.dead: set[str] = set()  # この実行中に上限に達したモデル（以後は飛ばす）
 
     def _call(self, prompt: str, model: str, temperature: float = 0.4) -> dict:
         body = {
@@ -140,18 +145,25 @@ class GeminiLLM:
             "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
         }
         last = None
-        for attempt in range(4):
-            r = requests.post(
-                API.format(model=model), params={"key": self.api_key}, json=body, timeout=120
-            )
-            if r.status_code in (429, 500, 503):  # 無料枠のレート制限は待って再試行
-                last = r.text[:300]
-                time.sleep(15 * (attempt + 1))
-                continue
-            r.raise_for_status()
-            data = r.json()
-            parts = data["candidates"][0]["content"]["parts"]
-            return _extract_json("".join(p.get("text", "") for p in parts))
+        chain = [m for m in dict.fromkeys((model, *self.fallbacks)) if m not in self.dead]
+        for m in chain:
+            for attempt in range(2):
+                try:
+                    r = requests.post(API.format(model=m), params={"key": self.api_key}, json=body, timeout=90)
+                except requests.Timeout:
+                    last = f"{m}: timeout"
+                    break  # 遅いモデルは待たずに次へ
+                if r.status_code in (429, 500, 503):
+                    last = f"{m}: {r.status_code} {r.text[:200]}"
+                    if r.status_code == 429 and "quota" in r.text.lower():
+                        self.dead.add(m)  # 1日の上限。今日はもう使わない
+                        break
+                    time.sleep(10 * (attempt + 1))
+                    continue
+                r.raise_for_status()
+                data = r.json()
+                parts = data["candidates"][0]["content"]["parts"]
+                return _extract_json("".join(p.get("text", "") for p in parts))
         raise RuntimeError(f"Gemini API が応答しません: {last}")
 
     def search_queries(self, news: NewsItem) -> dict:

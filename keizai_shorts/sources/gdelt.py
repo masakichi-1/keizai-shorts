@@ -111,20 +111,25 @@ def to_news(clusters: list[list[dict]], min_outlets: int = 2) -> list[NewsItem]:
 
 def _fetch_retry(q: str, pause: float) -> list[dict]:
     """429（呼びすぎ）のときは少し待って最大2回まで取り直す。"""
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             return fetch(q, maxrecords=150)
         except requests.HTTPError as exc:
-            if exc.response is None or exc.response.status_code != 429 or attempt == 2:
+            if exc.response is None or exc.response.status_code != 429 or attempt == 1:
                 raise
-            time.sleep(pause * (attempt + 2))
+            time.sleep(pause * 2)
     return []
 
 
-def fetch_news(queries: dict | None = None, min_outlets: int = 2, pause: float = 8.0) -> list[NewsItem]:
+def fetch_news(queries: dict | None = None, min_outlets: int = 2, pause: float = 8.0,
+               budget_seconds: float = 300) -> list[NewsItem]:
     """GDELT は1リクエスト/5秒程度の利用を求めているので、間隔を空けて順に取る。"""
     arts, seen_urls = [], set()
+    start = time.monotonic()
     for i, q in enumerate((queries or DEFAULT_QUERIES).values()):
+        if time.monotonic() - start > budget_seconds:  # 混雑時に動画作りの時間を食いつぶさない
+            log.warning("GDELT: time budget used up after %d queries", i)
+            break
         if i and pause:
             time.sleep(pause)
         try:
