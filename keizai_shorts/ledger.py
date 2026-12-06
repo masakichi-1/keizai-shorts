@@ -34,11 +34,12 @@ class Ledger:
         cur["updated_at"] = datetime.now(timezone.utc).isoformat()
         self.seen[news_id] = cur
 
-    def save_run(self, rec: RunRecord) -> Path:
+    def save_run(self, rec: RunRecord, suffix: str = "") -> Path:
+        """1回の実行で複数のニュースを試すので、試した順に -1, -2 … を付けて別々に残す。"""
         month = rec.run_id[:7]
         d = self.root / "runs" / month
         d.mkdir(parents=True, exist_ok=True)
-        p = d / f"{rec.run_id}.json"
+        p = d / f"{rec.run_id}{suffix}.json"
         p.write_text(json.dumps(rec.to_dict(), ensure_ascii=False, indent=2))
         self.seen_path.write_text(json.dumps(self.seen, ensure_ascii=False, indent=2, sort_keys=True))
         return p

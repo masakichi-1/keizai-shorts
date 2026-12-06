@@ -26,15 +26,27 @@ def by_key(topics: list[dict], key: str | None) -> dict | None:
     return next((t for t in topics if t["key"] == key), None)
 
 
-def gdelt_queries(topics: list[dict]) -> dict[str, str]:
-    """ジャンルごとに英語圏・日本語の見出し検索語を作る。"""
+def gdelt_queries(topics: list[dict], per_query: int = 4) -> dict[str, str]:
+    """ジャンルの検索語を数個ずつまとめて、英語圏・日本語の見出し検索語を作る。
+
+    GDELT は短い間隔で多く呼ぶと 429 で断られるので、1回の実行で叩く数を少なくする（32本→14本）。
+    """
     q = {}
-    for t in topics:
-        if t.get("gdelt_en"):
-            q[f"{t['key']}_en"] = f"{t['gdelt_en']} sourcelang:english"
-        if t.get("gdelt_ja"):
-            q[f"{t['key']}_ja"] = f"{t['gdelt_ja']} sourcelang:japanese"
+    for lang, field in (("english", "gdelt_en"), ("japanese", "gdelt_ja")):
+        # GDELT の括弧は OR 専用なので、「(A OR B) (C OR D)」のような AND を含む式はまとめずに単独で投げる
+        simple = [t for t in topics if t.get(field) and t[field].strip().count("(") <= 1]
+        compound = [t for t in topics if t.get(field) and t[field].strip().count("(") > 1]
+        for i in range(0, len(simple), per_query):
+            ors = " OR ".join(_inner(t[field]) for t in simple[i:i + per_query])
+            q[f"{lang}_{i // per_query}"] = f"({ors}) sourcelang:{lang}"
+        for t in compound:
+            q[f"{t['key']}_{lang}"] = f"{t[field]} sourcelang:{lang}"
     return q
+
+
+def _inner(expr: str) -> str:
+    e = expr.strip()
+    return e[1:-1] if e.startswith("(") and e.endswith(")") else e
 
 
 def recent_topics(ledger_dir: Path, n: int) -> list[str]:

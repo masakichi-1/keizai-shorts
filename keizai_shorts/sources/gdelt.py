@@ -109,14 +109,26 @@ def to_news(clusters: list[list[dict]], min_outlets: int = 2) -> list[NewsItem]:
     return out
 
 
-def fetch_news(queries: dict | None = None, min_outlets: int = 2, pause: float = 5.5) -> list[NewsItem]:
+def _fetch_retry(q: str, pause: float) -> list[dict]:
+    """429（呼びすぎ）のときは少し待って最大2回まで取り直す。"""
+    for attempt in range(3):
+        try:
+            return fetch(q, maxrecords=150)
+        except requests.HTTPError as exc:
+            if exc.response is None or exc.response.status_code != 429 or attempt == 2:
+                raise
+            time.sleep(pause * (attempt + 2))
+    return []
+
+
+def fetch_news(queries: dict | None = None, min_outlets: int = 2, pause: float = 8.0) -> list[NewsItem]:
     """GDELT は1リクエスト/5秒程度の利用を求めているので、間隔を空けて順に取る。"""
     arts, seen_urls = [], set()
     for i, q in enumerate((queries or DEFAULT_QUERIES).values()):
         if i and pause:
             time.sleep(pause)
         try:
-            for a in fetch(q, maxrecords=75):
+            for a in _fetch_retry(q, pause):
                 if a.get("url") not in seen_urls:
                     seen_urls.add(a.get("url"))
                     arts.append(a)

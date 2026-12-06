@@ -32,7 +32,7 @@ MAX_SECONDS = 90.0  # 横型の通常動画なので約1分〜1分半まで
 # ---------- 収集 ----------
 
 def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Bluesky | None) -> list[Reaction]:
-    since = datetime.fromisoformat(news.published_at) - timedelta(hours=6)
+    since = datetime.fromisoformat(news.published_at) - timedelta(hours=24)
     since_iso = since.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out: list[Reaction] = []
 
@@ -43,11 +43,28 @@ def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Blues
             log.warning("reaction source failed: %s", exc)
             return []
 
+    def tries(key: str) -> list[str]:
+        more = queries.get(key.split("_")[0] + "_more") or []
+        qs = [queries.get(key, "")] + [m for m in more if isinstance(m, str)]
+        return [q.strip() for q in qs if q and q.strip()][:3]
+
+    want = s.min_reactions_per_side * 3  # 選別で減るので多めに集める
     if bsky and bsky.ready:
-        out += safe(bsky.search, queries.get("en_query", ""), "en", since_iso, "overseas")
-        out += safe(bsky.search, queries.get("ja_query", ""), "ja", since_iso, "jp")
+        for lang, side, key in (("en", "overseas", "en_query"), ("ja", "jp", "ja_query")):
+            got: list[Reaction] = []
+            for q in tries(key):  # 具体的な語から順に、足りなければ広い語で
+                got = rx.dedupe(got + safe(bsky.search, q, lang, since_iso, side))
+                log.info("bluesky %s %r -> %d", lang, q, len(got))
+                if len(got) >= want:
+                    break
+            out += got
     if s.enable_hackernews:
-        out += safe(rx.hackernews, queries.get("en_query", ""), int(since.timestamp()))
+        for q in tries("en_query"):
+            hn = safe(rx.hackernews, q, int(since.timestamp()))
+            log.info("hackernews %r -> %d", q, len(hn))
+            out += hn
+            if len(hn) >= want:
+                break
     if s.enable_hatena:
         out += safe(rx.hatena, news.url)
     return rx.dedupe(out)
@@ -250,7 +267,7 @@ def run(s: Settings, fixture_path: Path | None = None) -> RunRecord:
                               "final": round(news.attention.get("rank_score", 0) + eng["total"], 2)}
         candidates_news.sort(key=lambda n: n.attention.get("final", 0), reverse=True)
 
-    for news in candidates_news:
+    for i, news in enumerate(candidates_news, 1):
         if not news.topic:
             t = tp.classify(news, topics_cfg)
             news.topic = t["key"] if t else ""
@@ -263,7 +280,7 @@ def run(s: Settings, fixture_path: Path | None = None) -> RunRecord:
             done = False
         if not s.offline:
             ledger.mark(news.id, rec.status, run_id)
-        ledger.save_run(rec)
+        ledger.save_run(rec, f"-{i}")
         if done:
             return rec
         log.info("skip %s: %s", news.title, rec.skip_reason)
@@ -307,6 +324,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     else:
         raw_cands = collect_reactions(news, llm.search_queries(news), s, bsky)
     cands = gates.filter_candidates(raw_cands, banned)
+    log.info("reactions for %r: %d collected, %d usable", news.title[:60], len(raw_cands), len(cands))
     cands = [r for r in cands if r.side == "jp"][:25] + [r for r in cands if r.side == "overseas"][:25]
     rec.candidates = cands
     if not enough_for(news, cands, s.min_reactions_per_side):

@@ -27,7 +27,7 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-def clean_candidate(text: str, banned: list[str], min_len: int = 12, max_len: int = 220) -> bool:
+def clean_candidate(text: str, banned: list[str], min_len: int = 12, max_len: int = 260) -> bool:
     """引用候補にしてよいか（個人情報・リンク・暴言・長すぎる投稿を除外）。"""
     t = (text or "").strip()
     if not (min_len <= len(t) <= max_len):

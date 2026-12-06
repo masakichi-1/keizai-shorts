@@ -35,8 +35,11 @@ def test_classify():
 
 def test_gdelt_queries_cover_all_genres_in_english_and_japanese():
     q = topics.gdelt_queries(TOPICS)
-    assert len(q) == 32
+    assert len(q) <= 16  # 1回の実行で叩く数を少なく（429対策）
     assert all(v.endswith(("sourcelang:english", "sourcelang:japanese")) for v in q.values())
+    joined = " ".join(q.values())
+    for t in TOPICS:  # 全ジャンルの語がどこかに入っている
+        assert t["gdelt_en"].strip("()").split(" OR ")[0] in joined
 
 
 def test_ranked_by_attention_not_keywords():
@@ -108,3 +111,40 @@ def test_script_prompt_formats():
     txt = llm.SCRIPT_PROMPT.format(n_over=1, n_jp=1, region="海外", source_name="x", source_text="x",
                                    reactions="x", topic_keys="energy, fx")
     assert '"impact"' in txt and "energy, fx" in txt
+
+
+def test_gdelt_retries_on_429(monkeypatch):
+    import requests
+    calls = []
+
+    class R:
+        status_code = 429
+
+    def fake(q, maxrecords=150):
+        calls.append(q)
+        if len(calls) < 2:
+            raise requests.HTTPError(response=R())
+        return [{"title": "x"}]
+
+    monkeypatch.setattr(gdelt, "fetch", fake)
+    monkeypatch.setattr(gdelt.time, "sleep", lambda s: None)
+    assert gdelt._fetch_retry("q", 1) == [{"title": "x"}] and len(calls) == 2
+
+
+def test_reaction_search_falls_back_to_broader_queries(monkeypatch):
+    from keizai_shorts import pipeline
+    from keizai_shorts.config import load_settings
+
+    def mk(i, side, lang):
+        return Reaction(id=f"{side}{i}", platform="bluesky", lang=lang, side=side, text=f"{side} opinion number {i} about this",
+                        url="u", author="a", posted_at="", fetched_at="")
+
+    class B:
+        ready = True
+        def search(self, q, lang, since, side):
+            return [mk(i, side, lang) for i in range(10)] if q in ("Nvidia", "半導体") else []
+
+    s = load_settings(mode="dry-run", offline=False, enable_hackernews=False)
+    q = {"en_query": "Nvidia Blackwell delay", "ja_query": "エヌビディア 遅延", "en_more": ["Nvidia"], "ja_more": ["半導体"]}
+    got = pipeline.collect_reactions(_n("n", "t"), q, s, B())
+    assert sum(r.side == "overseas" for r in got) == 10 and sum(r.side == "jp" for r in got) == 10
