@@ -94,13 +94,14 @@ VERIFY_PROMPT = """あなたは厳格なファクトチェッカーです。以�
 - claims: 台本の hook / news_points / key_figure / summary_line / impact に含まれる事実の主張それぞれについて、出典テキストで裏付けられるか（supported）。意見・感想の要約（summary_line の「〜という声」など）は、反応一覧で裏付けられれば supported とする。
 - translations: 各反応の翻訳が原文の意味を変えていないか（faithful）。誇張・付け足し・省略による意味の変化があれば false。
 - relevance: 各反応が、このニュースそのもの（同じ国・同じ会社・同じ出来事）についての投稿か（about_this_news）。似た話題でも別の国・別の会社・別の出来事についての投稿なら false。
+  あわせて、一般の人の感想・意見か（personal_opinion）。ニュースの要約・見出し・関係者の発言の引用を流しただけの投稿、報道機関やbotの投稿なら false。
 - investment_advice: 台本全体が特定の金融商品の売買を勧める内容を含むなら true。
 - defamation_risk: 個人・企業への断定的な中傷や事実でない批判を含むなら true。
 - confidence: 検証結果への自信（0〜1）。
 
 出力: {{"claims": [{{"text": "...", "supported": true, "evidence": "出典の該当箇所"}}],
  "translations": [{{"id": "...", "faithful": true, "note": ""}}],
- "relevance": [{{"id": "...", "about_this_news": true, "note": ""}}],
+ "relevance": [{{"id": "...", "about_this_news": true, "personal_opinion": true, "note": ""}}],
  "investment_advice": false, "defamation_risk": false, "confidence": 0.0}}
 
 出典テキスト:

@@ -213,6 +213,8 @@ def gate_llm_verify(v: dict, min_conf: float) -> GateResult:
     for r in v.get("relevance", []):
         if not r.get("about_this_news"):
             problems.append(f"別の話題への反応: {r.get('id')} {r.get('note', '')}")
+        elif r.get("personal_opinion") is False:
+            problems.append(f"感想ではなく報道の転載: {r.get('id')} {r.get('note', '')}")
     if v.get("investment_advice"):
         problems.append("投資助言の疑い")
     if v.get("defamation_risk"):

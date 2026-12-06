@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import io
 import logging
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
@@ -72,17 +73,37 @@ KEYWORDS = [  # LLM が選ばなかったときの予備
 ]
 
 
+# 国・地域のデータ。ニュースの本文にその国の話が出てこないときは使わない（ガンビアの選挙に米失業率、を防ぐ）
+GLOBAL = {"wti", "us_natgas", "usd_jpy"}  # 世界の市場の値なので国を問わない
+US_RE = re.compile(r"\b(U\.S\.|US|USA|United States|America|American|Fed|Federal Reserve|FOMC|Wall Street|Treasury|Washington)\b|米国|アメリカ|米連邦|FRB")
+JP_RE = re.compile(r"\b(Japan|Japanese|Bank of Japan|BOJ|Tokyo)\b|日本|日銀|国内")
+EU_RE = re.compile(r"\b(ECB|euro ?zone|European Central Bank)\b|欧州中銀|ユーロ圏")
+
+
+def fits_region(key: str, text: str) -> bool:
+    if key in GLOBAL:
+        return True
+    if key.startswith("us_"):
+        return bool(US_RE.search(text))
+    if key.startswith("jp_"):
+        return bool(JP_RE.search(text))
+    if key.startswith("ecb_"):
+        return bool(EU_RE.search(text))
+    return True
+
+
 def choose_series(key: str | None, text: str, region: str) -> str | None:
-    if key in SERIES:
+    if key in SERIES and fits_region(key, text):
         return key
     low = text.lower()
     for words, k in KEYWORDS:
         if any(w.lower() in low for w in words):
             if region == "jp" and k == "us_policy_rate":
-                return "jp_short_rate"
-            if region == "jp" and k == "us_cpi":
-                return "jp_cpi"
-            return k
+                k = "jp_short_rate"
+            elif region == "jp" and k == "us_cpi":
+                k = "jp_cpi"
+            if fits_region(k, text):
+                return k
     return None
 
 

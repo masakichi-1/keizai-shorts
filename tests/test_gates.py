@@ -110,3 +110,10 @@ def test_llm_verify_rejects_off_topic_reactions():
     v = {"claims": [], "translations": [], "confidence": 0.9,
          "relevance": [{"id": "bsky:1", "about_this_news": False, "note": "スイス中銀の話"}]}
     assert not gate_llm_verify(v, 0.75).passed
+
+
+def test_llm_verify_rejects_reposted_news_as_reactions():
+    from keizai_shorts.gates import gate_llm_verify
+    v = {"claims": [], "translations": [], "confidence": 0.9,
+         "relevance": [{"id": "bsky:1", "about_this_news": True, "personal_opinion": False, "note": "見出しの転載"}]}
+    assert not gate_llm_verify(v, 0.75).passed

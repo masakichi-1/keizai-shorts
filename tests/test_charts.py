@@ -29,3 +29,12 @@ def test_chart_asset_and_layers(tmp_path):
     assert front is a and rear.path != front.path and rear.kind == "photo"
     front, rear = react_layers([gen, photo], None, 0)
     assert front is photo and rear is gen
+
+
+def test_country_charts_only_when_the_story_is_about_that_country():
+    from keizai_shorts.charts import choose_series
+    gambia = "Gambians vote amid high unemployment and a cost-of-living crisis."
+    assert choose_series(None, gambia, "overseas") is None
+    assert choose_series("us_unemployment", gambia, "overseas") is None
+    assert choose_series(None, "US unemployment rises to 4.6%", "overseas") == "us_unemployment"
+    assert choose_series(None, "OPEC agrees to extend crude output cuts", "overseas") == "wti"
