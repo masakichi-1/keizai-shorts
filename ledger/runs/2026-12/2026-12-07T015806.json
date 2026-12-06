@@ -1,0 +1,42 @@
+{
+  "run_id": "2026-12-07T015806",
+  "mode": "private",
+  "news": {
+    "id": "gd-cd5b3e0529",
+    "title": "Elon Musk SpaceX Just Gave Bloom Energy Investors 4 . 3 Billion Reasons to Be Optimistic",
+    "summary": "2媒体が報道: aol.com、fool.com",
+    "url": "https://www.aol.com/articles/elon-musks-spacex-just-gave-203502000.html",
+    "source_name": "aol.com ほか1媒体（GDELT経由）",
+    "region": "overseas",
+    "published_at": "2026-12-05T21:30:00+00:00",
+    "source_kind": "press",
+    "body_text": "aol.com: Elon Musk SpaceX Just Gave Bloom Energy Investors 4 . 3 Billion Reasons to Be Optimistic\nfool.com: Elon Musk SpaceX Just Gave Bloom Energy Investors 4 . 3 Billion Reasons to Be Optimistic",
+    "topic": "",
+    "attention": {
+      "outlets": 2.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 0.91,
+      "total": 2.91,
+      "keywords": 0.0,
+      "rank_score": 2.91,
+      "engagement": {
+        "reactions": 0.4,
+        "likes": 1.61,
+        "total": 2.01
+      },
+      "final": 4.92
+    }
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外0件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "",
+  "candidates": [],
+  "assets": [],
+  "audio": {},
+  "topic": ""
+}
