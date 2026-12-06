@@ -94,7 +94,10 @@ def gate_usable(s: Script, min_conf: float) -> GateResult:
 
 def gate_sources(news: NewsItem, reactions: list[Reaction], sources_cfg: dict) -> GateResult:
     enabled = {f["name"] for f in sources_cfg.get("news_feeds", []) if f.get("enabled")}
-    press_ok = news.source_kind == "press" and sources_cfg.get("gdelt", {}).get("enabled") and "GDELT" in news.source_name
+    press_ok = news.source_kind == "press" and (
+        (sources_cfg.get("gdelt", {}).get("enabled") and "GDELT" in news.source_name)
+        or (sources_cfg.get("wikipedia_current_events", {}).get("enabled") and "Wikipedia Current events" in news.source_name)
+    )
     if news.source_kind != "sample" and news.source_name not in enabled and not press_ok:
         return GateResult("ソース許可リスト", False, f"許可されていないニュースソース: {news.source_name}")
     bad = [r.id for r in reactions if r.platform not in ALLOWED_PLATFORMS]

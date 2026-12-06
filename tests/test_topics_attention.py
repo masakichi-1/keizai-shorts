@@ -177,3 +177,30 @@ def test_gemini_falls_back_to_lite_model(monkeypatch):
     assert g._call("x", g.model) == {"ok": True}
     assert g._call("x", g.model) == {"ok": True}
     assert sum("3.6" in u for u in calls) == 1  # 上限に達したモデルは2回目から飛ばす
+
+
+WIKI = """{{Current events|year=2026|month=12|day=6|content=
+<!-- All news items below this line -->
+'''Business and economy'''
+*[[Nvidia]]
+**Nvidia announces a [[United States dollar|US$]]5 billion investment in [[Japan]]ese chip plants. [https://www.reuters.com/x (Reuters)] [https://apnews.com/y (AP)]
+*[[OPEC]] agrees to extend oil output cuts through March. [https://www.bbc.com/z (BBC News)]
+'''Arts and culture'''
+*Singer wins award at a festival held in the city tonight. [https://example.com/a (Variety)]
+}}"""
+
+
+def test_wikipedia_current_events_parse():
+    from datetime import date
+    from keizai_shorts.sources import wikinews
+    items = wikinews.parse(WIKI, date(2026, 12, 6))
+    assert len(items) == 3
+    nv = items[0]
+    assert nv.title.startswith("Nvidia announces a US$5 billion investment in Japanese chip plants")
+    assert nv.region == "jp" and nv.url == "https://www.reuters.com/x" and "2媒体" in nv.summary
+    assert "Wikipedia Current events" in nv.source_name and "Portal:Current_events/2026_December_6" in nv.body_text
+    assert topics.classify(items[1], TOPICS)["key"] == "energy"
+    assert topics.classify(items[2], TOPICS) is None  # 経済ジャンル外は候補から外れる
+    from keizai_shorts import gates
+    cfg = {"news_feeds": [], "wikipedia_current_events": {"enabled": True}}
+    assert gates.gate_sources(nv, [], cfg).passed

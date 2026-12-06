@@ -499,5 +499,9 @@
     "recent_runs": 4,
     "penalty_per_recent": 0.5,
     "_comment": "注目度を優先し、直近4回で同じジャンルが続いたときだけ少し点数を下げる"
+  },
+  "wikipedia_current_events": {
+    "enabled": true,
+    "_comment": "英語版Wikipediaの「Current events」。編集者が報道を確認して載せた出来事（出典付き）。本文はCC BY-SAなので要約して使い、説明欄でWikipediaと出典を明記する。"
   }
 }

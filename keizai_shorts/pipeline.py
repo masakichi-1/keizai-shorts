@@ -5,6 +5,7 @@ import copy
 import math
 import json
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from .audio import bgm_tempo, mix
 from .render import assemble, build_segments, probe_duration
 from .charts import Series, chart_asset, choose_series, render_chart
 from .visuals import Asset, generated_visual, logo_search, name_card, pick_assets, portrait_search
-from .sources import gdelt
+from .sources import gdelt, wikinews
 from .sources import news as news_src
 from .sources import reactions as rx
 from .tts import VoiceVox
@@ -205,7 +206,11 @@ def choose_logo(raw: dict, workdir: Path, font: str, offline: bool) -> Asset | N
 
 
 def build_description(news: NewsItem, script: Script, credit: str, assets: list[Asset] | None = None) -> str:
-    lines = [script.summary_line, *([script.impact] if getattr(script, "impact", "") else []), "", "■ニュースの出典", f"{news.source_name}: {news.url}", "",
+    src = ["■ニュースの出典", f"{news.source_name}: {news.url}"]
+    wiki = re.search(r"https://en\.wikipedia\.org/wiki/Portal:\S+", news.body_text or "")
+    if wiki:  # Wikipedia の本文は CC BY-SA。出来事の一覧として出典を明記する
+        src.append(f"出来事の一覧: Wikipedia「Portal:Current events」（CC BY-SA 4.0） {wiki.group(0)}")
+    lines = [script.summary_line, *([script.impact] if getattr(script, "impact", "") else []), "", *src, "",
              "■紹介した反応（引用元）"]
     for i, r in enumerate(script.reactions, 1):
         side = "日本" if r.side == "jp" else "海外"
@@ -290,10 +295,12 @@ def run(s: Settings, fixture_path: Path | None = None) -> RunRecord:
 def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: Ledger, top: int = 5) -> list[NewsItem]:
     """その日のニュースを全ジャンルから集め、注目度の高い順に上位を返す。"""
     items = news_src.fetch_feeds(sources_cfg["news_feeds"])
+    if sources_cfg.get("wikipedia_current_events", {}).get("enabled"):
+        items += wikinews.fetch_news(days=2)
     gd = sources_cfg.get("gdelt", {})
     if gd.get("enabled"):
         queries = gd.get("queries") or (tp.gdelt_queries(topics_cfg) if topics_cfg else None)
-        items += gdelt.fetch_news(queries, gd.get("min_outlets", 2))
+        items += gdelt.fetch_news(queries, gd.get("min_outlets", 2), budget_seconds=gd.get("budget_seconds", 150))
     try:
         trending = rx.hn_front_page_titles()
     except Exception as exc:
