@@ -17,7 +17,11 @@ def gemini(key: str) -> str:
     model = os.environ.get("GEMINI_MODEL") or "gemini-3.6-flash"
     r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                       headers={"x-goog-api-key": key}, json={"contents": [{"parts": [{"text": "OK"}]}]}, timeout=60)
-    return "OK" if r.ok else f"NG (HTTP {r.status_code})"
+    if r.ok:
+        return "OK"
+    if r.status_code in (429, 503):  # キーは受け付けられている（無料枠の上限・混雑）。本番は予備モデルに切り替わる
+        return f"OK（キーは有効。{model} は今 HTTP {r.status_code}: 無料枠の上限か混雑）"
+    return f"NG (HTTP {r.status_code})"
 
 
 def bluesky(handle: str, pw: str) -> str:
@@ -69,7 +73,7 @@ def main() -> int:
                 res = fn(*vals)
             except Exception as exc:
                 res = f"NG ({type(exc).__name__})"
-        level = "notice" if res in ("OK", "未登録") or res.startswith("一部だけ") else "error"
+        level = "notice" if res.startswith(("OK", "未登録", "一部だけ")) else "error"
         bad |= level == "error"
         print(f"::{level} title={name}::{res}")
     return 1 if bad else 0
