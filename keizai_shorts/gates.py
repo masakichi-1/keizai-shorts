@@ -50,6 +50,10 @@ NUMBER_WORDS = {
     "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8,
     "ninth": 9, "tenth": 10, "twice": 2, "double": 2, "half": 50, "quarter": 25,
     "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10,
+    # 月名（"Dec" → 12月 と訳される）
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3, "apr": 4, "april": 4, "may": 5,
+    "jun": 6, "june": 6, "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
 }
 
 
@@ -206,6 +210,9 @@ def gate_llm_verify(v: dict, min_conf: float) -> GateResult:
     for t in v.get("translations", []):
         if not t.get("faithful"):
             problems.append(f"翻訳ずれ: {t.get('id')} {t.get('note', '')}")
+    for r in v.get("relevance", []):
+        if not r.get("about_this_news"):
+            problems.append(f"別の話題への反応: {r.get('id')} {r.get('note', '')}")
     if v.get("investment_advice"):
         problems.append("投資助言の疑い")
     if v.get("defamation_risk"):

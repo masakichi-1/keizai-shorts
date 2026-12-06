@@ -98,3 +98,15 @@ def test_filter_candidates_drops_links_mentions_advice_abuse():
     ]
     out = gates.filter_candidates(cands, ["死ね"])
     assert [r.id for r in out] == ["r1"]
+
+
+def test_month_names_count_as_numbers_in_translations():
+    from keizai_shorts.gates import _source_numbers
+    assert "12" in _source_numbers("expected to keep rates at 0% in Dec")
+
+
+def test_llm_verify_rejects_off_topic_reactions():
+    from keizai_shorts.gates import gate_llm_verify
+    v = {"claims": [], "translations": [], "confidence": 0.9,
+         "relevance": [{"id": "bsky:1", "about_this_news": False, "note": "スイス中銀の話"}]}
+    assert not gate_llm_verify(v, 0.75).passed
