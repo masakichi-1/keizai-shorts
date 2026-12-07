@@ -9,7 +9,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import attention, gates
+from . import attention, gates, qa
 from . import topics as tp
 from .config import DISCLAIMER, Settings, find_font
 from .ledger import Ledger
@@ -493,6 +493,12 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         gates.gate_disclaimer(desc),
         gates.gate_publish_mode(s.mode, news, s.offline),
     ]
+    if all(g.passed for g in rec.gates):
+        # 品質チェック（文面）: 題材と反応の一致・誤字・サムネ文字。動画を作る前に判定して無駄な描画を省く
+        try:
+            rec.gates += qa.text_checks(llm.qa(news, script))
+        except Exception as exc:  # 採点できないときは安全側（アップロードしない）
+            rec.gates.append(GateResult("品質: 文面の採点", False, f"採点できなかった: {exc}"))
     failed = [g for g in rec.gates if not g.passed]
     if failed:
         rec.status = "skipped"
@@ -520,12 +526,13 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     for narrate in (s.narrate_reactions, False):
         segs = build_segments(news, script, assets, workdir, font, narrate, credit,
                               sample=news.source_kind == "sample", logo=logo, chart=chart, voices=voices)
-        wavs, durs = [], []
+        wavs, durs, spoken = [], [], []
         beat = 60 / bgm_tempo(news.id, s.bgm_style) if s.enable_bgm else 0.25
         for i, seg in enumerate(segs):
             wav = workdir / f"seg_{i:02d}.wav"
             d = tts.synth(seg.narration, wav, voice=seg.voice)
             wavs.append(wav)
+            spoken.append(d)
             # 場面の切り替えをBGMの拍に合わせる（効果音も拍の頭で鳴る）
             durs.append(math.ceil(max(seg.min_seconds, d + 0.15 + seg.extra_hold) / beat) * beat)
         if sum(durs) <= MAX_SECONDS:
@@ -539,6 +546,9 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     else:
         total = assemble(segs, wavs, durs, video)
     rec.gates.append(GateResult("尺（暴走防止の上限）", total <= MAX_SECONDS + 0.5, f"{total:.1f}秒"))
+    # 品質チェック（動画）: 字幕と声の崩れ
+    rec.gates.append(qa.subtitle_checks(segs, font, [sg.screen_text for sg in segs if sg.overflow]))
+    rec.gates.append(qa.voice_checks(segs, wavs, spoken, total, sum(durs), real_voice=tts.available))
     rec.gates.append(GateResult("音声", tts.available or s.mode == "dry-run",
                                 "VOICEVOX" if tts.available else "無音で代用（dry-runのみ可）"))
     (workdir / "description.txt").write_text(desc, encoding="utf-8")
