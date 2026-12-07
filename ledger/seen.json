@@ -65,11 +65,17 @@
     "status": "failed",
     "updated_at": "2026-12-07T15:48:01.512160+00:00"
   },
-  "bn-78f73722b5": {
+  "bn-7521c64ef7": {
     "attempts": 1,
-    "last_run": "2026-12-07T221851",
+    "last_run": "2026-12-08T013603",
     "status": "skipped",
-    "updated_at": "2026-12-07T13:25:19.904199+00:00"
+    "updated_at": "2026-12-07T16:41:48.924814+00:00"
+  },
+  "bn-78f73722b5": {
+    "attempts": 2,
+    "last_run": "2026-12-08T013603",
+    "status": "failed",
+    "updated_at": "2026-12-07T16:49:51.407569+00:00"
   },
   "bn-a78024cf43": {
     "attempts": 1,
@@ -102,10 +108,10 @@
     "updated_at": "2026-12-07T14:10:51.977040+00:00"
   },
   "bn-ffa29e91b9": {
-    "attempts": 1,
-    "last_run": "2026-12-08T004224",
-    "status": "skipped",
-    "updated_at": "2026-12-07T15:47:51.479885+00:00"
+    "attempts": 2,
+    "last_run": "2026-12-08T013603",
+    "status": "uploaded",
+    "updated_at": "2026-12-07T16:50:45.834584+00:00"
   },
   "gd-105a086342": {
     "attempts": 2,
