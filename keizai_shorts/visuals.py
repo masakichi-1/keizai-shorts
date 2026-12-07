@@ -257,20 +257,78 @@ def identity_matches(description: str, context: str) -> bool:
 FAMOUS_SITELINKS = 8  # この数以上の言語版ウィキペディアに記事がある人を「有名」とみなす
 
 
-def wikidata_portrait_title(name_en: str, context: str) -> tuple[str, bool]:
-    """名前で Wikidata を引き、説明文がニュースの内容と合う人物の写真 (P18) のファイル名を返す。"""
-    r = requests.get(WIKIDATA_API, params={"action": "wbsearchentities", "search": name_en, "language": "en",
-                                           "type": "item", "limit": 7, "format": "json"},
-                     headers={"User-Agent": UA}, timeout=20)
+LINK_PROPS = ("P108", "P39", "P1830", "P463", "P488", "P1037", "P169")  # 勤務先・役職・所有・所属など
+LEADER_PROPS = ("P169", "P112", "P488", "P1037")  # 企業の CEO・創業者・会長・経営者
+
+
+def _wd(params: dict) -> dict:
+    r = requests.get(WIKIDATA_API, params={**params, "format": "json"}, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
-    ids = [e["id"] for e in (r.json() or {}).get("search", [])
-           if e.get("id") and identity_matches(e.get("description", ""), context)]
-    if len(ids) != 1:  # 見つからない・候補が2人以上（どちらか分からない）なら使わない
+    return r.json() or {}
+
+
+def _claim_ids(ent: dict, props) -> list[str]:
+    out = []
+    for prop in props:
+        for c in ent.get("claims", {}).get(prop, []):
+            v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+            if isinstance(v, dict) and v.get("id"):
+                out.append(v["id"])
+    return out
+
+
+def company_leaders(company_en: str) -> set[str]:
+    """ニュースの企業の Wikidata に登録された CEO・創業者・会長の ID。"""
+    if not company_en:
+        return set()
+    hits = _wd({"action": "wbsearchentities", "search": company_en, "language": "en", "type": "item", "limit": 3})
+    ids = [e["id"] for e in hits.get("search", []) if e.get("id")]
+    if not ids:
+        return set()
+    ents = _wd({"action": "wbgetentities", "ids": ids[0], "props": "claims"}).get("entities", {})
+    return set(_claim_ids(ents.get(ids[0], {}), LEADER_PROPS))
+
+
+def _linked_labels_match(ent: dict, context: str) -> bool:
+    """人物の勤務先・役職・所有する会社などの名前が、ニュース本文に出てくるか（例: マスク → Tesla, SpaceX）。"""
+    ids = list(dict.fromkeys(_claim_ids(ent, LINK_PROPS)))[:40]
+    if not ids:
+        return False
+    ents = _wd({"action": "wbgetentities", "ids": "|".join(ids), "props": "labels", "languages": "en"})
+    low = context.lower()
+    for e in ents.get("entities", {}).values():
+        label = (e.get("labels", {}).get("en", {}) or {}).get("value", "")
+        if len(label) >= 3 and label.lower() not in GENERIC_DESC and \
+                re.search(r"\b" + re.escape(label.lower()) + r"\b", low):
+            return True
+    return False
+
+
+def wikidata_portrait_title(name_en: str, context: str, leaders: set[str] | None = None) -> tuple[str, bool]:
+    """名前で Wikidata を引き、ニュースとつながりが確認できる人物の写真 (P18) のファイル名と「有名か」を返す。
+
+    本人の確認は次のどれか（同姓同名の別人を避けるため、名前だけでは使わない）:
+    - ニュースの企業の CEO・創業者・会長として登録されている
+    - 人物の説明文（例: Chair of the Federal Reserve）の固有の語が本文に出てくる
+    - 人物の勤務先・役職・所有する会社などの名前が本文に出てくる
+    """
+    hits = _wd({"action": "wbsearchentities", "search": name_en, "language": "en", "type": "item", "limit": 7})
+    cands = [e for e in hits.get("search", []) if e.get("id")]
+    if not cands:
         return "", False
-    r = requests.get(WIKIDATA_API, params={"action": "wbgetentities", "ids": ids[0], "props": "claims|sitelinks",
-                                           "format": "json"}, headers={"User-Agent": UA}, timeout=20)
-    r.raise_for_status()
-    ent = (r.json() or {}).get("entities", {}).get(ids[0], {})
+    ents = _wd({"action": "wbgetentities", "ids": "|".join(e["id"] for e in cands),
+                "props": "claims|sitelinks"}).get("entities", {})
+    confirmed = []
+    for e in cands:
+        ent = ents.get(e["id"], {})
+        if not ent.get("claims", {}).get("P18"):
+            continue
+        if (leaders and e["id"] in leaders) or identity_matches(e.get("description", ""), context) \
+                or _linked_labels_match(ent, context):
+            confirmed.append((e["id"], ent))
+    if len(confirmed) != 1:  # 見つからない・候補が2人以上（どちらか分からない）なら使わない
+        return "", False
+    _, ent = confirmed[0]
     famous = len(ent.get("sitelinks") or {}) >= FAMOUS_SITELINKS
     for c in ent.get("claims", {}).get("P18", []):
         v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
@@ -279,7 +337,7 @@ def wikidata_portrait_title(name_en: str, context: str) -> tuple[str, bool]:
     return "", False
 
 
-def portrait_search(name_en: str, workdir: Path, context: str) -> Asset | None:
+def portrait_search(name_en: str, workdir: Path, context: str, leaders: set[str] | None = None) -> Asset | None:
     """ニュースに登場する公人（中央銀行総裁・議長・大臣など）の写真を探す。
 
     Commons を名前で検索すると同姓同名の別人が出るので、Wikidata で「ニュースの内容と説明が合う人物」が
@@ -290,12 +348,12 @@ def portrait_search(name_en: str, workdir: Path, context: str) -> Asset | None:
     if not name_en:
         return None
     try:
-        title, famous = wikidata_portrait_title(name_en, context)
+        title, famous = wikidata_portrait_title(name_en, context, leaders)
     except Exception as exc:
         log.warning("wikidata portrait lookup failed: %s", exc)
         return None
     if not title:
-        log.info("portrait skipped (identity not confirmed): %s", name_en)
+        log.warning("portrait skipped (identity not confirmed): %s", name_en)
         return None
     params = {"action": "query", "format": "json", "titles": title,
               "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}

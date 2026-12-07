@@ -18,7 +18,7 @@ from .models import GateResult, NewsItem, Reaction, RunRecord, Script
 from .audio import bgm_tempo, mix
 from .render import assemble, build_segments, probe_duration
 from .charts import Series, chart_asset, choose_series, render_chart
-from .visuals import Asset, generated_visual, logo_search, name_card, pick_assets, portrait_search
+from .visuals import Asset, company_leaders, generated_visual, logo_search, name_card, pick_assets, portrait_search
 from .sources import bsky_news, gdelt, wikinews
 from .sources import news as news_src
 from .sources import reactions as rx
@@ -121,6 +121,24 @@ def group_by_point(rs: list[Reaction]) -> list[Reaction]:
     return sorted(rs, key=lambda r: order[r.point])
 
 
+def _thumb_lead(raw: dict) -> str:
+    lead = raw.get("thumb_lead")
+    return lead.strip() if isinstance(lead, str) and 2 <= len(lead.strip()) <= 14 else ""
+
+
+def thumb_quotes(raw: dict, reactions: list[Reaction]) -> list[str]:
+    """サムネの白い札の一言。実際に使う反応の画面の文にそのまま含まれるものだけ（作文した「反応」は出さない）。"""
+    shown = [r.translation_ja or r.text for r in reactions]
+    out = []
+    for q in raw.get("thumb_quotes") or []:
+        if not isinstance(q, str):
+            continue
+        q = q.strip().strip("「」\"'")
+        if 3 <= len(q) <= 16 and any(q in s for s in shown) and q not in out:
+            out.append(q)
+    return out[:2]
+
+
 def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, topic: dict | None = None) -> Script:
     by_id = {r.id: r for r in cands}
     chosen: list[Reaction] = []
@@ -177,6 +195,8 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         impact=(raw.get("impact") or "").strip(),
         thumb_text=_thumb_text(raw),
         thumb_style=(raw.get("thumb_style") or "analysis").strip(),
+        thumb_lead=_thumb_lead(raw),
+        thumb_quotes=thumb_quotes(raw, reactions),
     )
 
 
@@ -210,10 +230,11 @@ def drop_flagged_reactions(script: Script, verify: dict, min_per_side: int) -> t
 
 def _with_reactions(script: Script, reactions: list[Reaction]) -> Script:
     from dataclasses import replace
-    return replace(script, reactions=reactions)
+    quotes = [q for q in script.thumb_quotes if any(q in (r.translation_ja or r.text) for r in reactions)]
+    return replace(script, reactions=reactions, thumb_quotes=quotes)
 
 
-def verified_people(raw: dict, news: NewsItem) -> list[dict]:
+def verified_people(raw: dict, news: NewsItem, reactions: list[Reaction] | None = None) -> list[dict]:
     """LLMが挙げた人物のうち、出典の本文に名前（英語の姓、または日本語名）が実際に出てくる人だけ。
 
     「今の総裁は誰か」をAIの記憶に頼らず、発表文に書かれている人に限ることで、前任者の写真を使う事故を防ぐ。
@@ -226,7 +247,12 @@ def verified_people(raw: dict, news: NewsItem) -> list[dict]:
             continue
         en = (p.get("name_en") or "").strip()
         ja = (p.get("name_ja") or "").strip()
-        if (en and en.split()[-1].lower() in low and len(en.split()[-1]) > 2) or (ja and ja in text):
+        sur = en.split()[-1].lower() if en else ""
+        in_source = (sur and len(sur) > 2 and sur in low) or (ja and ja in text)
+        # 本文が取れなかったときなどは、使う反応の2件以上で名前が出ていれば中心人物とみなす（例: テスラの話でマスク氏）
+        in_reactions = sum(1 for r in reactions or []
+                           if (sur and len(sur) > 2 and sur in r.text.lower()) or (ja and ja in r.text)) >= 2
+        if in_source or in_reactions:
             out.append(p)
     return out
 
@@ -247,9 +273,18 @@ def choose_assets(news: NewsItem, script: Script, raw: dict, workdir: Path, font
     queries = [q for q in raw.get("visual_queries", []) if isinstance(q, str) and q.strip()][:4]
     assets: list[Asset] = []
     # ニュースの中心人物（出典に名前が出てくる人だけ）の写真を最初に使う
-    for person in verified_people(raw, news)[:1]:
+    context = " ".join([news.title, news.source_text(), *(r.text for r in script.reactions)])
+    people = verified_people(raw, news, script.reactions)[:1]
+    leaders: set[str] = set()
+    co = raw.get("company") if isinstance(raw.get("company"), dict) else {}
+    if people and co.get("name_en"):
         try:
-            pic = portrait_search(person["name_en"], workdir, news.source_text())
+            leaders = company_leaders(co["name_en"])
+        except Exception as exc:
+            log.warning("company leaders lookup failed: %s", exc)
+    for person in people:
+        try:
+            pic = portrait_search(person["name_en"], workdir, context, leaders)
         except Exception as exc:
             log.warning("portrait search failed: %s", exc)
             pic = None
@@ -447,7 +482,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         raw_cands = collect_reactions(news, llm.search_queries(news), s, bsky)
     cands = gates.filter_candidates(raw_cands, banned)
     log.info("reactions for %r: %d collected, %d usable", news.title[:60], len(raw_cands), len(cands))
-    cands = [r for r in cands if r.side == "jp"][:25] + [r for r in cands if r.side == "overseas"][:25]
+    cands = [r for r in cands if r.side == "jp"][:40] + [r for r in cands if r.side == "overseas"][:40]
     rec.candidates = cands
     if not enough_for(news, cands, s.min_reactions_per_side):
         rec.status = "skipped"
@@ -563,7 +598,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
                 else "日本の反応" if script.reactions and script.reactions[0].side == "jp" else "海外の反応")
         thumb = render_thumbnail(workdir / "thumbnail.png", font, script.thumb_text, script.thumb_style, side,
                                  script.category, pick_subject(script.thumb_style, assets, logo, chart),
-                                 logo=logo)
+                                 logo=logo, lead=script.thumb_lead, quotes=script.thumb_quotes)
         rec.thumbnail_path = str(thumb)
     except Exception as exc:  # サムネイルがなくても動画は出す（YouTube の自動サムネになる）
         log.warning("thumbnail failed: %s", exc)

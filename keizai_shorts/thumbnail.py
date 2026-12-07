@@ -1,6 +1,7 @@
 """YouTube サムネイル（1280x720 PNG）を作る。
 
-方針（ネヘルさんのサムネイル7原則、2026-12-07）:
+見た目（12/8 改訂）: まとめ系チャンネル風。上に大きな写真、下に黄色い帯と2行の太字、帯の上に反応の一言の白い札。
+方針（ネヘルさんのサムネイル7原則、2026-12-07。見た目以外は今も有効）:
 - テーマは1つ、主役は1つ、メイン文字は5〜12字、色は3色程度
 - 毎回同じフォント・色・ロゴ位置（左上に「海外の反応」などの帯、左下にジャンル）
 - 3パターンを使い分ける
@@ -133,41 +134,117 @@ def _subject(img_path: str, style: str, bg: tuple[int, int, int], is_logo: bool 
     return out
 
 
+YELLOW = (255, 230, 0)
+INK = (12, 12, 12)
+RED = (225, 20, 30)
+BLUE = (10, 70, 210)
+BAND_TOP = 452  # 黄色い帯の上端（下 3分の1強）
+
+
+def _background(subject: Asset | None, style: str) -> Image.Image:
+    """上側の写真（全面）。人物は少し暗く・色を抑えて文字を立たせる。ロゴは白地の中央。"""
+    img = Image.new("RGB", (TW, TH), (24, 26, 32))
+    if subject is None or not Path(subject.path).exists():
+        return img
+    if subject.kind == "logo":
+        img = Image.new("RGB", (TW, TH), (245, 245, 247))
+        card = _logo_card(subject.path, (760, 300), 30)
+        img.paste(card, ((TW - card.width) // 2, max(30, (BAND_TOP - card.height) // 2 - 10)), card)
+        return img
+    im = Image.open(subject.path).convert("RGB")
+    if getattr(subject, "famous", False):
+        im = _face_crop(im, (TW, TH))
+        gray = im.convert("L").convert("RGB")
+        im = Image.blend(im, gray, 0.55)  # 参考のように白黒寄りに
+        im = Image.eval(im, lambda v: int(v * 0.9))
+    else:
+        im = cover(im, (TW, TH))
+        if style == "policy":
+            im = Image.eval(im, lambda v: int(v * 0.85))
+    return im
+
+
+def _fit_line(d: ImageDraw.ImageDraw, font_path: str, text: str, max_w: int, start: int, low: int = 56):
+    size = start
+    while size > low:
+        f = ImageFont.truetype(font_path, size)
+        if d.textlength(text, font=f) <= max_w:
+            return f
+        size -= 4
+    return ImageFont.truetype(font_path, low)
+
+
+def _quote_tag(img: Image.Image, font_path: str, text: str, anchor: tuple[int, int], right: bool, angle: float):
+    """反応の一言を白い札（黒枠・赤の太字）で、少し傾けて置く。"""
+    f = ImageFont.truetype(font_path, 42)
+    tmp = ImageDraw.Draw(img)
+    w = int(tmp.textlength(text, font=f)) + 36
+    h = 66
+    tag = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tag)
+    td.rectangle([0, 0, w - 1, h - 1], fill=(255, 255, 255, 255), outline=INK, width=4)
+    td.text((18, 8), text, font=f, fill=RED, stroke_width=1, stroke_fill=RED)
+    tag = tag.rotate(angle, expand=True, resample=Image.BICUBIC)
+    x = anchor[0] - tag.width if right else anchor[0]
+    img.paste(tag, (x, anchor[1] - tag.height), tag)
+
+
+HEAVY_FONTS = ("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc",
+               "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
+
+
+def heavy_font(fallback: str) -> str:
+    """サムネの文字は一番太いフォント（スマホの一覧でも読めるように）。なければ通常のフォント。"""
+    return next((p for p in HEAVY_FONTS if Path(p).exists()), fallback)
+
+
 def render_thumbnail(out: Path, font_path: str, text: str, style: str, side_label: str, category: str,
-                     subject: Asset | None, logo: Asset | None = None) -> Path:
+                     subject: Asset | None, logo: Asset | None = None, lead: str = "",
+                     quotes: list[str] | None = None) -> Path:
+    """まとめ系チャンネル風のサムネ: 上に大きな写真、下に黄色い帯と2行の太字（1行目は黒、2行目は赤か青）、
+    帯の上に反応の一言の白い札。左上にチャンネルの帯（反応の側とジャンル）、企業ならロゴを右上に。"""
     style = style_of(style)
-    bg, main, accent = STYLES[style]
-    img = Image.new("RGB", (TW, TH), bg)
-    if subject is not None and Path(subject.path).exists():
-        img.paste(_subject(subject.path, style, bg, is_logo=subject.kind == "logo",
-                           is_person=getattr(subject, "famous", False)), (520, 0))
-    # 企業のニュースは、主役がロゴでなくても右上にロゴを小さく入れる（どの会社の話か一目で分かるように）
+    font_path = heavy_font(font_path)
+    img = _background(subject, style)
+    # 企業のニュースは、主役がロゴでなくても右上にロゴを小さく入れる
     if logo is not None and logo.kind == "logo" and logo is not subject and Path(logo.path).exists():
-        card = _logo_card(logo.path, (300, 120), 18)
-        img.paste(card, (TW - card.width - 36, 36), card)
+        card = _logo_card(logo.path, (300, 110), 16)
+        img.paste(card, (TW - card.width - 28, 28), card)
     d = ImageDraw.Draw(img)
 
     # 左上: チャンネルの帯（毎回同じ位置・同じ形）
-    band_f = ImageFont.truetype(font_path, 40)
-    bw = d.textlength(side_label, font=band_f)
-    d.rectangle([0, 40, bw + 80, 108], fill=accent if style != "alert" else main)
-    d.text((40, 48), side_label, font=band_f, fill=(10, 10, 12) if style != "alert" else (255, 255, 255))
+    band_f = ImageFont.truetype(font_path, 36)
+    label = side_label + (f"｜{category}" if category else "")
+    bw = d.textlength(label, font=band_f)
+    d.rectangle([0, 28, bw + 56, 88], fill=INK)
+    d.text((28, 36), label, font=band_f, fill=(255, 255, 255))
 
-    # 中央左: メイン文字（大きく、黒縁）
-    f, lines = _fit(d, font_path, text, TEXT_BOX_W)
-    line_h = int(f.size * 1.18)
-    top = (TH - line_h * len(lines)) // 2 + 10
-    for i, line in enumerate(lines):
-        d.text((56, top + i * line_h), line, font=f, fill=main, stroke_width=max(6, f.size // 14),
-               stroke_fill=(0, 0, 0))
-    # メイン文字の下にアクセントの線（ニュース番組のテロップ風）
-    y = top + line_h * len(lines) + 6
-    d.rectangle([60, y, 60 + min(TEXT_BOX_W, 260), y + 10], fill=accent)
+    # 帯の上: 反応の一言（右と左に1枚ずつ、少し傾ける）
+    for i, q in enumerate((quotes or [])[:2]):
+        if i == 0:
+            _quote_tag(img, font_path, q, (TW - 36, BAND_TOP + 6), right=True, angle=3)
+        else:
+            _quote_tag(img, font_path, q, (36, BAND_TOP + 6), right=False, angle=3)
+    d = ImageDraw.Draw(img)
 
-    # 左下: ジャンル（毎回同じ位置）
-    if category:
-        cf = ImageFont.truetype(font_path, 38)
-        d.text((60, TH - 92), "◆" + category, font=cf, fill=(235, 235, 240), stroke_width=4, stroke_fill=(0, 0, 0))
+    # 下: 黄色い帯（黒枠）に2行の太字
+    d.rectangle([18, BAND_TOP, TW - 18, TH - 18], fill=YELLOW, outline=INK, width=6)
+    second = RED  # 参考のチャンネルと同じく2行目は赤
+    lines = [(lead, INK), (text, second)] if lead else [(text, second)]
+    max_w = TW - 100
+    inner_top, inner_h = BAND_TOP + 6, TH - 24 - BAND_TOP - 6
+    if len(lines) == 2:
+        fonts = [_fit_line(d, font_path, s, max_w, 112) for s, _ in lines]
+        size = min(f.size for f in fonts)  # 2行の大きさをそろえる
+        fonts = [ImageFont.truetype(font_path, size) for _ in lines]
+        gap = (inner_h - 2 * size) // 3
+        ys = [inner_top + gap - 6, inner_top + 2 * gap + size - 6]
+    else:
+        fonts = [_fit_line(d, font_path, lines[0][0], max_w, 150)]
+        ys = [inner_top + (inner_h - fonts[0].size) // 2 - 8]
+    for (s, color), f, y in zip(lines, fonts, ys):
+        w = d.textlength(s, font=f)
+        d.text(((TW - w) / 2, y), s, font=f, fill=color, stroke_width=max(4, f.size // 18), stroke_fill=(255, 255, 255))
     img.save(out, "PNG", optimize=True)
     return out
 

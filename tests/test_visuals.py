@@ -163,3 +163,15 @@ def test_auto_highlights_only_existing_words():
     t = "正直、妥当な判断。インフレ率3.1%はまだしつこすぎる。"
     hl = auto_highlights(t, ["インフレ率3.1%", "存在しない語"])
     assert "インフレ率3.1%" in hl and "存在しない語" not in hl and all(h in t for h in hl)
+
+
+def test_portrait_confirmed_by_company_leader(tmp_path, monkeypatch):
+    """説明文がありふれた語だけでも、ニュースの企業の CEO として登録されていれば本人とみなす。"""
+    pages = {"1": _page("File:Elon Musk.jpg", "CC BY 2.0", w=1200, h=1500)}
+    img = _png_bytes(tmp_path, (1200, 1500))
+    search = [{"id": "Q317521", "description": "businessman and investor (born 1971)"}]
+    claims = {"Q317521": {"P18": [{"mainsnak": {"datavalue": {"value": "Elon Musk.jpg"}}}]}}
+    monkeypatch.setattr(visuals.requests, "get", _wd_mock(pages, img, search, claims))
+    ctx = "Tesla and SpaceX end merger talks after failing to agree on valuation terms"
+    assert visuals.portrait_search("Elon Musk", tmp_path, ctx) is None  # 名前と説明だけでは使わない
+    assert visuals.portrait_search("Elon Musk", tmp_path, ctx, leaders={"Q317521"}) is not None

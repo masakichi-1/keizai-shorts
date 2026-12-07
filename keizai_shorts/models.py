@@ -72,6 +72,8 @@ class Script:
     impact: str = ""  # 株価・為替・経済への影響の一言（断定・投資助言なし）
     thumb_text: str = ""  # サムネイルの大きな文字（5〜12字）
     thumb_style: str = "analysis"  # alert / policy / analysis
+    thumb_lead: str = ""  # サムネの黄色い帯の1行目（何の話か。黒字）
+    thumb_quotes: list = field(default_factory=list)  # サムネの白い札に出す反応の一言（実際の反応の文の一部だけ）
 
 
 @dataclass
