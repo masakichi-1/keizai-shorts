@@ -1,0 +1,59 @@
+{
+  "run_id": "2026-12-07T193004",
+  "mode": "private",
+  "news": {
+    "id": "wp-eb4ed8beb7",
+    "title": "In alpine skiing, Switzerland's Marco Odermatt wins the men's giant slalom in Beaver Creek, Colorado, United States, defeating Brazil's Lucas Pinheiro Braathen ",
+    "summary": "2媒体が報道: AFP、Reuters（話題: 2026–27 FIS Alpine Ski World Cup）",
+    "url": "https://www.afp.com/en/odermatt-takes-giant-slalom-title-beaver-creek",
+    "source_name": "AFP ほか1媒体（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-06T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Sports\n話題: 2026–27 FIS Alpine Ski World Cup\nIn alpine skiing, Switzerland's Marco Odermatt wins the men's giant slalom in Beaver Creek, Colorado, United States, defeating Brazil's Lucas Pinheiro Braathen and setting a Swiss record with his 56th career World Cup victory.\n出典: AFP https://www.afp.com/en/odermatt-takes-giant-slalom-title-beaver-creek、Reuters https://www.reuters.com/sports/odermatt-beats-pinheiro-braathen-beaver-creek-giant-slalom-win-sets-swiss-record-2026-12-06/\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_6",
+    "topic": "china_em",
+    "attention": {
+      "outlets": 2.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 0.75,
+      "total": 2.75,
+      "keywords": 0.0,
+      "rank_score": 2.75,
+      "engagement": {
+        "reactions": 0.9,
+        "likes": 1.1,
+        "total": 2.0
+      },
+      "final": 4.75
+    }
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外1件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "",
+  "candidates": [
+    {
+      "id": "bsky:3n42235x4g526",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Marco Odermatt ist der König von Beaver Creek: Nach seinem Triumph in der Abfahrt gewinnt der Schweizer auch den Riesenslalom. Auch die Deutschen um Anton Grammel sorgen für Furore.",
+      "url": "https://bsky.app/profile/de-nachrichten.bsky.social/post/3n42235x4g526",
+      "author": "de-nachrichten.bsky.social",
+      "posted_at": "2026-12-07T00:07:17.353671+00:00",
+      "fetched_at": "2026-12-07T10:34:37.722241+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "china_em"
+}

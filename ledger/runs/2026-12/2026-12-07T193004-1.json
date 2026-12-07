@@ -1,0 +1,182 @@
+{
+  "run_id": "2026-12-07T193004",
+  "mode": "private",
+  "news": {
+    "id": "wp-8a86d5926f",
+    "title": "Results from yesterday's election in Northern Cyprus indicate that the Republican Turkish Party won 25 out of 50 seats, falling one seat short of a majority.",
+    "summary": "1媒体が報道: AFP via France24（話題: 2026 Northern Cypriot parliamentary election）",
+    "url": "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election",
+    "source_name": "AFP via France24（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-07T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Politics and elections\n話題: 2026 Northern Cypriot parliamentary election\nResults from yesterday's election in Northern Cyprus indicate that the Republican Turkish Party won 25 out of 50 seats, falling one seat short of a majority. The National Unity Party goes into opposition with 18 seats.\n出典: AFP via France24 https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_7",
+    "topic": "geopolitics",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 2.0,
+      "total": 3.0,
+      "keywords": 1.0,
+      "rank_score": 3.3,
+      "engagement": {
+        "reactions": 0.9,
+        "likes": 1.1,
+        "total": 2.0
+      },
+      "final": 5.3
+    }
+  },
+  "script": {
+    "hook": "北キプロスの議会選挙で野党が勝利",
+    "news_points": [
+      "北キプロスで実施された議会選挙の結果が報じられた",
+      "共和トルコ党が50議席中25議席を獲得し過半数に1議席届かなかった",
+      "国民統一党は18議席となり野党に転じることになった"
+    ],
+    "key_figure": {
+      "label": "共和トルコ党の獲得議席",
+      "value": "25議席",
+      "change": "50議席中"
+    },
+    "reactions": [],
+    "summary_line": "北キプロスの選挙で統一支持派の野党が勝利し、今後の動向に注目が集まっている",
+    "title": "北キプロス議会選挙で野党が勝利、海外の反応",
+    "confidence": 0.95,
+    "usable": true,
+    "skip_reason": "",
+    "category": "世界情勢",
+    "impact": ""
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": false,
+      "detail": "どちらの反応も3件未満: 日本0件 / 海外0件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "0件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": false,
+      "detail": "裏付けなし: 国民統一党は18議席となり野党に転じることになった"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "反応の件数・配分: どちらの反応も3件未満: 日本0件 / 海外0件 / LLMファクトチェック: 裏付けなし: 国民統一党は18議席となり野党に転じることになった",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "北キプロスの選挙で統一支持派の野党が勝利し、今後の動向に注目が集まっている\n\n■ニュースの出典\nAFP via France24（Wikipedia Current events経由）: https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election\n出来事の一覧: Wikipedia「Portal:Current events」（CC BY-SA 4.0） https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_7\n\n■紹介した反応（引用元）\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。引用の削除をご希望の方はコメントでお知らせください。\n音声: VOICEVOX:青山龍星\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #世界情勢",
+  "candidates": [
+    {
+      "id": "bsky:3n42arw3vppbh",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Pro-reunification opposition tops Northern Cyprus parliamentary election\n\n(Source: France 24)\n\nfrance24.com",
+      "url": "https://bsky.app/profile/oninews.bsky.social/post/3n42arw3vppbh",
+      "author": "oninews.bsky.social",
+      "posted_at": "2026-12-07T02:07:27.349596+00:00",
+      "fetched_at": "2026-12-07T10:33:58.684412+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n42wqrxq552d",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Northern Cyprus just voted the pro-reunification Republican Turkish Party into first place, putting reunification talks with the Greek Cypriot south back on the table.\n\nThe island has been split since 1974, when Turkey invaded after a Greek-backed coup.",
+      "url": "https://bsky.app/profile/greatmatrix.bsky.social/post/3n42wqrxq552d",
+      "author": "greatmatrix.bsky.social",
+      "posted_at": "2026-12-07T08:40:24.000Z",
+      "fetched_at": "2026-12-07T10:33:58.684464+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    },
+    {
+      "id": "bsky:3n433tjjbps2r",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Pro-reunification party wins parliamentary elections in Northern Cyprus turkeyunfolding.com/pro-reunific...",
+      "url": "https://bsky.app/profile/turkeyunfolding.bsky.social/post/3n433tjjbps2r",
+      "author": "turkeyunfolding.bsky.social",
+      "posted_at": "2026-12-07T10:11:28.355Z",
+      "fetched_at": "2026-12-07T10:33:59.139514+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "geopolitics"
+}

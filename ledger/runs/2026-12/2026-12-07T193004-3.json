@@ -1,0 +1,42 @@
+{
+  "run_id": "2026-12-07T193004",
+  "mode": "private",
+  "news": {
+    "id": "wp-8746c647f8",
+    "title": "The U.S.",
+    "summary": "1媒体が報道: DW（話題: Operation Southern Spear / United States strikes on alleged drug traffickers during Operation Southern Spear）",
+    "url": "https://www.dw.com/en/us-military-kills-2-in-caribbean-boat-strike/a-80154239",
+    "source_name": "DW（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-06T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Armed conflicts and attacks\n話題: Operation Southern Spear / United States strikes on alleged drug traffickers during Operation Southern Spear\nThe U.S. military launches an airstrike on a boat allegedly linked to drug smuggling in the Caribbean, killing the two people on board.\n出典: DW https://www.dw.com/en/us-military-kills-2-in-caribbean-boat-strike/a-80154239\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_6",
+    "topic": "healthcare",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 0.75,
+      "total": 1.75,
+      "keywords": 0.0,
+      "rank_score": 1.75,
+      "engagement": {
+        "reactions": 0.0,
+        "likes": 0.0,
+        "total": 0.0
+      },
+      "final": 1.75
+    }
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外0件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "",
+  "candidates": [],
+  "assets": [],
+  "audio": {},
+  "topic": "healthcare"
+}
