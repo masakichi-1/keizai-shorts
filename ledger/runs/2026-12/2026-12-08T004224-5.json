@@ -1,0 +1,493 @@
+{
+  "run_id": "2026-12-08T004224",
+  "mode": "private",
+  "news": {
+    "id": "bn-668fe00a4f",
+    "title": "Accenture fires Americas CEO over undisclosed employee relationship",
+    "summary": "Accenture on Monday fired John Walsh, its CEO for ​the Americas, for cause after an independent review ‌by outside counsel found he had an undisclosed personal relationship with an employee.",
+    "url": "https://reut.rs/49Lwmrr",
+    "source_name": "Reuters（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-07T15:25:12+00:00",
+    "source_kind": "press",
+    "body_text": "Accenture fires Americas CEO over undisclosed employee relationship\nAccenture on Monday fired John Walsh, its CEO for ​the Americas, for cause after an independent review ‌by outside counsel found he had an undisclosed personal relationship with an employee.\nAccenture fires Americas CEO over undisclosed employee relationship reut.rs/49Lwmrr\n出典: Reuters https://reut.rs/49Lwmrr",
+    "topic": "corporate",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 3.0,
+      "hn": 0.0,
+      "recency": 1.98,
+      "social": 2.64,
+      "total": 8.62,
+      "keywords": 1.0,
+      "rank_score": 8.92,
+      "engagement": {
+        "reactions": 2.7,
+        "likes": 4.92,
+        "total": 7.62
+      },
+      "final": 16.54
+    },
+    "social_uri": "at://did:plc:jbvnehrrdqoulco4rf5gxg5r/app.bsky.feed.post/3n43nejvbln2k",
+    "social_count": 26
+  },
+  "script": {
+    "hook": "アクセンチュア、米州CEOを解任",
+    "news_points": [
+      "アクセンチュアは米州CEOのジョン・ウォルシュ氏を解任した",
+      "外部弁護士による調査で従業員との未公開の個人的関係が判明したため"
+    ],
+    "key_figure": null,
+    "reactions": [
+      {
+        "id": "bsky:3n43aygjlwc23",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "No Jensen Exception for John Walsh, CEO - Americas at Accenture. Terminated for an undisclosed relationship with an employee.\ninvestor.accenture.com/filings-and-...",
+        "url": "https://bsky.app/profile/petertl.bsky.social/post/3n43aygjlwc23",
+        "author": "petertl.bsky.social",
+        "posted_at": "2026-12-07T11:43:41.702Z",
+        "fetched_at": "2026-12-07T15:46:19.524124+00:00",
+        "translation_ja": "アクセンチュアのジョン・ウォルシュ米州CEOにジェンセン例外はない。従業員との未公開の関係により解任された。",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 11
+      },
+      {
+        "id": "bsky:3n43myzi6mn25",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "The Dublin-based consulting giant axed $9M Americas chief John Walsh “for cause” over a secret staff fling.",
+        "url": "https://bsky.app/profile/some-news.bsky.social/post/3n43myzi6mn25",
+        "author": "some-news.bsky.social",
+        "posted_at": "2026-12-07T15:18:46.378938+00:00",
+        "fetched_at": "2026-12-07T15:46:19.524139+00:00",
+        "translation_ja": "ダブリン本拠のコンサルティング大手、アクセンチュアが秘密の社内恋愛を理由に米州責任者のジョン・ウォルシュ氏（9百万ドルの報酬）を解任した。",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 2
+      },
+      {
+        "id": "bsky:3n43nlknscc2q",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "🔹Accenture fires Americas CEO John Walsh for failing to disclose a personal relationship that violated company policy.\n\nManish Sharma has been appointed as his replacement. Accenture shares fell 2% following the announcement.",
+        "url": "https://bsky.app/profile/indiantrendshub.bsky.social/post/3n43nlknscc2q",
+        "author": "indiantrendshub.bsky.social",
+        "posted_at": "2026-12-07T15:29:08.459Z",
+        "fetched_at": "2026-12-07T15:46:19.524167+00:00",
+        "translation_ja": "アクセンチュア、社内規程に違反する未公開の個人的関係を隠していたとしてジョン・ウォルシュ米州CEOを解任。後任にはマニッシュ・シャルマ氏が就任。",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 1
+      },
+      {
+        "id": "bsky:3n43jnuf3ns2e",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "🚨 Accenture fires Americas CEO John Walsh for cause after a review found an undisclosed relationship with an employee; Manish Sharma takes over immediately.\nSources: Reuters, Financial Times",
+        "url": "https://bsky.app/profile/marionawfal1.bsky.social/post/3n43jnuf3ns2e",
+        "author": "marionawfal1.bsky.social",
+        "posted_at": "2026-12-07T14:18:50.810Z",
+        "fetched_at": "2026-12-07T15:46:19.524187+00:00",
+        "translation_ja": "アクセンチュア、従業員との未公開の関係が調査で判明したためジョン・ウォルシュ米州CEOを正当理由により解任。マニッシュ・シャルマ氏が即座に後任に。",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0
+      }
+    ],
+    "summary_line": "アクセンチュアがコンプライアンス違反で米州CEOを解任したことに注目が集まっている。",
+    "title": "アクセンチュア、米州CEOを解任 従業員との未公開の交際発覚で",
+    "confidence": 0.95,
+    "usable": true,
+    "skip_reason": "",
+    "category": "企業・決算",
+    "impact": "",
+    "thumb_text": "アクセンチュア米州CEO解任",
+    "thumb_style": "analysis"
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": true,
+      "detail": "日本0件 / 海外4件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "4件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    },
+    {
+      "name": "画像の権利",
+      "passed": true,
+      "detail": "4枚（CC BY 2.0, CC BY-SA 4.0, CC0）"
+    },
+    {
+      "name": "尺（暴走防止の上限）",
+      "passed": true,
+      "detail": "50.7秒"
+    },
+    {
+      "name": "音声",
+      "passed": true,
+      "detail": "VOICEVOX"
+    }
+  ],
+  "status": "uploaded",
+  "skip_reason": "",
+  "video_path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T004224/video.mp4",
+  "youtube_video_id": "kgjVR1XBRQ4",
+  "thumbnail_path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T004224/thumbnail.png",
+  "thumbnail_note": "設定済み",
+  "description": "アクセンチュアがコンプライアンス違反で米州CEOを解任したことに注目が集まっている。\n\n■ニュースの出典\nReuters（Bluesky公式アカウント）: https://reut.rs/49Lwmrr\n\n■紹介した反応（引用元）\n1. [海外] https://bsky.app/profile/petertl.bsky.social/post/3n43aygjlwc23\n2. [海外] https://bsky.app/profile/some-news.bsky.social/post/3n43myzi6mn25\n3. [海外] https://bsky.app/profile/indiantrendshub.bsky.social/post/3n43nlknscc2q\n4. [海外] https://bsky.app/profile/marionawfal1.bsky.social/post/3n43jnuf3ns2e\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星、VOICEVOX:No.7、VOICEVOX:WhiteCUL、VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり\n\n■画像\n・John Walsh.jpg / dbking / CC BY 2.0 / https://commons.wikimedia.org/wiki/File:John_Walsh.jpg\n・Rohm and Haas Building.jpg / Beyond My Ken / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Rohm_and_Haas_Building.jpg\n・の図（自作・CC0）\n・アクセンチュア（社名表示）（自作・CC0）\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #企業決算 #海外の反応",
+  "candidates": [
+    {
+      "id": "bsky:3n43ngmnvac2b",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Hmm a board that enforces its code of conduct Nvidia doesn’t",
+      "url": "https://bsky.app/profile/mlmcg.bsky.social/post/3n43ngmnvac2b",
+      "author": "mlmcg.bsky.social",
+      "posted_at": "2026-12-07T15:26:22.797Z",
+      "fetched_at": "2026-12-07T15:46:19.107729+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2
+    },
+    {
+      "id": "bsky:3n43noonfyk2t",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "It is CEOs going #metoo",
+      "url": "https://bsky.app/profile/gvenkatesh.bsky.social/post/3n43noonfyk2t",
+      "author": "gvenkatesh.bsky.social",
+      "posted_at": "2026-12-07T15:30:53.314Z",
+      "fetched_at": "2026-12-07T15:46:19.107696+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43nfp4kb22q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Strange. Extra marital fucking normally gets a standing ovation.",
+      "url": "https://bsky.app/profile/whoopsbuni.bsky.social/post/3n43nfp4kb22q",
+      "author": "whoopsbuni.bsky.social",
+      "posted_at": "2026-12-07T15:25:51.820Z",
+      "fetched_at": "2026-12-07T15:46:19.107721+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43og7767c2b",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Little lesson there",
+      "url": "https://bsky.app/profile/dorindaroche.bsky.social/post/3n43og7767c2b",
+      "author": "dorindaroche.bsky.social",
+      "posted_at": "2026-12-07T15:44:02.418Z",
+      "fetched_at": "2026-12-07T15:46:19.107736+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43aygjlwc23",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "No Jensen Exception for John Walsh, CEO - Americas at Accenture. Terminated for an undisclosed relationship with an employee.\ninvestor.accenture.com/filings-and-...",
+      "url": "https://bsky.app/profile/petertl.bsky.social/post/3n43aygjlwc23",
+      "author": "petertl.bsky.social",
+      "posted_at": "2026-12-07T11:43:41.702Z",
+      "fetched_at": "2026-12-07T15:46:19.524124+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 11
+    },
+    {
+      "id": "bsky:3n43myzi6mn25",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "The Dublin-based consulting giant axed $9M Americas chief John Walsh “for cause” over a secret staff fling.",
+      "url": "https://bsky.app/profile/some-news.bsky.social/post/3n43myzi6mn25",
+      "author": "some-news.bsky.social",
+      "posted_at": "2026-12-07T15:18:46.378938+00:00",
+      "fetched_at": "2026-12-07T15:46:19.524139+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2
+    },
+    {
+      "id": "bsky:3n43n45hi4k2i",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "See? It's not that hard!",
+      "url": "https://bsky.app/profile/cesarsantiago.net/post/3n43n45hi4k2i",
+      "author": "cesarsantiago.net",
+      "posted_at": "2026-12-07T15:20:31.314Z",
+      "fetched_at": "2026-12-07T15:46:19.524151+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    },
+    {
+      "id": "bsky:3n43b5cz36kyz",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Accenture is a partnership, so Trump can't personally gain in the trading of its shares based on inside information.\n\nhence, there's no route for John Walsh to return via the interference of the Trump administration.",
+      "url": "https://bsky.app/profile/imincorrigible.bsky.social/post/3n43b5cz36kyz",
+      "author": "imincorrigible.bsky.social",
+      "posted_at": "2026-12-07T11:46:25.786Z",
+      "fetched_at": "2026-12-07T15:46:19.524155+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    },
+    {
+      "id": "bsky:3n43nlknscc2q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "🔹Accenture fires Americas CEO John Walsh for failing to disclose a personal relationship that violated company policy.\n\nManish Sharma has been appointed as his replacement. Accenture shares fell 2% following the announcement.",
+      "url": "https://bsky.app/profile/indiantrendshub.bsky.social/post/3n43nlknscc2q",
+      "author": "indiantrendshub.bsky.social",
+      "posted_at": "2026-12-07T15:29:08.459Z",
+      "fetched_at": "2026-12-07T15:46:19.524167+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    },
+    {
+      "id": "bsky:3n43gjcuifk2h",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "🚨 \"Accenture fires its US CEO over an undisclosed relationship with an employee\" on SmartNews: l.smartnews.com/p-91oYJGG4/N...",
+      "url": "https://bsky.app/profile/winterblis.bsky.social/post/3n43gjcuifk2h",
+      "author": "winterblis.bsky.social",
+      "posted_at": "2026-12-07T13:22:36.998Z",
+      "fetched_at": "2026-12-07T15:46:19.524171+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43nv5lq2k24",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "And that’s how it’s done (unless you’re an “indispensable genius):\n\nnypost.com/2026/12/07/b...",
+      "url": "https://bsky.app/profile/itsalwayssomethin.bsky.social/post/3n43nv5lq2k24",
+      "author": "itsalwayssomethin.bsky.social",
+      "posted_at": "2026-12-07T15:34:30.313Z",
+      "fetched_at": "2026-12-07T15:46:19.524175+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43e5wegzs25",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Flippin eck are they all bang at it?",
+      "url": "https://bsky.app/profile/edgranter.bsky.social/post/3n43e5wegzs25",
+      "author": "edgranter.bsky.social",
+      "posted_at": "2026-12-07T12:40:27.306Z",
+      "fetched_at": "2026-12-07T15:46:19.524179+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43jnuf3ns2e",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "🚨 Accenture fires Americas CEO John Walsh for cause after a review found an undisclosed relationship with an employee; Manish Sharma takes over immediately.\nSources: Reuters, Financial Times",
+      "url": "https://bsky.app/profile/marionawfal1.bsky.social/post/3n43jnuf3ns2e",
+      "author": "marionawfal1.bsky.social",
+      "posted_at": "2026-12-07T14:18:50.810Z",
+      "fetched_at": "2026-12-07T15:46:19.524187+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n43ae6y6x72q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "🚨 $ACN\nOn December 6, 2026, Accenture plc terminated John Walsh from his role as Chief Executive Officer—Americas, effective immediately.",
+      "url": "https://bsky.app/profile/quant-hub.bsky.social/post/3n43ae6y6x72q",
+      "author": "quant-hub.bsky.social",
+      "posted_at": "2026-12-07T11:32:22.210736+00:00",
+      "fetched_at": "2026-12-07T15:46:19.524199+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    }
+  ],
+  "assets": [
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T004224/person_64c7bf4737.jpg",
+      "kind": "photo",
+      "title": "John Walsh.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:John_Walsh.jpg",
+      "author": "dbking",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T004224/asset_dd05db8fd9.jpg",
+      "kind": "photo",
+      "title": "Rohm and Haas Building.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rohm_and_Haas_Building.jpg",
+      "author": "Beyond My Ken",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T004224/visual_2.png",
+      "kind": "generated",
+      "title": "の図",
+      "source_url": "",
+      "author": "自作",
+      "license": "CC0",
+      "license_url": ""
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T004224/name_card.png",
+      "kind": "generated",
+      "title": "アクセンチュア（社名表示）",
+      "source_url": "",
+      "author": "自作",
+      "license": "CC0",
+      "license_url": ""
+    }
+  ],
+  "audio": {
+    "style": "pop",
+    "bpm": 147,
+    "key": "G",
+    "progression": [
+      0,
+      7,
+      9,
+      4,
+      5,
+      0,
+      5,
+      7
+    ],
+    "source": "generated-in-repo (CC0)",
+    "bgm_volume": 0.16
+  },
+  "topic": "corporate"
+}
