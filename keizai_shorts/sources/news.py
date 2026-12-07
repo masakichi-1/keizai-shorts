@@ -14,7 +14,7 @@ from defusedxml import ElementTree as ET
 from ..models import NewsItem
 
 log = logging.getLogger(__name__)
-UA = "keizai-reaction-shorts/0.1 (+automated news summary bot)"
+UA = "keizai-shorts/0.1 (+automated news summary bot)"
 TIMEOUT = 20
 
 
