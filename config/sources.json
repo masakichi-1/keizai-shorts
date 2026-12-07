@@ -504,5 +504,107 @@
   "wikipedia_current_events": {
     "enabled": true,
     "_comment": "英語版Wikipediaの「Current events」。編集者が報道を確認して載せた出来事（出典付き）。本文はCC BY-SAなので要約して使い、説明欄でWikipediaと出典を明記する。"
+  },
+  "bluesky_news": {
+    "_comment": "報道機関の Bluesky 公式アカウント。見つからないアカウントはログに出して飛ばす。投稿の反応数が注目度、返信・引用が反応になる。",
+    "enabled": true,
+    "accounts": [
+      {
+        "handle": "reuters.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "apnews.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "bloomberg.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "cnbc.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "wsj.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "ft.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "nytimes.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "economist.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "theguardian.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "npr.org",
+        "region": "overseas"
+      },
+      {
+        "handle": "axios.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "businessinsider.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "washingtonpost.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "fortune.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "marketwatch.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "bbc.com",
+        "region": "overseas"
+      },
+      {
+        "handle": "nikkei.com",
+        "region": "jp"
+      },
+      {
+        "handle": "asahi.com",
+        "region": "jp"
+      },
+      {
+        "handle": "mainichi.jp",
+        "region": "jp"
+      },
+      {
+        "handle": "jiji.com",
+        "region": "jp"
+      },
+      {
+        "handle": "nhk.or.jp",
+        "region": "jp"
+      },
+      {
+        "handle": "yomiuri.co.jp",
+        "region": "jp"
+      },
+      {
+        "handle": "kyodonews.jp",
+        "region": "jp"
+      },
+      {
+        "handle": "nikkei-asia.bsky.social",
+        "region": "jp"
+      }
+    ]
   }
 }

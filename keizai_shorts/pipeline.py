@@ -19,7 +19,7 @@ from .audio import bgm_tempo, mix
 from .render import assemble, build_segments, probe_duration
 from .charts import Series, chart_asset, choose_series, render_chart
 from .visuals import Asset, generated_visual, logo_search, name_card, pick_assets, portrait_search
-from .sources import gdelt, wikinews
+from .sources import bsky_news, gdelt, wikinews
 from .sources import news as news_src
 from .sources import reactions as rx
 from .tts import VoiceVox
@@ -50,6 +50,11 @@ def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Blues
         return [q.strip() for q in qs if q and q.strip()][:3]
 
     want = s.min_reactions_per_side * 3  # 選別で減るので多めに集める
+    if bsky and bsky.ready and news.social_uri:
+        # 報道機関の投稿への返信・引用は、確実にそのニュースへの反応
+        direct = safe(bsky.replies_and_quotes, news.social_uri)
+        log.info("bluesky replies/quotes -> %d", len(direct))
+        out += direct
     if bsky and bsky.ready:
         for lang, side, key in (("en", "overseas", "en_query"), ("ja", "jp", "ja_query")):
             got: list[Reaction] = []
@@ -280,7 +285,7 @@ def run(s: Settings, fixture_path: Path | None = None) -> RunRecord:
         llm = GeminiLLM(s.gemini_api_key, s.gemini_model, s.gemini_verify_model)
         fixed_reactions = None
         bsky = rx.Bluesky(s.bsky_handle, s.bsky_app_password) if s.bsky_handle else None
-        candidates_news = rank_today(s, sources_cfg, topics_cfg, ledger)
+        candidates_news = rank_today(s, sources_cfg, topics_cfg, ledger, bsky=bsky)
         if not candidates_news:
             rec.status, rec.skip_reason = "skipped", "使える新しいニュースがない"
             ledger.save_run(rec)
@@ -319,11 +324,15 @@ def run(s: Settings, fixture_path: Path | None = None) -> RunRecord:
     return rec
 
 
-def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: Ledger, top: int = 5) -> list[NewsItem]:
+def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: Ledger, top: int = 5,
+               bsky: rx.Bluesky | None = None) -> list[NewsItem]:
     """その日のニュースを全ジャンルから集め、注目度の高い順に上位を返す。"""
     items = news_src.fetch_feeds(sources_cfg["news_feeds"])
     if sources_cfg.get("wikipedia_current_events", {}).get("enabled"):
         items += wikinews.fetch_news(days=2)
+    bn = sources_cfg.get("bluesky_news", {})
+    if bn.get("enabled"):
+        items += bsky_news.fetch_news(bsky, bn.get("accounts", []), s.max_news_age_hours)
     gd = sources_cfg.get("gdelt", {})
     if gd.get("enabled"):
         queries = gd.get("queries") or (tp.gdelt_queries(topics_cfg) if topics_cfg else None)
@@ -337,7 +346,7 @@ def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: L
         t = tp.classify(it, topics_cfg)
         it.topic = t["key"] if t else ""
     # 一般報道は、どれかの経済ジャンルに当てはまるものだけ（事件・芸能などを除く）
-    items = [it for it in items if it.source_kind != "press" or it.topic]
+    items = [it for it in items if it.source_kind != "press" or (it.topic and tp.economic_enough(it))]
     bal = sources_cfg.get("topic_balance", {})
     recent = tp.recent_topics(s.ledger_dir, bal.get("recent_runs", 4))
     per = bal.get("penalty_per_recent", 0.5)
@@ -352,6 +361,11 @@ def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: L
 def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=None) -> bool:
     if news.source_kind == "official" and not news.body_text:
         news.body_text = news_src.fetch_body(news.url)
+    elif news.social_uri and "記事本文:" not in news.body_text:
+        # 報道機関の投稿は見出しと概要だけなので、読める記事なら本文も事実確認に使う（画面には出さない）
+        body = news_src.fetch_body(news.url, max_chars=8000)
+        if body:
+            news.body_text += "\n記事本文:\n" + body
 
     if fixed_reactions is not None:
         raw_cands = fixed_reactions

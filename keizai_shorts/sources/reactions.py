@@ -91,6 +91,57 @@ class Bluesky:
         return out
 
 
+    # ---- 報道機関の公式アカウントの投稿（ニュース取得）と、その投稿への返信・引用（反応） ----
+
+    def _get(self, method: str, **params) -> dict:
+        r = requests.get(f"{self.host}/xrpc/{method}", params=params,
+                         headers={"Authorization": f"Bearer {self.jwt}", "User-Agent": UA}, timeout=TIMEOUT)
+        r.raise_for_status()
+        return r.json()
+
+    def author_posts(self, actor: str, limit: int = 50) -> list[dict]:
+        """アカウント本人の投稿（リポスト・返信を除く）。"""
+        if not self.ready:
+            return []
+        feed = self._get("app.bsky.feed.getAuthorFeed", actor=actor, limit=limit, filter="posts_no_replies")
+        return [it["post"] for it in feed.get("feed", []) if not it.get("reason") and it.get("post")]
+
+    def _to_reaction(self, p: dict) -> Reaction | None:
+        rec = p.get("record", {})
+        langs = rec.get("langs") or []
+        if "ja" in langs:
+            lang, side = "ja", "jp"
+        elif "en" in langs:
+            lang, side = "en", "overseas"
+        else:
+            return None  # 海外の反応は英語圏のみ（ユーザー決定）
+        handle = p.get("author", {}).get("handle", "")
+        rkey = p.get("uri", "").rsplit("/", 1)[-1]
+        return Reaction(
+            id=f"bsky:{rkey}", platform="bluesky", lang=lang, side=side, text=rec.get("text", ""),
+            url=f"https://bsky.app/profile/{handle}/post/{rkey}", author=handle,
+            posted_at=rec.get("createdAt", ""), fetched_at=_now(),
+            engagement=int(p.get("likeCount") or 0) + int(p.get("repostCount") or 0),
+        )
+
+    def replies_and_quotes(self, uri: str, limit: int = 100) -> list[Reaction]:
+        """ニュース投稿への直接の返信と引用投稿（どちらもそのニュースへの反応）。"""
+        if not self.ready or not uri:
+            return []
+        posts: list[dict] = []
+        try:
+            th = self._get("app.bsky.feed.getPostThread", uri=uri, depth=1, parentHeight=0)
+            posts += [r["post"] for r in (th.get("thread") or {}).get("replies", []) if r.get("post")]
+        except Exception as exc:
+            log.warning("bluesky thread failed: %s", exc)
+        try:
+            posts += self._get("app.bsky.feed.getQuotes", uri=uri, limit=limit).get("posts", [])
+        except Exception as exc:
+            log.warning("bluesky quotes failed: %s", exc)
+        out = [r for r in (self._to_reaction(p) for p in posts) if r]
+        return sorted(out, key=lambda r: r.engagement, reverse=True)
+
+
 def hackernews(query: str, since_ts: int, limit: int = 40) -> list[Reaction]:
     if not query:
         return []

@@ -18,6 +18,8 @@ class NewsItem:
     body_text: str = ""  # 事実確認用に取得した本文（画面には出さない）
     topic: str = ""  # ジャンル（config の topics の key）
     attention: dict = field(default_factory=dict)  # その日の注目度の内訳
+    social_uri: str = ""  # Bluesky の報道投稿（返信・引用を反応として集める）
+    social_count: int = 0  # その投稿のいいね・リポスト・返信・引用の合計
 
     def source_text(self) -> str:
         """事実確認の照合対象になるテキスト。"""

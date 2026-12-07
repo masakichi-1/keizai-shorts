@@ -194,13 +194,12 @@ def test_wikipedia_current_events_parse():
     from datetime import date
     from keizai_shorts.sources import wikinews
     items = wikinews.parse(WIKI, date(2026, 12, 6))
-    assert len(items) == 3
+    assert len(items) == 2  # Sports の分類は取り込まない
     nv = items[0]
     assert nv.title.startswith("Nvidia announces a US$5 billion investment in Japanese chip plants")
     assert nv.region == "jp" and nv.url == "https://www.reuters.com/x" and "2媒体" in nv.summary
     assert "Wikipedia Current events" in nv.source_name and "Portal:Current_events/2026_December_6" in nv.body_text
     assert topics.classify(items[1], TOPICS)["key"] == "energy"
-    assert topics.classify(items[2], TOPICS) is None  # 経済ジャンル外は候補から外れる
     from keizai_shorts import gates
     cfg = {"news_feeds": [], "wikipedia_current_events": {"enabled": True}}
     assert gates.gate_sources(nv, [], cfg).passed
@@ -221,3 +220,54 @@ def test_gemini_retries_broken_json(monkeypatch):
 
     monkeypatch.setattr(llm.requests, "post", lambda url, **k: R())
     assert llm.GeminiLLM("k", "m")._call("x", "m") == {"a": 1}
+
+
+def test_wikipedia_title_keeps_abbreviations():
+    from keizai_shorts.sources.wikinews import SENT_END
+    assert SENT_END.split("The U.S. imposes new tariffs on steel. Markets fall.")[0] == \
+        "The U.S. imposes new tariffs on steel."
+
+
+def test_geopolitics_needs_economic_angle():
+    def item(t):
+        return NewsItem(id="x", title=t, summary="", url="u", source_name="s", region="overseas",
+                        published_at="2026-12-07T00:00:00+00:00", source_kind="press", topic="geopolitics")
+    assert not topics.economic_enough(item("Republican Turkish Party wins the election in Northern Cyprus"))
+    assert topics.economic_enough(item("Election result sends Turkish markets lower"))
+
+
+def test_bluesky_news_post_becomes_news_item():
+    from datetime import datetime, timezone
+    from keizai_shorts.sources import bsky_news
+    now = datetime(2026, 12, 7, 12, tzinfo=timezone.utc)
+    post = {"uri": "at://did:plc:x/app.bsky.feed.post/abc", "author": {"handle": "reuters.com", "displayName": "Reuters"},
+            "record": {"text": "Oil jumps after OPEC+ cut", "createdAt": "2026-12-07T09:00:00Z", "langs": ["en"]},
+            "embed": {"$type": "app.bsky.embed.external#view",
+                      "external": {"uri": "https://www.reuters.com/oil", "title": "Oil prices jump after OPEC+ agrees deeper cuts",
+                                   "description": "Brent rose 3%"}},
+            "likeCount": 100, "repostCount": 20, "replyCount": 30, "quoteCount": 5}
+    it = bsky_news.to_item(post, "overseas", now, 24)
+    assert it.title.startswith("Oil prices jump") and it.url == "https://www.reuters.com/oil"
+    assert it.social_uri.endswith("/abc") and it.social_count == 155 and it.source_kind == "press"
+    old = {**post, "record": {**post["record"], "createdAt": "2026-12-05T09:00:00Z"}}
+    assert bsky_news.to_item(old, "overseas", now, 24) is None
+    nolink = {**post, "embed": None}
+    assert bsky_news.to_item(nolink, "overseas", now, 24) is None
+
+
+def test_replies_and_quotes_are_reactions(monkeypatch):
+    from keizai_shorts.sources import reactions as rx
+    b = rx.Bluesky("", "")
+    b.jwt = "t"
+
+    def fake(method, **p):
+        mk = lambda k, langs, txt: {"uri": f"at://d/app.bsky.feed.post/{k}", "author": {"handle": "a.bsky.social"},
+                                     "record": {"text": txt, "langs": langs, "createdAt": "2026-12-07T10:00:00Z"},
+                                     "likeCount": 3}
+        if method == "app.bsky.feed.getPostThread":
+            return {"thread": {"replies": [{"post": mk("r1", ["en"], "This will hurt drivers")},
+                                           {"post": mk("r2", ["ko"], "korean")}]}}
+        return {"posts": [mk("q1", ["ja"], "ガソリン代が上がりそう")]}
+    monkeypatch.setattr(b, "_get", fake)
+    rs = b.replies_and_quotes("at://x")
+    assert sorted((r.id, r.side) for r in rs) == [("bsky:q1", "jp"), ("bsky:r1", "overseas")]

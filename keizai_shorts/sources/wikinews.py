@@ -19,6 +19,9 @@ from .news import UA
 log = logging.getLogger(__name__)
 API = "https://en.wikipedia.org/w/api.php"
 EXT_LINK = re.compile(r"\[(https?://[^\s\]]+)\s+\(?([^\]\)]+?)\)?\]")
+SKIP_SECTIONS = {"Sports", "Arts and culture"}  # 経済と関係の薄い分類
+# 文の区切り（"U.S." のような略語の後では切らない）
+SENT_END = re.compile(r"(?<=[a-z0-9)\]][.!?])\s+(?=[A-Z\"'])")
 JP_RE = re.compile(r"\b(Japan|Japanese|Tokyo|Nikkei|yen|Bank of Japan)\b")
 
 
@@ -56,7 +59,7 @@ def parse(wikitext: str, d: date) -> list[NewsItem]:
         if m:
             section, stack = plain(m.group(1)), []
             continue
-        if not line.startswith("*"):
+        if not line.startswith("*") or section in SKIP_SECTIONS:
             continue
         depth = len(line) - len(line.lstrip("*"))
         body = line.lstrip("*").strip()
@@ -74,7 +77,7 @@ def parse(wikitext: str, d: date) -> list[NewsItem]:
             if name and name not in [s for _, s in sources]:
                 sources.append((url, name))
         context = " / ".join(s for s in stack if s)
-        first = re.split(r"(?<=[.!?])\s", text)[0]
+        first = SENT_END.split(text)[0]
         names = [n for _, n in sources]
         nid = "wp-" + hashlib.sha1(text.encode()).hexdigest()[:10]
         out.append(NewsItem(

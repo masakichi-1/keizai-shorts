@@ -44,6 +44,8 @@ def pre_score(item: NewsItem, items: list[NewsItem], trending_titles: list[str],
         "cross_sources": 1.5 * cross_sources(item, items),
         "hn": 3.0 * hn_hits(item, trending_titles),
         "recency": round(2.0 * max(0.0, 1 - age_h / max_age_hours), 2),
+        # 報道機関の Bluesky 投稿についた反応の数（対数。外れ値に引っ張られないように）
+        "social": round(0.8 * math.log1p(getattr(item, "social_count", 0)), 2),
     }
     parts["total"] = round(sum(parts.values()), 2)
     return parts

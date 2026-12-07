@@ -24,6 +24,22 @@ def classify(item: NewsItem, topics: list[dict]) -> dict | None:
     return best
 
 
+ECON_TERMS = ["economy", "economic", "market", "markets", "stocks", "shares", "trade", "tariff", "tariffs",
+              "sanction", "sanctions", "oil", "gas", "currency", "inflation", "budget", "investment", "investors",
+              "GDP", "bank", "prices", "exports", "imports", "debt", "billion", "trillion",
+              "経済", "市場", "株", "貿易", "関税", "制裁", "原油", "通貨", "物価", "投資", "予算", "輸出", "輸入"]
+
+
+def economic_enough(item: NewsItem) -> bool:
+    """世界情勢（選挙・外交など）は、経済への言及があるものだけ使う（選挙結果だけ・事件だけは除く）。"""
+    from .sources.news import has_term
+
+    if item.topic != "geopolitics":
+        return True
+    text = f"{item.title} {item.summary}"
+    return any(has_term(text, k) for k in ECON_TERMS)
+
+
 def by_key(topics: list[dict], key: str | None) -> dict | None:
     return next((t for t in topics if t["key"] == key), None)
 
