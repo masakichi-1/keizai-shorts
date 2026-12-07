@@ -1,10 +1,16 @@
 name: produce
 
-# 1日2回、1本ずつ制作する。自動ゲートを1つでも落ちた回は何も出さない。
+# 1日2本（朝・夕に1本ずつ）。自動ゲートを1つでも落ちた回は何も出さない。
+# GitHub の定時実行は数時間遅れたり飛ばされたりするので、枠の時間帯に何度か起動し、
+# まだその枠で1本も出していないときだけ制作する（判定は数十秒で終わる）。
 on:
   schedule:
-    - cron: "30 22 * * *"  # 07:30 JST
-    - cron: "30 9 * * *"   # 18:30 JST
+    - cron: "30 22 * * *"  # 07:30 JST（朝の枠 6〜12時）
+    - cron: "0 0 * * *"    # 09:00 JST
+    - cron: "30 1 * * *"   # 10:30 JST
+    - cron: "30 9 * * *"   # 18:30 JST（夕の枠 17〜24時）
+    - cron: "0 11 * * *"   # 20:00 JST
+    - cron: "30 12 * * *"  # 21:30 JST
   workflow_dispatch:
     inputs:
       mode:
@@ -20,7 +26,23 @@ permissions:
   contents: write
 
 jobs:
+  slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.slot.outputs.due }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - id: slot
+        run: PYTHONPATH=. python -m keizai_shorts slot | tee -a "$GITHUB_OUTPUT"
+
   produce:
+    needs: slot
+    # 手動実行はいつでも。定時実行は「今の枠でまだ出していない」ときだけ
+    if: github.event_name == 'workflow_dispatch' || needs.slot.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     services:

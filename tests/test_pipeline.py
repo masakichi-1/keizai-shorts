@@ -102,3 +102,20 @@ def test_flagged_reactions_are_dropped_not_the_whole_video():
     assert [x.id for x in s2.reactions] == ["overseas1", "overseas2", "overseas3"]  # 日本は2件に減ったので側ごと外す
     from keizai_shorts.gates import gate_llm_verify
     assert gate_llm_verify(v2, 0.75).passed
+
+
+def test_slots_run_once_per_morning_and_evening(tmp_path):
+    import json
+    from datetime import datetime
+    from keizai_shorts.slots import JST, status
+
+    runs = tmp_path / "runs" / "2026-12"
+    runs.mkdir(parents=True)
+    t = datetime(2026, 12, 8, 9, 0, tzinfo=JST)
+    assert status(tmp_path, t) == {"slot": "morning", "done": False, "tries": 0, "due": True}
+    (runs / "2026-12-08T073001-1.json").write_text(json.dumps({"run_id": "2026-12-08T073001", "status": "skipped"}))
+    assert status(tmp_path, t)["due"] is True
+    (runs / "2026-12-08T090001-1.json").write_text(json.dumps({"run_id": "2026-12-08T090001", "status": "uploaded"}))
+    assert status(tmp_path, t)["due"] is False
+    assert status(tmp_path, datetime(2026, 12, 8, 18, 30, tzinfo=JST))["due"] is True
+    assert status(tmp_path, datetime(2026, 12, 8, 14, 0, tzinfo=JST))["due"] is False

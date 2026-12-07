@@ -1,6 +1,7 @@
 """使い方:
   python -m keizai_shorts run                 # 本番（環境変数で設定、PUBLISH_MODE 既定は dry-run）
   python -m keizai_shorts run --offline       # ネットなしでサンプル動画を1本作る
+  python -m keizai_shorts slot                # 今の投稿枠（朝・夕）で制作するべきか
 """
 from __future__ import annotations
 
@@ -22,7 +23,16 @@ def main(argv=None) -> int:
     r.add_argument("--mode", choices=["dry-run", "private", "unlisted", "public"])
     r.add_argument("--out", type=Path)
     r.add_argument("--ledger", type=Path)
+    sl = sub.add_parser("slot", help="今の投稿枠で制作するべきか（due=true/false を出力）")
+    sl.add_argument("--ledger", type=Path, default=ROOT / "ledger")
     args = ap.parse_args(argv)
+
+    if args.cmd == "slot":
+        from .slots import status
+        st = status(args.ledger)
+        print(f"slot={st['slot']} done={st['done']} tries={st['tries']}")
+        print(f"due={'true' if st['due'] else 'false'}")
+        return 0
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     s = load_settings(
