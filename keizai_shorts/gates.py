@@ -38,9 +38,12 @@ def _norm(s: str) -> str:
     return s
 
 
+GENERIC_ONE = re.compile(r"(?<![\d.,月年])1(?=日|つ)")  # 「1日23時間」「1つ」は数量の主張ではない（12月1日のような日付は残す）
+
+
 def numbers_in(s: str) -> set[str]:
     out = set()
-    for n in NUM_RE.findall(_norm(s)):
+    for n in NUM_RE.findall(GENERIC_ONE.sub("", _norm(s))):
         out.add(n.rstrip("0").rstrip(".") if "." in n else n)
     return out
 

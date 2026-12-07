@@ -428,10 +428,16 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         news.topic = rec.topic = raw["topic"]
     topic = tp.by_key(topics_cfg, news.topic)
     script = to_script(raw, cands, news, s, topic)
+    # 事実確認の前に直す（直す前の文を「裏付けなし」と判定されないように）
+    script.summary_line = raw["summary_line"] = one_sided_summary(script.summary_line, script.reactions)
+    if getattr(script, "impact", "") and not gates.gate_impact(script).passed:
+        # 影響の一言は任意。断定っぽい言い方になったときは、動画ごと止めずにその一言だけ外す
+        log.info("impact line dropped: %s", script.impact)
+        script.impact = raw["impact"] = ""
     rec.script = script
     verify = llm.verify(news, raw, script.reactions)
     script, verify = drop_flagged_reactions(script, verify, s.min_reactions_per_side)
-    script.summary_line = one_sided_summary(script.summary_line, script.reactions)
+    script.summary_line = one_sided_summary(script.summary_line, script.reactions)  # 外した反応で片側になった場合
     rec.script = script
     desc = build_description(news, script, s.voicevox_credit)
     rec.description = desc
