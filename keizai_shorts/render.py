@@ -49,6 +49,7 @@ class Segment:
     min_seconds: float
     side: str = ""
     overlay: Path | None = None  # スライドイン＋フェードで重ねるパネル（透過PNG）
+    voice: str = ""  # 読み上げの声（空ならナレーター）
 
 
 def _date_jp(iso: str) -> str:
@@ -280,7 +281,8 @@ def react_layers(assets: list[Asset], chart: Asset | None, side_index: int) -> t
 
 def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir: Path, font_path: str,
                    narrate_reactions: bool, credit: str, sample: bool = False,
-                   logo: Asset | None = None, chart: Asset | None = None) -> list[Segment]:
+                   logo: Asset | None = None, chart: Asset | None = None,
+                   voices: list[str] | None = None) -> list[Segment]:
     from .config import DISCLAIMER
 
     category = (script.category or (script.key_figure or {}).get("label") or "経済ニュース")[:8]
@@ -353,8 +355,11 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
             base_path = save(c)
             ov = workdir / f"{idx - 1:02d}_panel.png"
             layer.img.save(ov)
-            segs.append(Segment("reaction", base_path, main if narrate_reactions else "",
-                                max(2.2, len(main) / 9), r.side, overlay=ov))
+            seg = Segment("reaction", base_path, main if narrate_reactions else "",
+                          max(2.2, len(main) / 9), r.side, overlay=ov)
+            if voices:
+                seg.voice = voices[script.reactions.index(r) % len(voices)]
+            segs.append(seg)
 
     # まとめ（ニュース紹介と同じ画面構成で、字幕にまとめの一言）
     chunks = chunk_subtitles(probe, script.summary_line)
@@ -367,7 +372,11 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
         subtitle(c, chunk, bottom=H - 110)
         c.d.rectangle([0, H - 96, W, H - 40], fill=(0, 0, 0))
         c.d.text((40, H - 88), DISCLAIMER, font=c.font(24), fill=SUB)
-        c.d.text((40, H - 60), f"音声: {credit}　出典: {news.source_name}", font=c.font(20), fill=SUB)
+        foot = f"音声: {credit}　出典: {news.source_name}"
+        size = 20
+        while size > 12 and c.d.textlength(foot, font=c.font(size)) > W - 80:  # 声が多いときは小さくして1行に収める
+            size -= 1
+        c.d.text((40, H - 60), foot, font=c.font(size), fill=SUB)
         segs.append(Segment("summary" if j == 0 else "news_cont", save(c), chunk, 2.5))
     return segs
 

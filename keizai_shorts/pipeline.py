@@ -23,6 +23,7 @@ from .sources import bsky_news, gdelt, wikinews
 from .sources import news as news_src
 from .sources import reactions as rx
 from .tts import VoiceVox
+from .voices import REACTION_VOICES, credit_line, reaction_voices
 from .thumbnail import pick_subject, render_thumbnail
 from .upload import access_token, build_metadata, set_thumbnail, upload
 
@@ -481,6 +482,10 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     workdir.mkdir(parents=True, exist_ok=True)
     font = find_font(s.font_path)
     tts = VoiceVox(s.voicevox_url, s.voicevox_speaker, allow_silent_fallback=(s.mode == "dry-run"))
+    # 反応は投稿ごとに別の声で読む（エンジンにない声は使わない）。使った声はすべてクレジットに書く
+    pool = [v for v in REACTION_VOICES if tts.has_voice(v)] if tts.available else []
+    voices = reaction_voices(len(script.reactions), news.id, pool) if pool else []
+    credit = credit_line(voices) if voices else s.voicevox_credit
     video = workdir / "video.mp4"
     assets = choose_assets(news, script, raw, workdir, font, s.offline)
     logo = choose_logo(raw, workdir, font, s.offline)
@@ -488,16 +493,16 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     credited = assets + ([logo] if logo else []) + ([chart] if chart else [])
     rec.assets = [a.to_dict() for a in credited]
     rec.gates.append(gates.gate_assets(credited))
-    desc = build_description(news, script, s.voicevox_credit, credited)
+    desc = build_description(news, script, credit, credited)
     rec.description = desc
     for narrate in (s.narrate_reactions, False):
-        segs = build_segments(news, script, assets, workdir, font, narrate, s.voicevox_credit,
-                              sample=news.source_kind == "sample", logo=logo, chart=chart)
+        segs = build_segments(news, script, assets, workdir, font, narrate, credit,
+                              sample=news.source_kind == "sample", logo=logo, chart=chart, voices=voices)
         wavs, durs = [], []
         beat = 60 / bgm_tempo(news.id, s.bgm_style) if s.enable_bgm else 0.25
         for i, seg in enumerate(segs):
             wav = workdir / f"seg_{i:02d}.wav"
-            d = tts.synth(seg.narration, wav)
+            d = tts.synth(seg.narration, wav, voice=seg.voice)
             wavs.append(wav)
             # 場面の切り替えをBGMの拍に合わせる（効果音も拍の頭で鳴る）
             durs.append(math.ceil(max(seg.min_seconds, d + 0.15) / beat) * beat)
