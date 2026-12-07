@@ -1,0 +1,45 @@
+{
+  "run_id": "2026-12-07T224215",
+  "mode": "private",
+  "news": {
+    "id": "bn-49fe605663",
+    "title": "Andrej Karpathy asked Claude to redraw the US like the game Civilization, using real-world data.",
+    "summary": "AI researcher Andrej Karpathy used Claude and 31 public data sources to build an interactive Civilization-style map of the US in seven hours.",
+    "url": "https://www.businessinsider.com/andrej-karpathy-claude-civilization-us-map-2026-12?utm_campaign=business-link-post&utm_medium=social&utm_source=bluesky",
+    "source_name": "Business Insider（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-07T11:03:25.167557+00:00",
+    "source_kind": "press",
+    "body_text": "Andrej Karpathy asked Claude to redraw the US like the game Civilization, using real-world data.\nAI researcher Andrej Karpathy used Claude and 31 public data sources to build an interactive Civilization-style map of the US in seven hours.\nAndrej Karpathy asked Claude to turn real US data into a Civilization-style map. Seven hours later, he had a new way to explore America. https://bit.ly/4tMbgCO\n出典: Business Insider https://www.businessinsider.com/andrej-karpathy-claude-civilization-us-map-2026-12?utm_campaign=business-link-post&utm_medium=social&utm_source=bluesky\n記事本文:\nAndrej Karpathy Used Claude to Map the US Like Civilization - Business Insider Business Insider Subscribe Newsletters Account icon Account icon AI Insider You're currently following this topic! Click to unsubscribe from email alerts. Following the money, work, and power reshaped by AI More stories Following the money, work, and power reshaped by AI Anthropic's AI coding boom pushed it to replace Git GitHub's former CEO hired a 14-year-old for his new startup. It made me rethink who has the edge in AI coding. An Anthropic cofounder drops an AI compute bombshell ChatGPT hits 100 million paid users and expands its Dots agent as it battles for AI market share Search Business Strategy Economy Finance Retail Advertising Careers Law Media Real Estate Small Business The Better Work Project Personal Finance Tech Science AI Enterprise Transportation Startups Innovation Markets News Stocks Indices Commodities Crypto Currencies ETFs Lifestyle Entertainment Culture Travel Food Health Education Parenting Military & Defense Politics Reviews Home Kitchen Style Streaming Pets Tech Deals Gifts Tickets Video Big Business So Expensive View From Above Small Business Authorized Account Risky Business Boot Camp Still Standing How Crime Works Life Lessons Live Events Tech Insider: Growth Mode The Long Play Stream Business Insider Level Up Community Job Scout Subscribe My account Log in Newsletters Saved Articles US edition Deutschland & Österreich España Japan Polska TW 全球中文版 Get the app Andrej Karpathy used Claude to turn the US into a Civilization-style map By Alistair Barr You're currently following this author! Click to unsubscribe from email alerts. Follow Author of the AI Insider newsletter Andrej Karpathy / USA Civ Andrej Karpathy used Claude to create this Civilization-style map of the United States. Listen 1m 2026-12-07T11:01:01.291Z Save Saved Copy link Email Facebook LinkedIn Read in app AI researcher Andrej Karpathy has created something ridiculously fun. He asked Claude to recreate a map of the US in the style of Civilization, the popular strategy video game, but using real-world data. Seven hours and 45,000 lines of computer code later, voilà! Claude pulled information from 31 public data sources, covering everything from jobs and incomes to airports, power plants, and natural disasters. In this virtual America, gold represents economic output. Cities reflect their actual industries. Detroit is Motor City, while San Jose gets a university-style campus. One in four San Jose workers is an engineer, coder, or scientist, compared with one in 14 nationally. You can explore 524 metropolitan areas and more than 3,100 counties, switching between different views of America. Elon Musk weighed in on X, calling it \" very impressive .\" It's a glimpse of what happens when anyone with a quirky idea has powerful AI tools at their fingertips. Play around with it here. Want more Business Insider in your news feed? Add BI in Google so our reporting is easier to find when you’re searching for what matters. Add to Preferred Sources Sign up for the AI Insider newsletter here . Reach out to me via email at abarr@businessinsider.com Recommended video Read comments Start the conversation Read next Business Insider tells the innovative stories you want to know Business Insider tells the innovative stories you want to know Business Insider tells the innovative stories you want to know Business Insider tells the innovative stories you want to know Alistair Barr You're currently following this author! Click to unsubscribe from email alerts. Follow Alistair Barr is the driving force behind Business Insider's AI Insider franchise, including the AI Insider newsletter. Sign up here . Before that, he was Business Insider's Global Tech Editor and the Big Tech team leader at Bloomberg, following a reporting career at The Wall Street Journal, USA Today, Reuters, and MarketWatch. Alistair covers all things Big Tech, along with startups and venture capital. He writes analysis and columns about topics including AI, cloud computing, data centers, semiconductors, online search, e-commerce, EVs, robotics, and autonomous vehicles. AI Artificial Intelligence Video Games More AI Insider HOME Subscribe Read in app Legal & Privacy Terms of Service Terms of Sale Privacy Policy Accessibility Code of Ethics Policy Reprints & Permissions Disclaimer Advertising Policies Conflict of Interest Policy Commerce Policy Coupons Privacy Policy Coupons Terms Your Privacy Choices Company About Us Careers Advertise With Us Contact Us News Tips Company News Awards Masthead Other Sitemap Stock quotes by finanzen.net Corrections Community Guidelines AI Use BI Live Business Insider App International Editions AT DE ES JP PL TW Copyright © 2026 Insider Inc. All rights reserved. Registration on or use of this site constitutes acceptance of our Terms of Service and Privacy Policy . Jump to Main content Search Account Jump to top of page Something went wrong, please try again. Community Hub",
+    "topic": "tech",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 6.0,
+      "recency": 1.85,
+      "social": 1.11,
+      "total": 9.96,
+      "keywords": 1.0,
+      "rank_score": 9.76,
+      "engagement": {
+        "reactions": 0.1,
+        "likes": 0.0,
+        "total": 0.1
+      },
+      "final": 9.86
+    },
+    "social_uri": "at://did:plc:azsiq6a5plbpa7ekw7pdrnum/app.bsky.feed.post/3n436qfxkx72v",
+    "social_count": 3
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外0件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "",
+  "candidates": [],
+  "assets": [],
+  "audio": {},
+  "topic": "tech"
+}
