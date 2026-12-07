@@ -188,7 +188,7 @@ def gate_lengths(s: Script, reactions: list[Reaction]) -> GateResult:
     bad = []
     if not s.hook or len(s.hook) > LIMITS["hook"]:
         bad.append("hook")
-    if not (1 <= len(s.news_points) <= 3) or any(len(p) > LIMITS["news_point"] for p in s.news_points):
+    if not (1 <= len(s.news_points) <= 5) or any(len(p) > LIMITS["news_point"] for p in s.news_points):
         bad.append("news_points")
     if not s.summary_line or len(s.summary_line) > LIMITS["summary_line"]:
         bad.append("summary_line")

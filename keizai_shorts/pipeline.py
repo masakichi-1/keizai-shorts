@@ -27,7 +27,7 @@ from .upload import access_token, build_metadata, upload
 
 log = logging.getLogger(__name__)
 JST = timezone(timedelta(hours=9))
-MAX_SECONDS = 90.0  # 横型の通常動画なので約1分〜1分半まで
+MAX_SECONDS = 600.0  # 尺は決めない（ユーザー決定 12/7）。暴走防止の上限だけ
 
 
 # ---------- 収集 ----------
@@ -412,7 +412,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         total = probe_duration(video)
     else:
         total = assemble(segs, wavs, durs, video)
-    rec.gates.append(GateResult(f"尺（{MAX_SECONDS:.0f}秒以内）", total <= MAX_SECONDS + 0.5, f"{total:.1f}秒"))
+    rec.gates.append(GateResult("尺（暴走防止の上限）", total <= MAX_SECONDS + 0.5, f"{total:.1f}秒"))
     rec.gates.append(GateResult("音声", tts.available or s.mode == "dry-run",
                                 "VOICEVOX" if tts.available else "無音で代用（dry-runのみ可）"))
     (workdir / "description.txt").write_text(desc, encoding="utf-8")
