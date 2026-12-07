@@ -51,6 +51,25 @@ class Segment:
     overlay: Path | None = None  # スライドイン＋フェードで重ねるパネル（透過PNG）
     voice: str = ""  # 読み上げの声（空ならナレーター）
     extra_hold: float = 0.0  # 読み終わった後に余分に見せる秒数（強い反応）
+    screen_text: str = ""  # 画面に出す文（品質チェック用。空なら narration）
+    overflow: bool = False  # 反応パネルに文が収まりきらなかった
+
+
+_DRAWABLE: dict = {}
+
+
+def drawable(text: str, font_path: str) -> str:
+    """フォントに字形がない文字（絵文字など）を除く。豆腐（□）を出さないため。引用の原文は概要欄に残る。"""
+    from .qa import missing_glyphs
+
+    missing = _DRAWABLE.setdefault(font_path, {})
+    todo = [ch for ch in set(text) if ch not in missing]
+    if todo:
+        bad = set(missing_glyphs("".join(todo), font_path))
+        for ch in todo:
+            missing[ch] = ch in bad
+    out = "".join(ch for ch in text if not missing.get(ch))
+    return re.sub(r"[ \t]{2,}", " ", out).strip()
 
 
 def _date_jp(iso: str) -> str:
@@ -217,7 +236,7 @@ def _mask(text: str, words: list[str]) -> list[bool]:
 
 
 def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, border=BLUE,
-                  highlights: list[str] | None = None, tag: str = "") -> None:
+                  highlights: list[str] | None = None, tag: str = "") -> bool:
     """白い長方形パネル + 色の太枠（海外=青、国内=緑）+ 黒の太字。重要語は黄色のマーカー。
     はみ出さないよう文字サイズを自動で下げる。"""
     max_w = W - 2 * MARGIN - 140
@@ -225,6 +244,7 @@ def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, bord
         lines = c.wrap(text, size, max_w)
         if len(lines) <= 4:
             break
+    overflow = len(lines) > 5
     lines = lines[:5]
     lh = int(size * 1.3)
     sub_lines = []
@@ -270,6 +290,7 @@ def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, bord
         for ln in sub_lines:
             c.text((x0 + 70, y), ln, 30, (100, 100, 110))
             y += 40
+    return overflow
 
 
 # ---------------- 画面の組み立て ----------------
@@ -352,18 +373,18 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
         for k, r in enumerate(sides[side]):
             label = "国内の反応" if side == "jp" else "海外の反応"  # 件数（2/4 など）は出さない（ユーザー要望 12/7）
             c = react_canvas(front, rear, label)
-            main = r.translation_ja or r.text
+            main = drawable(r.translation_ja or r.text, font_path)  # 絵文字などフォントにない文字は画面にだけ出さない
             sub = (f"原文: {r.text}\n" if r.translation_ja else "") + \
                 f"— {r.display_author()}（{_date_jp(r.posted_at)}）　引用元URLは概要欄"
             # パネルは透過レイヤーに描き、動画化のときに軽くスライドイン＋フェードさせる
             layer = Canvas(font_path, Image.new("RGBA", (W, H), (0, 0, 0, 0)))
-            comment_panel(layer, main, sub, border=BLUE if side == "overseas" else GREEN,
+            over = comment_panel(layer, main, drawable(sub, font_path), border=BLUE if side == "overseas" else GREEN,
                           highlights=getattr(r, "highlights", []), tag=getattr(r, "point", ""))
             base_path = save(c)
             ov = workdir / f"{idx - 1:02d}_panel.png"
             layer.img.save(ov)
             seg = Segment("reaction", base_path, main if narrate_reactions else "",
-                          max(2.2, len(main) / 9), r.side, overlay=ov)
+                          max(2.2, len(main) / 9), r.side, overlay=ov, screen_text=main, overflow=over)
             if getattr(r, "strong", False):
                 seg.extra_hold = 0.8
             if voices:

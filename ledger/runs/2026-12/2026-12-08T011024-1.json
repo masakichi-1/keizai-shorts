@@ -1,0 +1,415 @@
+{
+  "run_id": "2026-12-08T011024",
+  "mode": "dry-run",
+  "news": {
+    "id": "sample-0001",
+    "title": "【サンプル】架空の中央銀行が政策金利を0.25%引き上げ",
+    "summary": "架空の国「サンプル国」の中央銀行は、政策金利を0.25%引き上げて4.25%にすると発表した。利上げは3会合連続。声明では、物価上昇率が3.1%と目標の2%を上回っていることを理由に挙げた。",
+    "url": "https://example.com/sample-central-bank/press/2026-12-05",
+    "source_name": "サンプル中央銀行（架空）",
+    "region": "overseas",
+    "published_at": "2026-12-05T19:00:00+00:00",
+    "source_kind": "sample",
+    "body_text": "Sample Central Bank (fictional) raised its policy rate by 25 basis points to 4.25 percent. It is the third consecutive increase. Inflation stood at 3.1 percent, above the 2 percent target.",
+    "topic": "monetary",
+    "attention": {},
+    "social_uri": "",
+    "social_count": 0
+  },
+  "script": {
+    "hook": "架空の中銀が3会合連続の利上げ",
+    "news_points": [
+      "サンプル国の中央銀行が政策金利を0.25%引き上げた",
+      "物価上昇率3.1%が目標の2%を上回ることが理由"
+    ],
+    "key_figure": {
+      "label": "政策金利",
+      "value": "4.25%",
+      "change": "+0.25%（3会合連続）"
+    },
+    "reactions": [
+      {
+        "id": "sample:jp1",
+        "platform": "sample",
+        "lang": "ja",
+        "side": "jp",
+        "text": "海外はちゃんと利上げできるのがうらやましい。日本の預金金利はまだまだ低い",
+        "url": "https://example.com/sample-post/jp1",
+        "author": "sample_user_e",
+        "posted_at": "2026-12-05T21:10:00+00:00",
+        "fetched_at": "2026-12-05T22:00:00+00:00",
+        "translation_ja": "",
+        "stance": "mixed",
+        "context_ok": true,
+        "highlights": [
+          "預金金利"
+        ],
+        "engagement": 0,
+        "point": "住宅ローン",
+        "strong": false
+      },
+      {
+        "id": "sample:jp2",
+        "platform": "sample",
+        "lang": "ja",
+        "side": "jp",
+        "text": "3会合連続って結構なペース。為替にどう効いてくるか気になる",
+        "url": "https://example.com/sample-post/jp2",
+        "author": "sample_user_f",
+        "posted_at": "2026-12-05T21:15:00+00:00",
+        "fetched_at": "2026-12-05T22:00:00+00:00",
+        "translation_ja": "",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [
+          "為替"
+        ],
+        "engagement": 0,
+        "point": "住宅ローン",
+        "strong": false
+      },
+      {
+        "id": "sample:jp3",
+        "platform": "sample",
+        "lang": "ja",
+        "side": "jp",
+        "text": "住宅ローンを抱えてる人は大変そう。他人事じゃないな",
+        "url": "https://example.com/sample-post/jp3",
+        "author": "sample_user_g",
+        "posted_at": "2026-12-05T21:30:00+00:00",
+        "fetched_at": "2026-12-05T22:00:00+00:00",
+        "translation_ja": "",
+        "stance": "negative",
+        "context_ok": true,
+        "highlights": [
+          "住宅ローン"
+        ],
+        "engagement": 0,
+        "point": "円相場",
+        "strong": false
+      },
+      {
+        "id": "sample:ov1",
+        "platform": "sample",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Third hike in a row. My mortgage renewal next year is going to hurt.",
+        "url": "https://example.com/sample-post/ov1",
+        "author": "sample_user_a",
+        "posted_at": "2026-12-05T19:20:00+00:00",
+        "fetched_at": "2026-12-05T22:00:00+00:00",
+        "translation_ja": "3回連続の利上げか。来年の住宅ローン更新がきつくなりそう。",
+        "stance": "negative",
+        "context_ok": true,
+        "highlights": [
+          "住宅ローン更新"
+        ],
+        "engagement": 0,
+        "point": "物価への影響",
+        "strong": true
+      },
+      {
+        "id": "sample:ov2",
+        "platform": "sample",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Honestly the right call. Inflation at 3.1% is still way too sticky.",
+        "url": "https://example.com/sample-post/ov2",
+        "author": "sample_user_b",
+        "posted_at": "2026-12-05T19:35:00+00:00",
+        "fetched_at": "2026-12-05T22:00:00+00:00",
+        "translation_ja": "正直、妥当な判断。インフレ率3.1%はまだしつこすぎる。",
+        "stance": "positive",
+        "context_ok": true,
+        "highlights": [
+          "インフレ率3.1%"
+        ],
+        "engagement": 0,
+        "point": "物価への影響",
+        "strong": false
+      },
+      {
+        "id": "sample:ov3",
+        "platform": "sample",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Savers finally get something. Took them long enough.",
+        "url": "https://example.com/sample-post/ov3",
+        "author": "sample_user_c",
+        "posted_at": "2026-12-05T20:01:00+00:00",
+        "fetched_at": "2026-12-05T22:00:00+00:00",
+        "translation_ja": "やっと預金する人に恩恵が。ずいぶん時間がかかったね。",
+        "stance": "positive",
+        "context_ok": true,
+        "highlights": [
+          "預金"
+        ],
+        "engagement": 0,
+        "point": "政策の判断",
+        "strong": false
+      }
+    ],
+    "summary_line": "海外ではローンへの不安と評価が半々、日本では金利差をうらやむ声",
+    "title": "【サンプル】架空の中銀が3会合連続利上げ 国内外の反応",
+    "confidence": 0.9,
+    "usable": true,
+    "skip_reason": "",
+    "category": "金融政策",
+    "impact": "住宅ローンや預金金利への影響に注目が集まっている",
+    "thumb_text": "利上げ",
+    "thumb_style": "analysis"
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.9"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": true,
+      "detail": "日本3件 / 海外3件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "6件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 1.0 (offline stub)"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "dry-run"
+    },
+    {
+      "name": "品質: 題材と反応の一致",
+      "passed": true,
+      "detail": "95/100点（合格70） offline stub"
+    },
+    {
+      "name": "品質: 誤字・不自然な表現",
+      "passed": true,
+      "detail": "100/100点（合格60） 重大0件・軽微0件"
+    },
+    {
+      "name": "品質: サムネ文字とニュースの一致",
+      "passed": true,
+      "detail": "95/100点（合格70） offline stub"
+    },
+    {
+      "name": "画像の権利",
+      "passed": true,
+      "detail": "4枚（CC0）"
+    }
+  ],
+  "status": "failed",
+  "skip_reason": "AttributeError: 'ImagingCore' object has no attribute 'tobytes'",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "description": "海外ではローンへの不安と評価が半々、日本では金利差をうらやむ声\n住宅ローンや預金金利への影響に注目が集まっている\n\n■ニュースの出典\nサンプル中央銀行（架空）: https://example.com/sample-central-bank/press/2026-12-05\n\n■紹介した反応（引用元）\n1. [日本] https://example.com/sample-post/jp1\n2. [日本] https://example.com/sample-post/jp2\n3. [日本] https://example.com/sample-post/jp3\n4. [海外] https://example.com/sample-post/ov1\n5. [海外] https://example.com/sample-post/ov2\n6. [海外] https://example.com/sample-post/ov3\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星\n\n■画像\n・政策金利の図（自作・CC0）\n・の図（自作・CC0）\n・の図（自作・CC0）\n・サンプル国の政策金利（架空データ） / 架空のサンプルデータ / CC0 / https://example.com/sample-data\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #金融政策 #海外の反応 #日本の反応",
+  "candidates": [
+    {
+      "id": "sample:jp1",
+      "platform": "sample",
+      "lang": "ja",
+      "side": "jp",
+      "text": "海外はちゃんと利上げできるのがうらやましい。日本の預金金利はまだまだ低い",
+      "url": "https://example.com/sample-post/jp1",
+      "author": "sample_user_e",
+      "posted_at": "2026-12-05T21:10:00+00:00",
+      "fetched_at": "2026-12-05T22:00:00+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "sample:jp2",
+      "platform": "sample",
+      "lang": "ja",
+      "side": "jp",
+      "text": "3会合連続って結構なペース。為替にどう効いてくるか気になる",
+      "url": "https://example.com/sample-post/jp2",
+      "author": "sample_user_f",
+      "posted_at": "2026-12-05T21:15:00+00:00",
+      "fetched_at": "2026-12-05T22:00:00+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "sample:jp3",
+      "platform": "sample",
+      "lang": "ja",
+      "side": "jp",
+      "text": "住宅ローンを抱えてる人は大変そう。他人事じゃないな",
+      "url": "https://example.com/sample-post/jp3",
+      "author": "sample_user_g",
+      "posted_at": "2026-12-05T21:30:00+00:00",
+      "fetched_at": "2026-12-05T22:00:00+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "sample:ov1",
+      "platform": "sample",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Third hike in a row. My mortgage renewal next year is going to hurt.",
+      "url": "https://example.com/sample-post/ov1",
+      "author": "sample_user_a",
+      "posted_at": "2026-12-05T19:20:00+00:00",
+      "fetched_at": "2026-12-05T22:00:00+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "sample:ov2",
+      "platform": "sample",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Honestly the right call. Inflation at 3.1% is still way too sticky.",
+      "url": "https://example.com/sample-post/ov2",
+      "author": "sample_user_b",
+      "posted_at": "2026-12-05T19:35:00+00:00",
+      "fetched_at": "2026-12-05T22:00:00+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "sample:ov3",
+      "platform": "sample",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Savers finally get something. Took them long enough.",
+      "url": "https://example.com/sample-post/ov3",
+      "author": "sample_user_c",
+      "posted_at": "2026-12-05T20:01:00+00:00",
+      "fetched_at": "2026-12-05T22:00:00+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    }
+  ],
+  "assets": [
+    {
+      "path": "/tmp/off/2026-12-08T011024/visual_0.png",
+      "kind": "generated",
+      "title": "政策金利の図",
+      "source_url": "",
+      "author": "自作",
+      "license": "CC0",
+      "license_url": "",
+      "famous": false
+    },
+    {
+      "path": "/tmp/off/2026-12-08T011024/visual_1.png",
+      "kind": "generated",
+      "title": "の図",
+      "source_url": "",
+      "author": "自作",
+      "license": "CC0",
+      "license_url": "",
+      "famous": false
+    },
+    {
+      "path": "/tmp/off/2026-12-08T011024/visual_2.png",
+      "kind": "generated",
+      "title": "の図",
+      "source_url": "",
+      "author": "自作",
+      "license": "CC0",
+      "license_url": "",
+      "famous": false
+    },
+    {
+      "path": "/tmp/off/2026-12-08T011024/chart_sample.png",
+      "kind": "chart",
+      "title": "サンプル国の政策金利（架空データ）",
+      "source_url": "https://example.com/sample-data",
+      "author": "架空のサンプルデータ",
+      "license": "CC0",
+      "license_url": "",
+      "famous": false
+    }
+  ],
+  "audio": {},
+  "topic": "monetary"
+}

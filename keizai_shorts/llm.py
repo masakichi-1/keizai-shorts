@@ -220,6 +220,12 @@ class GeminiLLM:
         return self._call(prompt, self.verify_model, 0.0)
 
 
+    def qa(self, news: NewsItem, script) -> dict:
+        from .qa import QA_PROMPT, qa_payload
+        source, body = qa_payload(news, script)
+        return self._call(QA_PROMPT.format(source=source, script=body), self.verify_model, 0.0)
+
+
 class OfflineLLM:
     """ネットなしの動作確認用。サンプルデータに埋め込んだ台本と翻訳を返す。"""
 
@@ -241,3 +247,7 @@ class OfflineLLM:
             "investment_advice": False, "defamation_risk": False, "confidence": 1.0,
             "_note": "offline stub",
         }
+
+    def qa(self, news, script) -> dict:
+        return self.fixture.get("qa", {"fit": {"score": 95, "note": "offline stub"}, "typos": [],
+                                       "thumbnail": {"score": 95, "misleading": False, "note": "offline stub"}})

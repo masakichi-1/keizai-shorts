@@ -47,6 +47,9 @@ class FakeLLM:
     def verify(self, news, script, reactions):
         return {"claims": [{"text": "x", "supported": True}], "translations": [], "confidence": 0.9}
 
+    def qa(self, news, script):
+        return {"fit": {"score": 90}, "typos": [], "thumbnail": {"score": 90, "misleading": False}}
+
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg required")
 def test_online_path_dry_run(tmp_path, monkeypatch):
