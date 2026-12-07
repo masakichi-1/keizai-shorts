@@ -23,7 +23,8 @@ from .sources import bsky_news, gdelt, wikinews
 from .sources import news as news_src
 from .sources import reactions as rx
 from .tts import VoiceVox
-from .upload import access_token, build_metadata, upload
+from .thumbnail import pick_subject, render_thumbnail
+from .upload import access_token, build_metadata, set_thumbnail, upload
 
 log = logging.getLogger(__name__)
 JST = timezone(timedelta(hours=9))
@@ -100,6 +101,14 @@ def enough_for(news: NewsItem, cands: list[Reaction], n: int) -> bool:
 
 # ---------- 台本 ----------
 
+def _thumb_text(raw: dict) -> str:
+    from .thumbnail import thumb_text_ok
+    for t in ((raw.get("thumb_text") or "").strip(), (raw.get("hook") or "").strip(), (raw.get("category") or "").strip()):
+        if thumb_text_ok(t):
+            return t
+    return (raw.get("category") or raw.get("hook") or "")[:12]
+
+
 def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, topic: dict | None = None) -> Script:
     by_id = {r.id: r for r in cands}
     chosen: list[Reaction] = []
@@ -149,6 +158,8 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         # 左上の◆ラベルはジャンル名（決まらないときだけ LLM の短いラベル）
         category=((topic or {}).get("label") or raw.get("category") or "").strip()[:8],
         impact=(raw.get("impact") or "").strip(),
+        thumb_text=_thumb_text(raw),
+        thumb_style=(raw.get("thumb_style") or "analysis").strip(),
     )
 
 
@@ -510,6 +521,15 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         rec.skip_reason = " / ".join(f"{g.name}: {g.detail}" for g in rec.gates if not g.passed)
         return False
     rec.status = "rendered"
+    try:
+        side = ("国内外の反応" if {r.side for r in script.reactions} == {"jp", "overseas"}
+                else "日本の反応" if script.reactions and script.reactions[0].side == "jp" else "海外の反応")
+        thumb = render_thumbnail(workdir / "thumbnail.png", font, script.thumb_text, script.thumb_style, side,
+                                 script.category, pick_subject(script.thumb_style, assets, logo, chart))
+        rec.thumbnail_path = str(thumb)
+    except Exception as exc:  # サムネイルがなくても動画は出す（YouTube の自動サムネになる）
+        log.warning("thumbnail failed: %s", exc)
+        rec.thumbnail_note = f"作成に失敗: {exc}"
 
     # ---- アップロード ----
     if s.mode == "dry-run":
@@ -522,4 +542,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     res = upload(video, meta, token)
     rec.youtube_video_id = res.get("id", "")
     rec.status = "uploaded"
+    if rec.thumbnail_path and rec.youtube_video_id:
+        rec.thumbnail_note = set_thumbnail(rec.youtube_video_id, Path(rec.thumbnail_path), token)
+        log.info("thumbnail: %s", rec.thumbnail_note)
     return True

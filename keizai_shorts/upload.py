@@ -50,6 +50,25 @@ def build_metadata(title: str, description: str, tags: list[str], privacy: str) 
     }
 
 
+THUMB_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
+
+
+def set_thumbnail(video_id: str, png: Path, token: str) -> str:
+    """サムネイルを設定する。失敗しても動画はそのまま（結果の文を返す）。
+    カスタムサムネイルは、チャンネルの電話番号認証（または同等の機能利用）が済んでいないと 403 になる。"""
+    try:
+        r = requests.post(THUMB_URL, params={"videoId": video_id, "uploadType": "media"},
+                          headers={"Authorization": f"Bearer {token}", "Content-Type": "image/png"},
+                          data=png.read_bytes(), timeout=60)
+    except requests.RequestException as exc:
+        return f"失敗: {exc}"
+    if r.status_code == 200:
+        return "設定済み"
+    if r.status_code == 403:
+        return f"失敗(403): チャンネルでカスタムサムネイルが使えない可能性（電話番号認証が必要）: {r.text[:200]}"
+    return f"失敗({r.status_code}): {r.text[:200]}"
+
+
 def upload(video: Path, metadata: dict, token: str) -> dict:
     size = video.stat().st_size
     init = requests.post(

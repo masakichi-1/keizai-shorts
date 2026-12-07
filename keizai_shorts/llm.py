@@ -69,6 +69,8 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
  "impact": "株価・為替・経済への影響の一言（40字以内、断定しない。裏付けがなければ空文字）",
  "topic": "ジャンル。次から1つ: {topic_keys}",
  "title": "YouTubeタイトル（40字以内、ハッシュタグは付けない）",
+ "thumb_text": "サムネイルの大きな文字（5〜12字）。動画で一番大きな話題を1つだけ。説明文ではなく見る理由になる短い言葉にする（例: 日経平均に異変 / FRBが重大決断 / 円安はどこまで？）。結論を全部書かなくてよいが、出典の事実と一致させ、誤解・煽り・投資の勧めになる表現は禁止。数字を入れるなら出典にある数字だけ",
+ "thumb_style": "サムネイルの型。alert（株価・為替などの急騰・暴落・急変）/ policy（政策・金融政策・政府・中央銀行・選挙）/ analysis（企業・市場・その他）から1つ",
  "people": [{{"name_ja": "出典テキストに名前が出てくる中心人物（例: 日銀総裁、FRB議長）の日本語名", "name_en": "英語名（姓名）", "role": "肩書き"}}]（出典に名前がなければ空配列。記憶で補わない）,
  "company": {{"name_ja": "特定の企業のニュースならその社名（例: キオクシア）", "name_en": "英語の正式名（例: Kioxia）"}} または null,
  "chart_series": "背景グラフにする実データの系列。次から1つ選ぶ（合うものがなければ null）: us_policy_rate, us_cpi, us_unemployment, us_payrolls, us_10y, usd_jpy, us_gdp, ecb_deposit_rate, jp_cpi, jp_10y, jp_unemployment, jp_short_rate, wti, us_natgas, us_housing_starts, us_trade_balance, us_wages, us_federal_debt",
@@ -91,7 +93,7 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
 VERIFY_PROMPT = """あなたは厳格なファクトチェッカーです。以下の動画台本を、出典テキストだけを根拠に検証し、JSONだけを返してください。
 
 チェック項目:
-- claims: 台本の hook / news_points / key_figure / summary_line / impact に含まれる事実の主張それぞれについて、出典テキストで裏付けられるか（supported）。意見・感想の要約（summary_line の「〜という声」など）は、反応一覧で裏付けられれば supported とする。
+- claims: 台本の hook / news_points / key_figure / summary_line / impact / thumb_text に含まれる事実の主張それぞれについて、出典テキストで裏付けられるか（supported）。意見・感想の要約（summary_line の「〜という声」など）は、反応一覧で裏付けられれば supported とする。
 - translations: 各反応の翻訳が原文の意味を変えていないか（faithful）。誇張・付け足し・省略による意味の変化があれば false。
 - relevance: 各反応が、このニュースそのもの（同じ国・同じ会社・同じ出来事）についての投稿か（about_this_news）。似た話題でも別の国・別の会社・別の出来事についての投稿なら false。
   あわせて、一般の人の感想・意見か（personal_opinion）。ニュースの要約・見出し・関係者の発言の引用を流しただけの投稿、報道機関やbotの投稿なら false。

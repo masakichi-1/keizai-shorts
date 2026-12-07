@@ -68,6 +68,8 @@ class Script:
     skip_reason: str = ""
     category: str = ""  # 左上のラベル（例: 利上げ）
     impact: str = ""  # 株価・為替・経済への影響の一言（断定・投資助言なし）
+    thumb_text: str = ""  # サムネイルの大きな文字（5〜12字）
+    thumb_style: str = "analysis"  # alert / policy / analysis
 
 
 @dataclass
@@ -88,6 +90,8 @@ class RunRecord:
     skip_reason: str = ""
     video_path: str = ""
     youtube_video_id: str = ""
+    thumbnail_path: str = ""
+    thumbnail_note: str = ""  # サムネイル設定の結果（設定済み / 失敗の理由）
     description: str = ""
     candidates: list[Reaction] = field(default_factory=list)
     assets: list = field(default_factory=list)  # 使った画像の出典・ライセンス

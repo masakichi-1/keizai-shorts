@@ -95,6 +95,7 @@ jobs:
           path: |
             out/**/video.mp4
             out/**/description.txt
+            out/**/thumbnail.png
             run.log
           if-no-files-found: ignore
           retention-days: 7
