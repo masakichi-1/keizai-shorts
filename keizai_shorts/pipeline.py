@@ -228,6 +228,64 @@ def drop_flagged_reactions(script: Script, verify: dict, min_per_side: int) -> t
     return _with_reactions(script, kept), v
 
 
+def _norm(x: str) -> str:
+    return re.sub(r"\s+", "", x or "")
+
+
+def remove_unsupported(script: Script, verify: dict, min_per_side: int) -> tuple[Script, dict]:
+    """ファクトチェックで裏付けがないとされた「付け足しの部分」だけを外して、動画ごと止めずに済ませる。
+
+    外すだけで、新しい文は作らない（まとめの一言だけは、誰が見ても正しい言い方に置き換える）。
+    - 影響の一言 → 外す
+    - ニュースの説明の一文 → 1文以上残るなら外す
+    - まとめの一言 → 「〇〇ではさまざまな意見が出ている」に置き換える
+    - 翻訳がずれた反応 → その側に min 件以上残るなら外す
+    見出し（hook）やサムネの文字が裏付けなしなら、ここでは直さない（ゲートで止まる）。
+    """
+    from dataclasses import replace
+    claims = [c for c in verify.get("claims") or [] if isinstance(c, dict)]
+    bad = [_norm(c.get("text", "")) for c in claims if not c.get("supported")]
+    if not bad and all(t.get("faithful", True) for t in verify.get("translations") or [] if isinstance(t, dict)):
+        return script, verify
+
+    _orig_texts = [*script.news_points, script.summary_line, script.impact]
+
+    def hit(text: str) -> bool:
+        n = _norm(text)
+        return bool(n) and any(b and (b in n or n in b) for b in bad)
+
+    if script.impact and hit(script.impact):
+        script = replace(script, impact="")
+    points = [pt for pt in script.news_points if not hit(pt)]
+    if points and len(points) < len(script.news_points):
+        script = replace(script, news_points=points)
+    if hit(script.summary_line):
+        sides = {r.side for r in script.reactions}
+        who = "国内外" if sides == {"jp", "overseas"} else "日本" if sides == {"jp"} else "海外"
+        script = replace(script, summary_line=f"{who}ではさまざまな意見が出ている")
+    kf = script.key_figure or {}
+    remaining = [script.hook, *script.news_points, script.summary_line, script.impact,
+                 script.thumb_text, script.thumb_lead, script.title,
+                 " ".join(str(kf.get(k, "")) for k in ("label", "value", "change"))]
+    removed = [x for x in [*(set(_orig_texts) - set(remaining))] if x]
+    # 外した文に対応する「裏付けなし」だけを消す。どの文とも結びつかないものは安全側で残す（ゲートで止まる）
+    still = [c for c in claims if not c.get("supported") and not any(
+        _norm(c.get("text", "")) and (_norm(c.get("text", "")) in _norm(x) or _norm(x) in _norm(c.get("text", "")))
+        for x in removed)]
+    unfaithful = {t.get("id") for t in verify.get("translations") or [] if isinstance(t, dict) and not t.get("faithful", True)}
+    kept = [r for r in script.reactions if r.id not in unfaithful]
+    ok_sides = all(sum(r.side == side for r in kept) >= min_per_side or not any(r.side == side for r in script.reactions)
+                   for side in ("jp", "overseas"))
+    v = dict(verify)
+    v["claims"] = [c for c in claims if c.get("supported")] + still
+    if unfaithful and ok_sides:
+        script = _with_reactions(script, kept)
+        v["translations"] = [t for t in verify.get("translations") or [] if isinstance(t, dict) and t.get("id") not in unfaithful]
+    log.info("removed unsupported parts: %d claims left unsupported, %d reactions dropped",
+             len(still), len(script.reactions) - len(kept) if unfaithful and ok_sides else 0)
+    return script, v
+
+
 def _with_reactions(script: Script, reactions: list[Reaction]) -> Script:
     from dataclasses import replace
     quotes = [q for q in script.thumb_quotes if any(q in (r.translation_ja or r.text) for r in reactions)]
@@ -506,6 +564,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     rec.script = script
     verify = llm.verify(news, raw, script.reactions)
     script, verify = drop_flagged_reactions(script, verify, s.min_reactions_per_side)
+    script, verify = remove_unsupported(script, verify, s.min_reactions_per_side)
     script.summary_line = one_sided_summary(script.summary_line, script.reactions)  # 外した反応で片側になった場合
     rec.script = script
     desc = build_description(news, script, s.voicevox_credit)
