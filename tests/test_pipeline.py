@@ -82,3 +82,23 @@ def test_missing_japanese_side_makes_overseas_only_video():
     assert sc.reactions and all(r.side == "overseas" for r in sc.reactions)
     d = build_description(news, sc, "VOICEVOX:x")
     assert "#海外の反応" in d and "#日本の反応" not in d
+
+
+def test_flagged_reactions_are_dropped_not_the_whole_video():
+    from keizai_shorts.models import Reaction, Script
+    from keizai_shorts.pipeline import drop_flagged_reactions
+
+    def r(i, side):
+        return Reaction(id=f"{side}{i}", platform="bluesky", lang="en", side=side, text="t", url="u",
+                        author="a", posted_at="", fetched_at="")
+
+    rs = [r(i, "overseas") for i in range(4)] + [r(i, "jp") for i in range(3)]
+    s = Script(hook="h", news_points=["p"], key_figure=None, reactions=rs, summary_line="s", title="t", confidence=0.9)
+    v = {"relevance": [{"id": "overseas0", "about_this_news": True, "personal_opinion": False},
+                       {"id": "jp0", "about_this_news": False}] +
+                      [{"id": x.id, "about_this_news": True, "personal_opinion": True} for x in rs[1:4] + rs[5:]],
+         "translations": [], "claims": [], "confidence": 0.9}
+    s2, v2 = drop_flagged_reactions(s, v, 3)
+    assert [x.id for x in s2.reactions] == ["overseas1", "overseas2", "overseas3"]  # 日本は2件に減ったので側ごと外す
+    from keizai_shorts.gates import gate_llm_verify
+    assert gate_llm_verify(v2, 0.75).passed

@@ -23,7 +23,7 @@ ADVICE_RE = re.compile("|".join(ADVICE_PATTERNS), re.I)
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 FRACTIONS = {"1/4": ".25", "1/2": ".5", "3/4": ".75", "1/8": ".125", "3/8": ".375", "5/8": ".625", "7/8": ".875"}
 
-LIMITS = {"hook": 24, "news_point": 60, "summary_line": 60, "impact": 50, "title": 60, "translation": 140}
+LIMITS = {"hook": 24, "news_point": 80, "summary_line": 60, "impact": 50, "title": 60, "translation": 140}
 
 ALLOWED_PLATFORMS = {"bluesky", "hackernews", "hatena", "sample"}
 

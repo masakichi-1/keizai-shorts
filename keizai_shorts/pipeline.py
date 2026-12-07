@@ -121,6 +121,33 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
     )
 
 
+def drop_flagged_reactions(script: Script, verify: dict, min_per_side: int) -> tuple[Script, dict]:
+    """ファクトチェックで「別の話題」「感想ではなく報道の転載」と判定された反応だけを外す。
+
+    残りがその側で min_per_side 件未満なら、その側ごと外す（片側だけの回にする）。
+    外した反応の判定は verify から除くので、残った反応だけでゲートを判定する。
+    """
+    flagged = {r.get("id") for r in verify.get("relevance", [])
+               if not r.get("about_this_news") or r.get("personal_opinion") is False}
+    if not flagged:
+        return script, verify
+    kept = [r for r in script.reactions if r.id not in flagged]
+    for side in ("jp", "overseas"):
+        if sum(r.side == side for r in kept) < min_per_side:
+            kept = [r for r in kept if r.side != side]
+    ids = {r.id for r in kept}
+    log.info("dropped %d flagged reactions, %d kept", len(script.reactions) - len(kept), len(kept))
+    v = dict(verify)
+    v["relevance"] = [r for r in verify.get("relevance", []) if r.get("id") in ids]
+    v["translations"] = [t for t in verify.get("translations", []) if t.get("id") in ids]
+    return _with_reactions(script, kept), v
+
+
+def _with_reactions(script: Script, reactions: list[Reaction]) -> Script:
+    from dataclasses import replace
+    return replace(script, reactions=reactions)
+
+
 def verified_people(raw: dict, news: NewsItem) -> list[dict]:
     """LLMが挙げた人物のうち、出典の本文に名前（英語の姓、または日本語名）が実際に出てくる人だけ。
 
@@ -350,9 +377,11 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     topic = tp.by_key(topics_cfg, news.topic)
     script = to_script(raw, cands, news, s, topic)
     rec.script = script
+    verify = llm.verify(news, raw, script.reactions)
+    script, verify = drop_flagged_reactions(script, verify, s.min_reactions_per_side)
+    rec.script = script
     desc = build_description(news, script, s.voicevox_credit)
     rec.description = desc
-    verify = llm.verify(news, raw, script.reactions)
     originals = {r.id: r.text for r in raw_cands}
 
     rec.gates = [
