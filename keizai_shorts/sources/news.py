@@ -176,4 +176,14 @@ def pick_candidates(
         it.attention = {**att, "keywords": kw, "rank_score": round(s, 2)}
         scored.append((s, it.published_at, it))
     scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [it for _, _, it in scored]
+    # 同じ出来事を複数の媒体が出していたら、注目度がいちばん高い1件だけ残す（候補が同じ話題で埋まらないように）
+    from .gdelt import _sim, _tokens
+    out: list[NewsItem] = []
+    kept: list[set[str]] = []
+    for _, _, it in scored:
+        tk = _tokens(it.title)
+        if len(tk) >= 3 and any(_sim(tk, k) >= 0.5 for k in kept):
+            continue
+        out.append(it)
+        kept.append(tk)
+    return out

@@ -271,3 +271,36 @@ def test_replies_and_quotes_are_reactions(monkeypatch):
     monkeypatch.setattr(b, "_get", fake)
     rs = b.replies_and_quotes("at://x")
     assert sorted((r.id, r.side) for r in rs) == [("bsky:q1", "jp"), ("bsky:r1", "overseas")]
+
+
+def test_same_event_from_many_outlets_is_one_candidate():
+    now = datetime(2026, 12, 7, 12, tzinfo=timezone.utc)
+    mk = lambda i, t: NewsItem(id=f"n{i}", title=t, summary="", url="u", source_name=f"s{i}", region="overseas",
+                               published_at="2026-12-07T10:00:00+00:00", source_kind="press", topic="corporate")
+    items = [mk(1, "SpaceX, Tesla Stop Merger Talks"), mk(2, "Tesla and SpaceX Abandon Merger Talks"),
+             mk(3, "SpaceX and Tesla terminate merger talks"), mk(4, "Oil prices jump after OPEC+ agrees deeper cuts")]
+    got = ns.pick_candidates(items, set(), [], [], 36, now=now)
+    titles = [it.title for it in got]
+    assert len(got) == 2 and any("Oil" in t for t in titles)
+
+
+def test_gemini_waits_and_retries_when_every_model_is_busy(monkeypatch):
+    calls = []
+
+    class R:
+        def __init__(self, code, text):
+            self.status_code, self.text = code, text
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": '{"ok": 1}'}]}}]}
+
+    def post(url, **k):
+        calls.append(url)
+        return R(503, "overloaded") if len(calls) <= 6 else R(200, "")
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    g = llm.GeminiLLM("k", "a", fallbacks=("b",))
+    assert g._call("x", "a") == {"ok": 1}
