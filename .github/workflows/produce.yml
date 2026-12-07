@@ -53,7 +53,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install system packages
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
       - name: Install
         run: pip install -e .
       - name: Wait for VOICEVOX
