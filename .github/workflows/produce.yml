@@ -105,4 +105,11 @@ jobs:
           git config user.name "keizai-shorts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ledger
-          git diff --cached --quiet || (git commit -m "ledger: run ${{ github.run_id }}" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "ledger: run ${{ github.run_id }}"
+          # 実行中に main が進んでいても台帳を失わないよう、取り込み直して数回試す（台帳は実行ごとに別ファイル）
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
