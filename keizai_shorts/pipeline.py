@@ -247,6 +247,17 @@ def choose_logo(raw: dict, workdir: Path, font: str, offline: bool) -> Asset | N
     return name_card(workdir, co.get("name_ja") or co.get("name_en"), font)
 
 
+NOTICE = [
+    "■注意事項・著作権について",
+    "・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。",
+    "・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。",
+    "・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。",
+    "・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。",
+    "・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。",
+    "・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html",
+]
+
+
 def build_description(news: NewsItem, script: Script, credit: str, assets: list[Asset] | None = None) -> str:
     src = ["■ニュースの出典", f"{news.source_name}: {news.url}"]
     wiki = re.search(r"https://en\.wikipedia\.org/wiki/Portal:\S+", news.body_text or "")
@@ -261,10 +272,11 @@ def build_description(news: NewsItem, script: Script, credit: str, assets: list[
         "",
         "■この動画について",
         "ニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。"
-        "反応は公開投稿から短く引用し、翻訳には原文を併記しています。"
-        "引用の削除をご希望の方はコメントでお知らせください。",
+        "反応は公開投稿から短く引用し、翻訳には原文を併記しています。",
         f"音声: {credit}",
         *(["", "■画像"] + [f"・{a.credit()}" for a in assets] if assets else []),
+        "",
+        *NOTICE,
         "",
         DISCLAIMER,
         "",

@@ -42,6 +42,7 @@ def test_description_lists_every_source():
     sc = to_script(raw, cands, news, s)
     d = build_description(news, sc, s.voicevox_credit)
     assert news.url in d and all(r.url in d for r in sc.reactions) and "VOICEVOX" in d
+    assert "著作権は投稿者に帰属" in d and "削除・訂正" in d and len(d) < 5000
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg required")
