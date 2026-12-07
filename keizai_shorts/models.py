@@ -42,6 +42,8 @@ class Reaction:
     context_ok: bool = True
     highlights: list = field(default_factory=list)  # 画面で強調する語（表示文に含まれる語のみ）
     engagement: int = 0  # いいね＋リポスト数など（注目度の計算にだけ使う）
+    point: str = ""  # この反応が触れている論点の短いラベル（画面のパネル上に出す）
+    strong: bool = False  # 論点をはっきり突いた反応（少し長めに表示する）
 
     def display_author(self) -> str:
         labels = {

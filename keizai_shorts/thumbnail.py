@@ -84,12 +84,38 @@ def _fit(d: ImageDraw.ImageDraw, font_path: str, text: str, max_w: int) -> tuple
     return ImageFont.truetype(font_path, 80), [text]
 
 
-def _subject(img_path: str, style: str, bg: tuple[int, int, int]) -> Image.Image:
+def _logo_card(img_path: str, box: tuple[int, int], pad: int) -> Image.Image:
+    """ロゴを白い角丸のカードに載せる（黒い文字のロゴでも暗い背景で読めるように）。"""
+    im = Image.open(img_path).convert("RGBA")
+    c = contain(im, (box[0] - 2 * pad, box[1] - 2 * pad))
+    card = Image.new("RGBA", (c.width + 2 * pad, c.height + 2 * pad), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle([0, 0, card.width - 1, card.height - 1], pad // 2, fill=(255, 255, 255, 255))
+    card.paste(c, (pad, pad), c)
+    return card
+
+
+def _face_crop(im: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """人物写真は上寄りで切り抜く（顔が上の方にあることが多いので、頭が切れないように）。"""
+    w, h = size
+    scale = max(w / im.width, h / im.height)
+    r = im.resize((max(w, int(im.width * scale)), max(h, int(im.height * scale))))
+    x = (r.width - w) // 2
+    y = int((r.height - h) * 0.2)
+    return r.crop((x, y, x + w, y + h))
+
+
+def _subject(img_path: str, style: str, bg: tuple[int, int, int], is_logo: bool = False,
+             is_person: bool = False) -> Image.Image:
     """右側の主役（画像）。左端を背景色になじませる。"""
     w, h = TW - 520, TH
     im = Image.open(img_path).convert("RGB")
-    if style == "policy":
-        im = cover(im, (w, h))
+    if is_logo:
+        canvas = Image.new("RGB", (w, h), bg)
+        card = _logo_card(img_path, (w - 200, 360), 44)
+        canvas.paste(card, ((w - card.width) // 2 + 60, (h - card.height) // 2), card)
+        return canvas  # カードは白なのでフェードはかけない
+    if style == "policy" or is_person:
+        im = _face_crop(im, (w, h)) if is_person else cover(im, (w, h))
         im = Image.eval(im, lambda v: int(v * 0.8))
     else:
         canvas = Image.new("RGB", (w, h), bg)
@@ -108,12 +134,17 @@ def _subject(img_path: str, style: str, bg: tuple[int, int, int]) -> Image.Image
 
 
 def render_thumbnail(out: Path, font_path: str, text: str, style: str, side_label: str, category: str,
-                     subject: Asset | None) -> Path:
+                     subject: Asset | None, logo: Asset | None = None) -> Path:
     style = style_of(style)
     bg, main, accent = STYLES[style]
     img = Image.new("RGB", (TW, TH), bg)
     if subject is not None and Path(subject.path).exists():
-        img.paste(_subject(subject.path, style, bg), (520, 0))
+        img.paste(_subject(subject.path, style, bg, is_logo=subject.kind == "logo",
+                           is_person=getattr(subject, "famous", False)), (520, 0))
+    # 企業のニュースは、主役がロゴでなくても右上にロゴを小さく入れる（どの会社の話か一目で分かるように）
+    if logo is not None and logo.kind == "logo" and logo is not subject and Path(logo.path).exists():
+        card = _logo_card(logo.path, (300, 120), 18)
+        img.paste(card, (TW - card.width - 36, 36), card)
     d = ImageDraw.Draw(img)
 
     # 左上: チャンネルの帯（毎回同じ位置・同じ形）
@@ -142,8 +173,15 @@ def render_thumbnail(out: Path, font_path: str, text: str, style: str, side_labe
 
 
 def pick_subject(style: str, assets: list[Asset], logo: Asset | None, chart: Asset | None) -> Asset | None:
-    """主役は1つ: 急変はチャート、政策は写真（人物・建物）、それ以外は企業ロゴ→写真→チャートの順。"""
+    """主役は1つ: 急変はチャート、政策は写真（人物・建物）、それ以外は企業ロゴ→写真→チャートの順。
+    社名カード（ロゴが見つからないときの自作の文字）は主役にしない。
+    本人確認できた有名人（有名な社長・総裁など）の写真があれば、型に関係なくそれを主役にする（ロゴは右上）。"""
     photos = [a for a in assets if a.kind != "generated"]
+    famous = next((a for a in photos if getattr(a, "famous", False)), None)
+    if famous is not None:
+        return famous
+    if logo is not None and logo.kind != "logo":
+        logo = None
     order = {
         "alert": [chart, *photos, logo],
         "policy": [*photos, logo, chart],

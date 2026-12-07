@@ -1,255 +1,262 @@
 {
-  "_comment": "動作確認用の架空データ。実在の機関・人物・投稿ではない。オフライン実行ではアップロードされない。",
-  "news": {
-    "id": "sample-0001",
-    "title": "【サンプル】架空の中央銀行が政策金利を0.25%引き上げ",
-    "summary": "架空の国「サンプル国」の中央銀行は、政策金利を0.25%引き上げて4.25%にすると発表した。利上げは3会合連続。声明では、物価上昇率が3.1%と目標の2%を上回っていることを理由に挙げた。",
-    "url": "https://example.com/sample-central-bank/press/2026-12-05",
-    "source_name": "サンプル中央銀行（架空）",
-    "region": "overseas",
-    "published_at": "2026-12-05T19:00:00+00:00",
-    "source_kind": "sample",
-    "body_text": "Sample Central Bank (fictional) raised its policy rate by 25 basis points to 4.25 percent. It is the third consecutive increase. Inflation stood at 3.1 percent, above the 2 percent target."
+ "_comment": "動作確認用の架空データ。実在の機関・人物・投稿ではない。オフライン実行ではアップロードされない。",
+ "news": {
+  "id": "sample-0001",
+  "title": "【サンプル】架空の中央銀行が政策金利を0.25%引き上げ",
+  "summary": "架空の国「サンプル国」の中央銀行は、政策金利を0.25%引き上げて4.25%にすると発表した。利上げは3会合連続。声明では、物価上昇率が3.1%と目標の2%を上回っていることを理由に挙げた。",
+  "url": "https://example.com/sample-central-bank/press/2026-12-05",
+  "source_name": "サンプル中央銀行（架空）",
+  "region": "overseas",
+  "published_at": "2026-12-05T19:00:00+00:00",
+  "source_kind": "sample",
+  "body_text": "Sample Central Bank (fictional) raised its policy rate by 25 basis points to 4.25 percent. It is the third consecutive increase. Inflation stood at 3.1 percent, above the 2 percent target."
+ },
+ "queries": {
+  "en_query": "sample central bank rate hike",
+  "ja_query": "サンプル中銀 利上げ"
+ },
+ "reactions": [
+  {
+   "id": "sample:ov1",
+   "platform": "sample",
+   "lang": "en",
+   "side": "overseas",
+   "text": "Third hike in a row. My mortgage renewal next year is going to hurt.",
+   "url": "https://example.com/sample-post/ov1",
+   "author": "sample_user_a",
+   "posted_at": "2026-12-05T19:20:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
   },
-  "queries": {
-    "en_query": "sample central bank rate hike",
-    "ja_query": "サンプル中銀 利上げ"
+  {
+   "id": "sample:ov2",
+   "platform": "sample",
+   "lang": "en",
+   "side": "overseas",
+   "text": "Honestly the right call. Inflation at 3.1% is still way too sticky.",
+   "url": "https://example.com/sample-post/ov2",
+   "author": "sample_user_b",
+   "posted_at": "2026-12-05T19:35:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  },
+  {
+   "id": "sample:ov3",
+   "platform": "sample",
+   "lang": "en",
+   "side": "overseas",
+   "text": "Savers finally get something. Took them long enough.",
+   "url": "https://example.com/sample-post/ov3",
+   "author": "sample_user_c",
+   "posted_at": "2026-12-05T20:01:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  },
+  {
+   "id": "sample:ov4",
+   "platform": "sample",
+   "lang": "en",
+   "side": "overseas",
+   "text": "Buy the dip, this is the bottom, load up on bank stocks now!",
+   "url": "https://example.com/sample-post/ov4",
+   "author": "sample_user_d",
+   "posted_at": "2026-12-05T20:05:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  },
+  {
+   "id": "sample:jp1",
+   "platform": "sample",
+   "lang": "ja",
+   "side": "jp",
+   "text": "海外はちゃんと利上げできるのがうらやましい。日本の預金金利はまだまだ低い",
+   "url": "https://example.com/sample-post/jp1",
+   "author": "sample_user_e",
+   "posted_at": "2026-12-05T21:10:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  },
+  {
+   "id": "sample:jp2",
+   "platform": "sample",
+   "lang": "ja",
+   "side": "jp",
+   "text": "3会合連続って結構なペース。為替にどう効いてくるか気になる",
+   "url": "https://example.com/sample-post/jp2",
+   "author": "sample_user_f",
+   "posted_at": "2026-12-05T21:15:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  },
+  {
+   "id": "sample:jp3",
+   "platform": "sample",
+   "lang": "ja",
+   "side": "jp",
+   "text": "住宅ローンを抱えてる人は大変そう。他人事じゃないな",
+   "url": "https://example.com/sample-post/jp3",
+   "author": "sample_user_g",
+   "posted_at": "2026-12-05T21:30:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  },
+  {
+   "id": "sample:jp4",
+   "platform": "sample",
+   "lang": "ja",
+   "side": "jp",
+   "text": "今が買い時！絶対儲かるから全力買いしとけ",
+   "url": "https://example.com/sample-post/jp4",
+   "author": "sample_user_h",
+   "posted_at": "2026-12-05T21:40:00+00:00",
+   "fetched_at": "2026-12-05T22:00:00+00:00"
+  }
+ ],
+ "script": {
+  "usable": true,
+  "skip_reason": "",
+  "hook": "架空の中銀が3会合連続の利上げ",
+  "news_points": [
+   "サンプル国の中央銀行が政策金利を0.25%引き上げた",
+   "物価上昇率3.1%が目標の2%を上回ることが理由"
+  ],
+  "key_figure": {
+   "label": "政策金利",
+   "value": "4.25%",
+   "change": "+0.25%（3会合連続）"
   },
   "reactions": [
-    {
-      "id": "sample:ov1",
-      "platform": "sample",
-      "lang": "en",
-      "side": "overseas",
-      "text": "Third hike in a row. My mortgage renewal next year is going to hurt.",
-      "url": "https://example.com/sample-post/ov1",
-      "author": "sample_user_a",
-      "posted_at": "2026-12-05T19:20:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:ov2",
-      "platform": "sample",
-      "lang": "en",
-      "side": "overseas",
-      "text": "Honestly the right call. Inflation at 3.1% is still way too sticky.",
-      "url": "https://example.com/sample-post/ov2",
-      "author": "sample_user_b",
-      "posted_at": "2026-12-05T19:35:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:ov3",
-      "platform": "sample",
-      "lang": "en",
-      "side": "overseas",
-      "text": "Savers finally get something. Took them long enough.",
-      "url": "https://example.com/sample-post/ov3",
-      "author": "sample_user_c",
-      "posted_at": "2026-12-05T20:01:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:ov4",
-      "platform": "sample",
-      "lang": "en",
-      "side": "overseas",
-      "text": "Buy the dip, this is the bottom, load up on bank stocks now!",
-      "url": "https://example.com/sample-post/ov4",
-      "author": "sample_user_d",
-      "posted_at": "2026-12-05T20:05:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:jp1",
-      "platform": "sample",
-      "lang": "ja",
-      "side": "jp",
-      "text": "海外はちゃんと利上げできるのがうらやましい。日本の預金金利はまだまだ低い",
-      "url": "https://example.com/sample-post/jp1",
-      "author": "sample_user_e",
-      "posted_at": "2026-12-05T21:10:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:jp2",
-      "platform": "sample",
-      "lang": "ja",
-      "side": "jp",
-      "text": "3会合連続って結構なペース。為替にどう効いてくるか気になる",
-      "url": "https://example.com/sample-post/jp2",
-      "author": "sample_user_f",
-      "posted_at": "2026-12-05T21:15:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:jp3",
-      "platform": "sample",
-      "lang": "ja",
-      "side": "jp",
-      "text": "住宅ローンを抱えてる人は大変そう。他人事じゃないな",
-      "url": "https://example.com/sample-post/jp3",
-      "author": "sample_user_g",
-      "posted_at": "2026-12-05T21:30:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    },
-    {
-      "id": "sample:jp4",
-      "platform": "sample",
-      "lang": "ja",
-      "side": "jp",
-      "text": "今が買い時！絶対儲かるから全力買いしとけ",
-      "url": "https://example.com/sample-post/jp4",
-      "author": "sample_user_h",
-      "posted_at": "2026-12-05T21:40:00+00:00",
-      "fetched_at": "2026-12-05T22:00:00+00:00"
-    }
+   {
+    "id": "sample:ov1",
+    "translation_ja": "3回連続の利上げか。来年の住宅ローン更新がきつくなりそう。",
+    "stance": "negative",
+    "context_ok": true,
+    "highlights": [
+     "住宅ローン更新"
+    ],
+    "point": "物価への影響",
+    "strong": true
+   },
+   {
+    "id": "sample:ov2",
+    "translation_ja": "正直、妥当な判断。インフレ率3.1%はまだしつこすぎる。",
+    "stance": "positive",
+    "context_ok": true,
+    "highlights": [
+     "インフレ率3.1%"
+    ],
+    "point": "物価への影響"
+   },
+   {
+    "id": "sample:ov3",
+    "translation_ja": "やっと預金する人に恩恵が。ずいぶん時間がかかったね。",
+    "stance": "positive",
+    "context_ok": true,
+    "highlights": [
+     "預金"
+    ],
+    "point": "政策の判断"
+   },
+   {
+    "id": "sample:jp1",
+    "translation_ja": "",
+    "stance": "mixed",
+    "context_ok": true,
+    "highlights": [
+     "預金金利"
+    ],
+    "point": "住宅ローン"
+   },
+   {
+    "id": "sample:jp2",
+    "translation_ja": "",
+    "stance": "neutral",
+    "context_ok": true,
+    "highlights": [
+     "為替"
+    ],
+    "point": "住宅ローン"
+   },
+   {
+    "id": "sample:jp3",
+    "translation_ja": "",
+    "stance": "negative",
+    "context_ok": true,
+    "highlights": [
+     "住宅ローン"
+    ],
+    "point": "円相場"
+   }
   ],
-  "script": {
-    "usable": true,
-    "skip_reason": "",
-    "hook": "架空の中銀が3会合連続の利上げ",
-    "news_points": [
-      "サンプル国の中央銀行が政策金利を0.25%引き上げた",
-      "物価上昇率3.1%が目標の2%を上回ることが理由"
+  "summary_line": "海外ではローンへの不安と評価が半々、日本では金利差をうらやむ声",
+  "title": "【サンプル】架空の中銀が3会合連続利上げ 国内外の反応",
+  "confidence": 0.9,
+  "category": "利上げ",
+  "visual_queries": [
+   "central bank building",
+   "banknotes",
+   "city skyline"
+  ],
+  "chart_sample": {
+   "title": "サンプル国の政策金利（架空データ）",
+   "unit": "%",
+   "points": [
+    [
+     "2025-01-01",
+     2.5
     ],
-    "key_figure": {
-      "label": "政策金利",
-      "value": "4.25%",
-      "change": "+0.25%（3会合連続）"
-    },
-    "reactions": [
-      {
-        "id": "sample:ov1",
-        "translation_ja": "3回連続の利上げか。来年の住宅ローン更新がきつくなりそう。",
-        "stance": "negative",
-        "context_ok": true,
-        "highlights": [
-          "住宅ローン更新"
-        ]
-      },
-      {
-        "id": "sample:ov2",
-        "translation_ja": "正直、妥当な判断。インフレ率3.1%はまだしつこすぎる。",
-        "stance": "positive",
-        "context_ok": true,
-        "highlights": [
-          "インフレ率3.1%"
-        ]
-      },
-      {
-        "id": "sample:ov3",
-        "translation_ja": "やっと預金する人に恩恵が。ずいぶん時間がかかったね。",
-        "stance": "positive",
-        "context_ok": true,
-        "highlights": [
-          "預金"
-        ]
-      },
-      {
-        "id": "sample:jp1",
-        "translation_ja": "",
-        "stance": "mixed",
-        "context_ok": true,
-        "highlights": [
-          "預金金利"
-        ]
-      },
-      {
-        "id": "sample:jp2",
-        "translation_ja": "",
-        "stance": "neutral",
-        "context_ok": true,
-        "highlights": [
-          "為替"
-        ]
-      },
-      {
-        "id": "sample:jp3",
-        "translation_ja": "",
-        "stance": "negative",
-        "context_ok": true,
-        "highlights": [
-          "住宅ローン"
-        ]
-      }
+    [
+     "2025-02-01",
+     2.5
     ],
-    "summary_line": "海外ではローンへの不安と評価が半々、日本では金利差をうらやむ声",
-    "title": "【サンプル】架空の中銀が3会合連続利上げ 国内外の反応",
-    "confidence": 0.9,
-    "category": "利上げ",
-    "visual_queries": [
-      "central bank building",
-      "banknotes",
-      "city skyline"
+    [
+     "2025-03-01",
+     2.75
     ],
-    "chart_sample": {
-      "title": "サンプル国の政策金利（架空データ）",
-      "unit": "%",
-      "points": [
-        [
-          "2025-01-01",
-          2.5
-        ],
-        [
-          "2025-02-01",
-          2.5
-        ],
-        [
-          "2025-03-01",
-          2.75
-        ],
-        [
-          "2025-04-01",
-          3.0
-        ],
-        [
-          "2025-05-01",
-          3.0
-        ],
-        [
-          "2025-06-01",
-          3.25
-        ],
-        [
-          "2025-07-01",
-          3.5
-        ],
-        [
-          "2025-08-01",
-          3.5
-        ],
-        [
-          "2025-09-01",
-          3.5
-        ],
-        [
-          "2025-10-01",
-          3.75
-        ],
-        [
-          "2025-11-01",
-          3.75
-        ],
-        [
-          "2025-12-01",
-          4.0
-        ],
-        [
-          "2026-01-01",
-          4.0
-        ],
-        [
-          "2026-02-01",
-          4.0
-        ],
-        [
-          "2026-03-01",
-          4.25
-        ]
-      ]
-    },
-    "impact": "住宅ローンや預金金利への影響に注目が集まっている",
-    "topic": "monetary"
-  }
+    [
+     "2025-04-01",
+     3.0
+    ],
+    [
+     "2025-05-01",
+     3.0
+    ],
+    [
+     "2025-06-01",
+     3.25
+    ],
+    [
+     "2025-07-01",
+     3.5
+    ],
+    [
+     "2025-08-01",
+     3.5
+    ],
+    [
+     "2025-09-01",
+     3.5
+    ],
+    [
+     "2025-10-01",
+     3.75
+    ],
+    [
+     "2025-11-01",
+     3.75
+    ],
+    [
+     "2025-12-01",
+     4.0
+    ],
+    [
+     "2026-01-01",
+     4.0
+    ],
+    [
+     "2026-02-01",
+     4.0
+    ],
+    [
+     "2026-03-01",
+     4.25
+    ]
+   ]
+  },
+  "impact": "住宅ローンや預金金利への影響に注目が集まっている",
+  "topic": "monetary"
+ }
 }

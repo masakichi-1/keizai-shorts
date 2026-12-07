@@ -50,6 +50,7 @@ class Segment:
     side: str = ""
     overlay: Path | None = None  # スライドイン＋フェードで重ねるパネル（透過PNG）
     voice: str = ""  # 読み上げの声（空ならナレーター）
+    extra_hold: float = 0.0  # 読み終わった後に余分に見せる秒数（強い反応）
 
 
 def _date_jp(iso: str) -> str:
@@ -216,7 +217,7 @@ def _mask(text: str, words: list[str]) -> list[bool]:
 
 
 def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, border=BLUE,
-                  highlights: list[str] | None = None) -> None:
+                  highlights: list[str] | None = None, tag: str = "") -> None:
     """白い長方形パネル + 色の太枠（海外=青、国内=緑）+ 黒の太字。重要語は黄色のマーカー。
     はみ出さないよう文字サイズを自動で下げる。"""
     max_w = W - 2 * MARGIN - 140
@@ -235,7 +236,13 @@ def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, bord
     widths = [c.d.textlength(ln, font=f) for ln in lines]
     box_w = min(W - 2 * MARGIN, int(max(widths + [700]) + 140))
     x0 = (W - box_w) // 2
-    y0 = max(120, min(H - 60 - h, y_center - h // 2))
+    y0 = max(180 if tag else 120, min(H - 60 - h, y_center - h // 2))
+    if tag:  # 論点の小見出し（パネルの左上にくっつける）
+        tag = "論点：" + tag
+        tf = c.font(36)
+        tw = int(c.d.textlength(tag, font=tf))
+        c.d.rectangle([x0, y0 - 62, x0 + tw + 48, y0], fill=border)
+        c.text((x0 + 24, y0 - 56), tag, 36, WHITE, bold=True)
     c.d.rectangle([x0 + 10, y0 + 10, x0 + box_w + 10, y0 + h + 10], fill=(0, 0, 0, 150))
     c.d.rectangle([x0, y0, x0 + box_w, y0 + h], fill=WHITE, outline=border, width=12)
     flat = "".join(lines)
@@ -351,12 +358,14 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
             # パネルは透過レイヤーに描き、動画化のときに軽くスライドイン＋フェードさせる
             layer = Canvas(font_path, Image.new("RGBA", (W, H), (0, 0, 0, 0)))
             comment_panel(layer, main, sub, border=BLUE if side == "overseas" else GREEN,
-                          highlights=getattr(r, "highlights", []))
+                          highlights=getattr(r, "highlights", []), tag=getattr(r, "point", ""))
             base_path = save(c)
             ov = workdir / f"{idx - 1:02d}_panel.png"
             layer.img.save(ov)
             seg = Segment("reaction", base_path, main if narrate_reactions else "",
                           max(2.2, len(main) / 9), r.side, overlay=ov)
+            if getattr(r, "strong", False):
+                seg.extra_hold = 0.8
             if voices:
                 seg.voice = voices[script.reactions.index(r) % len(voices)]
             segs.append(seg)

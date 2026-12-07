@@ -140,3 +140,15 @@ def test_rumor_gate_reads_only_headline_and_summary():
     s = Script(hook="テスラとスペースXが合併交渉を打ち切り", news_points=["両社が発表した"], key_figure=None,
                reactions=[], summary_line="海外では驚きの声", title="t", confidence=0.9)
     assert gate_rumor(n, s).passed
+
+
+def test_rumor_gate_ignores_could_and_plans():
+    from keizai_shorts.gates import gate_rumor
+    from keizai_shorts.models import Script
+    n = news()
+    n.source_kind, n.title, n.summary = "press", "It's called '23/5'", "The change could reshape trading and exchanges plan to extend hours"
+    s = Script(hook="米国株の23時間取引", news_points=["取引時間が延びる"], key_figure=None,
+               reactions=[], summary_line="海外では賛否", title="t", confidence=0.9)
+    assert gate_rumor(n, s).passed
+    n.summary = "The company is in talks to buy a rival, people familiar with the matter said"
+    assert not gate_rumor(n, s).passed

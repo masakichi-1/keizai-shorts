@@ -278,8 +278,9 @@ def gate_assets(assets) -> GateResult:
     return GateResult("画像の権利", True, f"{len(assets)}枚（{kinds}）")
 
 
-RUMOR_RE = re.compile(r"reportedly|sources? (say|said)|people familiar|considering|weighs|in talks|rumou?r|"
-                      r"could|may |plans? to|噂|観測|関係者|検討|見通し|方針を固め|調整", re.I)
+# could / may / plans to などは確定した報道でもよく出るので見ない（噂・関係者・検討中だけ）
+RUMOR_RE = re.compile(r"reportedly|sources? (say|said|told)|people familiar|according to (people|sources)|"
+                      r"considering|weighs|weighing|in talks|rumou?r|噂|観測|関係者|検討|方針を固め", re.I)
 HEDGE_RE = re.compile(r"報じ|伝え|とされ|観測|可能性|関係者によると|との情報")  # 「検討」自体は噂の中身なので言い方の証拠にしない
 
 
@@ -288,7 +289,7 @@ def gate_rumor(news: NewsItem, s: Script) -> GateResult:
     # 見出しと概要だけで判断する（記事本文には could / may がほぼ必ず出てくるため）
     if news.source_kind != "press" or not RUMOR_RE.search(f"{news.title} {news.summary}"):
         return GateResult("未確定情報の扱い", True)
-    text = " ".join([s.hook, *s.news_points, s.summary_line])
+    text = " ".join([s.hook, *s.news_points, s.summary_line, getattr(s, "impact", "")])
     if not HEDGE_RE.search(text):
         return GateResult("未確定情報の扱い", False, "見出しが未確定情報なのに台本が「〜と報じられている」等の言い方をしていない")
     return GateResult("未確定情報の扱い", True, "報道ベースの表現を確認")

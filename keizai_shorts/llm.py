@@ -57,6 +57,13 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
 9. impact は株価・為替・景気への影響の一言。出典か反応で裏付けられる範囲で、「〜が注目されている」「〜との見方がある」「〜の可能性が指摘されている」など断定しない言い方にする。値上がり・値下がりの予言、売買の推奨、特定銘柄の推奨はしない。裏付けがなければ空文字。
 10. 少しでも事実関係に自信がない、または反応が本題とずれている場合は usable=false にして skip_reason を書く。
 11. confidence は0〜1で、事実の正確さと反応の適切さへの自信。
+12. ニュース部分（hook と news_points）は簡潔に。次の2つは**出典テキストに書かれている場合だけ**入れる（なければ書かない。記憶で補わない）:
+   - 規模や背景が分かる一言（金額・人数・これまでの経緯など）
+   - 批判や問題を指摘されている当事者（政府・中央銀行・企業など）自身の説明や言い分（「〇〇側は〜と説明している」）。一方の主張だけにならないようにするため。
+13. 反応は、感情的な悪口だけのものより、理由や根拠を述べている意見を優先する。賛成・擁護・中立の意見が候補にあれば入れる（無い場合に無理に作らない・数合わせで質の低いものを入れない）。
+14. 各反応に point（その反応が触れている論点の短いラベル、4〜10字。例: 議会の予算権、物価への影響、経営の透明性）を付ける。同じ論点の反応には同じ point を使い、論点ごとにまとまるように並べる。論点の数は2〜4個くらい。
+   論点をはっきり突いていて印象に残る反応（1〜3件）は strong=true にする（少し長く表示される）。
+15. summary_line はニュースの言い直しにせず、「反応が集中した論点」を1〜2個挙げて整理する（例:「海外では議会の予算権と費用の妥当性に意見が集中」）。
 
 出力JSONの形:
 {{"usable": true, "skip_reason": "",
@@ -64,14 +71,14 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
  "hook": "冒頭3秒の見出し（20字以内、疑問形可、煽りすぎない）",
  "news_points": ["何が起きたかを説明する文1（40字以内）", "文2（40字以内）"]（1〜5文。背景の説明が必要なニュースは多めに）,
  "key_figure": {{"label": "数値の名前（例: 政策金利）", "value": "出典にある数値（例: 4.25%）", "change": "出典で確認できる変化だけ（例: +0.25%（3会合連続））。前回値や連続回数が出典に書かれていなければ空文字"}} または null,
- "reactions": [{{"id": "候補のid", "translation_ja": "翻訳（日本語原文なら空）", "stance": "positive|negative|neutral|mixed", "context_ok": true, "highlights": ["画面に出す文（翻訳、日本語原文ならその原文）にそのまま含まれる重要語を1〜2個（例: 住宅ローン更新、インフレ率3.1%）"]}}],
- "summary_line": "まとめの一言（45字以内）",
+ "reactions": [{{"id": "候補のid", "translation_ja": "翻訳（日本語原文なら空）", "stance": "positive|negative|neutral|mixed", "context_ok": true, "point": "論点ラベル（4〜10字）", "strong": false, "highlights": ["画面に出す文（翻訳、日本語原文ならその原文）にそのまま含まれる重要語を1〜2個（例: 住宅ローン更新、インフレ率3.1%）"]}}],
+ "summary_line": "まとめの一言（45字以内）。反応が集中した論点を整理する",
  "impact": "株価・為替・経済への影響の一言（40字以内、断定しない。裏付けがなければ空文字）",
  "topic": "ジャンル。次から1つ: {topic_keys}",
  "title": "YouTubeタイトル（40字以内、ハッシュタグは付けない）",
  "thumb_text": "サムネイルの大きな文字（5〜12字）。動画で一番大きな話題を1つだけ。説明文ではなく見る理由になる短い言葉にする（例: 日経平均に異変 / FRBが重大決断 / 円安はどこまで？）。結論を全部書かなくてよいが、出典の事実と一致させ、誤解・煽り・投資の勧めになる表現は禁止。数字を入れるなら出典にある数字だけ",
  "thumb_style": "サムネイルの型。alert（株価・為替などの急騰・暴落・急変）/ policy（政策・金融政策・政府・中央銀行・選挙）/ analysis（企業・市場・その他）から1つ",
- "people": [{{"name_ja": "出典テキストに名前が出てくる中心人物（例: 日銀総裁、FRB議長）の日本語名", "name_en": "英語名（姓名）", "role": "肩書き"}}]（出典に名前がなければ空配列。記憶で補わない）,
+ "people": [{{"name_ja": "出典テキストに名前が出てくる中心人物（例: 日銀総裁、FRB議長、有名企業の社長・CEO）の日本語名", "name_en": "英語名（姓名）", "role": "肩書き"}}]（出典に名前がなければ空配列。記憶で補わない）,
  "company": {{"name_ja": "特定の企業のニュースならその社名（例: キオクシア）", "name_en": "英語の正式名（例: Kioxia）"}} または null,
  "chart_series": "背景グラフにする実データの系列。次から1つ選ぶ（合うものがなければ null）: us_policy_rate, us_cpi, us_unemployment, us_payrolls, us_10y, usd_jpy, us_gdp, ecb_deposit_rate, jp_cpi, jp_10y, jp_unemployment, jp_short_rate, wti, us_natgas, us_housing_starts, us_trade_balance, us_wages, us_federal_debt",
  "visual_queries": ["Wikimedia Commons で画像を探す英語の検索語を3つ（話題の順。例: Federal Reserve Eccles Building / Japanese yen banknotes / Tokyo Stock Exchange。建物・紙幣・街並み・グラフなど。個人の顔写真や報道写真になりそうな語は避ける）"],
@@ -96,14 +103,15 @@ VERIFY_PROMPT = """あなたは厳格なファクトチェッカーです。以�
 - claims: 台本の hook / news_points / key_figure / summary_line / impact / thumb_text に含まれる事実の主張それぞれについて、出典テキストで裏付けられるか（supported）。意見・感想の要約（summary_line の「〜という声」など）は、反応一覧で裏付けられれば supported とする。
 - translations: 各反応の翻訳が原文の意味を変えていないか（faithful）。誇張・付け足し・省略による意味の変化があれば false。
 - relevance: 各反応が、このニュースそのもの（同じ国・同じ会社・同じ出来事）についての投稿か（about_this_news）。似た話題でも別の国・別の会社・別の出来事についての投稿なら false。
-  あわせて、一般の人の感想・意見か（personal_opinion）。ニュースの要約・見出し・関係者の発言の引用を流しただけの投稿、報道機関やbotの投稿なら false。
+  あわせて、一般の人の感想・意見か（personal_opinion）。台本の point（論点ラベル）がその反応の内容と合っているか（point_ok）。
+  ニュースの要約・見出し・関係者の発言の引用を流しただけの投稿、報道機関やbotの投稿なら false。
 - investment_advice: 台本全体が特定の金融商品の売買を勧める内容を含むなら true。
 - defamation_risk: 個人・企業への断定的な中傷や事実でない批判を含むなら true。
 - confidence: 検証結果への自信（0〜1）。
 
 出力: {{"claims": [{{"text": "...", "supported": true, "evidence": "出典の該当箇所"}}],
  "translations": [{{"id": "...", "faithful": true, "note": ""}}],
- "relevance": [{{"id": "...", "about_this_news": true, "personal_opinion": true, "note": ""}}],
+ "relevance": [{{"id": "...", "about_this_news": true, "personal_opinion": true, "point_ok": true, "note": ""}}],
  "investment_advice": false, "defamation_risk": false, "confidence": 0.0}}
 
 出典テキスト:
@@ -201,7 +209,7 @@ class GeminiLLM:
 
     def verify(self, news: NewsItem, script: dict, reactions: list[Reaction]) -> dict:
         rs = "\n".join(
-            json.dumps({"id": r.id, "original": r.text, "translation_ja": r.translation_ja}, ensure_ascii=False)
+            json.dumps({"id": r.id, "original": r.text, "translation_ja": r.translation_ja, "point": r.point}, ensure_ascii=False)
             for r in reactions
         )
         prompt = VERIFY_PROMPT.format(
