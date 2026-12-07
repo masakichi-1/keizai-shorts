@@ -1,0 +1,352 @@
+{
+  "run_id": "2026-12-07T094950",
+  "mode": "private",
+  "news": {
+    "id": "068d6d8e0ea2",
+    "title": "Interest Rate (December 4 2026)",
+    "summary": "",
+    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+    "source_name": "財務省",
+    "region": "jp",
+    "published_at": "2026-12-07T09:30:00+09:00",
+    "source_kind": "official",
+    "body_text": "",
+    "topic": "monetary",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 1.98,
+      "total": 2.98,
+      "keywords": 1.0,
+      "rank_score": 3.28,
+      "engagement": {
+        "reactions": 3.7,
+        "likes": 2.83,
+        "total": 6.53
+      },
+      "final": 9.81
+    }
+  },
+  "script": {
+    "hook": "金利動向を巡る議論",
+    "news_points": [
+      "財務省から金利に関する情報が発表された。"
+    ],
+    "key_figure": null,
+    "reactions": [],
+    "summary_line": "金利を巡る動向に注目が集まっている。",
+    "title": "金利動向を巡る議論",
+    "confidence": 0.0,
+    "usable": false,
+    "skip_reason": "財務省の出典テキストが日付のみでニュースとして不十分であり、反応候補も日銀の利上げや他国の話題が混在しており本題が不鮮明なため。",
+    "category": "金融政策",
+    "impact": ""
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": false,
+      "detail": "財務省の出典テキストが日付のみでニュースとして不十分であり、反応候補も日銀の利上げや他国の話題が混在しており本題が不鮮明なため。"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": false,
+      "detail": "どちらの反応も3件未満: 日本0件 / 海外0件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "0件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": false,
+      "detail": "裏付けなし: 金利動向を巡る議論; 裏付けなし: 財務省から金利に関する情報が発表された。"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "LLMの自己判定: 財務省の出典テキストが日付のみでニュースとして不十分であり、反応候補も日銀の利上げや他国の話題が混在しており本題が不鮮明なため。 / 反応の件数・配分: どちらの反応も3件未満: 日本0件 / 海外0件 / LLMファクトチェック: 裏付けなし: 金利動向を巡る議論; 裏付けなし: 財務省から金利に関する情報が発表された。",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "金利を巡る動向に注目が集まっている。\n\n■ニュースの出典\n財務省: https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv\n\n■紹介した反応（引用元）\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。引用の削除をご希望の方はコメントでお知らせください。\n音声: VOICEVOX:青山龍星\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #金融政策",
+  "candidates": [
+    {
+      "id": "bsky:3n3z2yogwzs2f",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "日銀、政策金利1.5％程度に引き上げへ　物価抑制、37年ぶり年3回\nnewsoku.blog/archives/209...\n\n#日銀 #日本銀行 #利上げ",
+      "url": "https://bsky.app/profile/newsoku.blog/post/3n3z2yogwzs2f",
+      "author": "newsoku.blog",
+      "posted_at": "2026-12-06T14:51:08.075Z",
+      "fetched_at": "2026-12-07T00:52:55.813635+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3y5y3fdjm2y",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "2027年建設業大予測: 投資額87.6兆円と再開発ドミノ停止の真実、金利上昇・改正建設業法・育成就労が塗り替えるゼネコン・デベロッパーの勢力図 <建設太郎> が、Kindleストアで販売開始されました。\n",
+      "url": "https://bsky.app/profile/amaebooknew.bsky.social/post/3n3y5y3fdjm2y",
+      "author": "amaebooknew.bsky.social",
+      "posted_at": "2026-12-06T06:11:31Z",
+      "fetched_at": "2026-12-07T00:52:55.813639+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3yeqw5ibk2a",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "スクショメモ　2026/12/06 17:02\nX/TwitterのニューストレンドGrokコメント\n\nx.com/i/trending/2...\n台湾有事99.99%起きない元防衛研究所研究員の冷静分析が話題\n\nx.com/i/trending/2...\n日銀、次回会合で政策金利1.5%へ引き上げ方針を政府に伝達",
+      "url": "https://bsky.app/profile/moto123456.bsky.social/post/3n3yeqw5ibk2a",
+      "author": "moto123456.bsky.social",
+      "posted_at": "2026-12-06T08:13:05.396Z",
+      "fetched_at": "2026-12-07T00:52:55.813642+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3yq3zhuqs2r",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "日銀12月利上げはほぼ確定へ kasemato.net/archives/980...",
+      "url": "https://bsky.app/profile/kasegerumatome.bsky.social/post/3n3yq3zhuqs2r",
+      "author": "kasegerumatome.bsky.social",
+      "posted_at": "2026-12-06T11:36:09.143Z",
+      "fetched_at": "2026-12-07T00:52:55.813648+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:33n32bbu7q36l",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "お題：12/10、FOMC直後の日本株の動きは続く？\nミラ6「04:00に結果、22:30に米CPI。目覚まし二つじゃ！」\nミラ5「二つ目は寝坊対策じゃなくて物価対策ね🤣」\nミラ2「米金利が下がっても、円高なら輸出株の追い風とは限らない」\nミラ7「結論。10日の東京市場ではドル円と輸出株の反応をセットで見る。CPIは引け後なので、11日も同じ方向とは決めつけぬ」\n時刻は日本時間。出典：米FRB・BLS｜AIミラ姉妹",
+      "url": "https://bsky.app/profile/miraseventh.bsky.social/post/33n32bbu7q36l",
+      "author": "miraseventh.bsky.social",
+      "posted_at": "2026-12-06T09:05:42.368Z",
+      "fetched_at": "2026-12-07T00:52:55.813654+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3yh3vpyak2i",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "【判明】日銀、1.5％に今月利上げへ\nnews.livedoor.com/article/deta...\n日銀が次回の金融政策決定会合で、政策金利を現在の1.25％程度から1.5％程度に引き上げる方針を政府に伝えたことが6日、分かった。現在の金融環境はまだ緩和的とみて、原油高や円安で物価が想定以上に上昇するリスクを抑える。",
+      "url": "https://bsky.app/profile/newnews0320.bsky.social/post/3n3yh3vpyak2i",
+      "author": "newnews0320.bsky.social",
+      "posted_at": "2026-12-06T08:55:01.536Z",
+      "fetched_at": "2026-12-07T00:52:56.528397+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2
+    },
+    {
+      "id": "bsky:3n4246lflz22i",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "「日銀の利上げ」は景気を冷やすどころか日本経済を救う【円安を食い止めることこそがこの国の重要な課題だから】 《野口悠紀雄》 gendai.media/articles/-/1...\n\n重要なのは、金利を引き上げることによる危険だけでなく、金利を引き上げないことによる危険をも重視することだ。物価上昇を抑制し、家計の実質購買力を回復させるという観点から金利引き上げの効果を評価する必要がある。",
+      "url": "https://bsky.app/profile/pft-demian.bsky.social/post/3n4246lflz22i",
+      "author": "pft-demian.bsky.social",
+      "posted_at": "2026-12-07T00:44:59.692Z",
+      "fetched_at": "2026-12-07T00:52:56.528423+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n4246onvvk2k",
+      "platform": "bluesky",
+      "lang": "ja",
+      "side": "jp",
+      "text": "「日銀の利上げ」は景気を冷やすどころか日本経済を救う【円安を食い止めることこそがこの国の重要な課題だから】\n\n野口 悠紀雄\n\nshare.google/oqDSqz7ZRPXt...",
+      "url": "https://bsky.app/profile/alcv.bsky.social/post/3n4246onvvk2k",
+      "author": "alcv.bsky.social",
+      "posted_at": "2026-12-07T00:45:03.108Z",
+      "fetched_at": "2026-12-07T00:52:56.528427+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3zhyzurek2z",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Why are rates going up? Prices are rising almost twice as fast as the Federal Reserve's 2% goal. Trump ran on lower prices. Instead, the Federal Reserve is raising rates to fight the inflation Trump never stopped. #Inflation #CostOfLiving",
+      "url": "https://bsky.app/profile/lagunabeachdems.bsky.social/post/3n3zhyzurek2z",
+      "author": "lagunabeachdems.bsky.social",
+      "posted_at": "2026-12-06T18:43:58.702Z",
+      "fetched_at": "2026-12-07T00:52:55.271143+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 8
+    },
+    {
+      "id": "bsky:3n3z7sg3so22z",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "nationalzero.com/2026/12/06/w...",
+      "url": "https://bsky.app/profile/rjcass.bsky.social/post/3n3z7sg3so22z",
+      "author": "rjcass.bsky.social",
+      "posted_at": "2026-12-06T16:17:06.705Z",
+      "fetched_at": "2026-12-07T00:52:55.271192+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3zzytjfte2o",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "📢 Australia’s 2026 summer holiday season is set to be a bumper one, but rising unemployment and interest rates threaten to make it the last for some time.",
+      "url": "https://bsky.app/profile/australian.nzcow.com/post/3n3zzytjfte2o",
+      "author": "australian.nzcow.com",
+      "posted_at": "2026-12-07T00:05:59.374974+00:00",
+      "fetched_at": "2026-12-07T00:52:55.271194+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3z6uv375x2n",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Stock market news for Dec. 4, 2026 #Finance #Investing",
+      "url": "https://bsky.app/profile/yyzok.bsky.social/post/3n3z6uv375x2n",
+      "author": "yyzok.bsky.social",
+      "posted_at": "2026-12-06T16:00:35.758161+00:00",
+      "fetched_at": "2026-12-07T00:52:55.271198+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1
+    },
+    {
+      "id": "bsky:3n3yfuexacs23",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "georgiarecorder.com/2026/12/05/n...",
+      "url": "https://bsky.app/profile/dc30.bsky.social/post/3n3yfuexacs23",
+      "author": "dc30.bsky.social",
+      "posted_at": "2026-12-06T08:32:55.322Z",
+      "fetched_at": "2026-12-07T00:52:55.271205+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "hn:50789299",
+      "platform": "hackernews",
+      "lang": "en",
+      "side": "overseas",
+      "text": "This firmware was reverse engineered based off several known MT7601U firmware sources (notably linux-firmware, IMILAB home security camera A1 images, DVB-T2 setup box firmware images), MediaTek itself would not do such a thing",
+      "url": "https://news.ycombinator.com/item?id=50789299",
+      "author": "mateusz6768",
+      "posted_at": "2026-12-07T00:08:50Z",
+      "fetched_at": "2026-12-07T00:52:57.110825+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "monetary"
+}
