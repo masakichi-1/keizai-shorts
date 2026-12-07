@@ -33,7 +33,7 @@ QA_PROMPT = """あなたは経済ニュース動画の公開前チェック担�
 2. typos: 画面に出る文・読み上げる文の誤字・脱字・文字化け・意味の通らない文・翻訳が途中で英語のまま、など。
    severity は high（視聴者が読めば明らかにおかしいと分かる）か low（少し不自然な程度）。
    反応の原文（original）は他人の投稿なので校正しない（translation_ja と台本の文だけを見る）。問題がなければ空配列。
-3. thumbnail: サムネイルの大きな文字（thumb_text）とタイトル（title）が、出典の事実と一致しているか。
+3. thumbnail: サムネイルの文字（thumb_lead と thumb_text の2行）とタイトル（title）が、出典の事実と一致しているか。thumb_quotes（反応の一言）が反応の中身を歪めていないか。
    大げさ・誤解を招く・出典にないことを言っている場合は減点し、誤解を招くなら misleading=true。0〜100点。
 
 出力: {{"fit": {{"score": 0, "note": ""}},
@@ -55,7 +55,7 @@ QA_PROMPT = """あなたは経済ニュース動画の公開前チェック担�
 def qa_payload(news: NewsItem, s: Script) -> tuple[str, str]:
     source = f"{news.title}\n{news.summary}\n{news.body_text[:3000]}"
     body = {
-        "title": s.title, "thumb_text": s.thumb_text, "hook": s.hook, "news_points": s.news_points,
+        "title": s.title, "thumb_text": s.thumb_text, "thumb_lead": s.thumb_lead, "thumb_quotes": s.thumb_quotes, "hook": s.hook, "news_points": s.news_points,
         "reactions": [{"original": r.text[:400], "translation_ja": r.translation_ja, "point": r.point}
                       for r in s.reactions],
         "summary_line": s.summary_line, "impact": s.impact,

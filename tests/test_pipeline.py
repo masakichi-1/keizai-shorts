@@ -128,17 +128,17 @@ def test_daily_videos_spread_over_the_day(tmp_path):
     assert status(tmp_path, at(12), 2)["due"] is False
 
 
-def test_about_ten_reactions_split_between_sides():
+def test_up_to_twenty_reactions_split_between_sides():
     news, _, raw = _cands()
     mk = lambda side, i: Reaction(id=f"{side}{i}", platform="bluesky", lang="ja" if side == "jp" else "en",
                                   side=side, text=f"反応 {side} {i} についての意見です", url="u", author="a",
                                   posted_at="", fetched_at="")
-    cands = [mk("jp", i) for i in range(8)] + [mk("overseas", i) for i in range(8)]
+    cands = [mk("jp", i) for i in range(14)] + [mk("overseas", i) for i in range(14)]
     raw = dict(raw, reactions=[{"id": c.id, "translation_ja": "訳", "context_ok": True} for c in cands])
     s = load_settings(offline=True)
     sc = to_script(raw, cands, news, s)
-    assert len(sc.reactions) == s.max_reactions_total == 10
-    assert sum(r.side == "jp" for r in sc.reactions) == 5
+    assert len(sc.reactions) == s.max_reactions_total == 20
+    assert sum(r.side == "jp" for r in sc.reactions) == 10
 
 
 def test_one_sided_summary_drops_the_japan_clause():
@@ -180,3 +180,11 @@ def test_bad_point_label_is_cleared_not_dropped():
     v = {"relevance": [{"id": r0.id, "about_this_news": True, "personal_opinion": True, "point_ok": False}, "junk"]}
     sc2, _ = drop_flagged_reactions(sc, v, s.min_reactions_per_side)
     assert r0.id in [r.id for r in sc2.reactions] and r0.point == "" and not r0.strong
+
+
+def test_thumb_quotes_must_be_real_reaction_text():
+    from keizai_shorts.pipeline import thumb_quotes
+    r = Reaction(id="a", platform="bluesky", lang="en", side="overseas", text="This was unexpected",
+                 url="u", author="x", posted_at="", fetched_at="", translation_ja="これは予想外だった")
+    raw = {"thumb_quotes": ["これは予想外", "円安止まらん", 3, "「これは予想外」"]}
+    assert thumb_quotes(raw, [r]) == ["これは予想外"]

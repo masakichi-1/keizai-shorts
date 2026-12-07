@@ -57,7 +57,7 @@ class Bluesky:
     def ready(self) -> bool:
         return bool(self.jwt)
 
-    def search(self, query: str, lang: str, since_iso: str, side: str, limit: int = 50) -> list[Reaction]:
+    def search(self, query: str, lang: str, since_iso: str, side: str, limit: int = 100) -> list[Reaction]:
         if not self.ready or not query:
             return []
         r = requests.get(

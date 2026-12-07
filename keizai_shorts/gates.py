@@ -94,7 +94,7 @@ def has_investment_advice(text: str) -> bool:
 
 def script_texts(s: Script) -> list[str]:
     t = [s.hook, *s.news_points, s.summary_line, getattr(s, "impact", ""), s.title, s.category,
-         getattr(s, "thumb_text", "")]
+         getattr(s, "thumb_text", ""), getattr(s, "thumb_lead", "")]
     if s.key_figure:
         t += [s.key_figure.get("label", ""), s.key_figure.get("value", ""), s.key_figure.get("change", "")]
     return t

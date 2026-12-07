@@ -61,8 +61,8 @@ class Settings:
     yt_refresh_token: str = ""
 
     min_reactions_per_side: int = 3
-    max_reactions_per_side: int = 10  # 上限。実際の件数は良い反応の数で決まる
-    max_reactions_total: int = 10  # 1本あたりの反応は10個くらい（ユーザー要望 12/7）
+    max_reactions_per_side: int = 20  # 上限。実際の件数は良い反応の数で決まる
+    max_reactions_total: int = 20  # 1本あたり15〜20個が目安（尺は1分半〜2分半、ユーザー要望 12/8）
     min_confidence: float = 0.75
     max_news_age_hours: int = 36
     font_path: str = ""
