@@ -1,0 +1,189 @@
+{
+  "run_id": "2026-12-08T015330",
+  "mode": "private",
+  "news": {
+    "id": "bn-ae280e4852",
+    "title": "I'm an ex-cybercriminal. Here's what hackers like me count on you not doing in the age of AI.",
+    "summary": "Ex-cybercriminal Brett Shannon Johnson explains how AI helps scammers move faster -- and shares ways businesses can protect themselves against risks.",
+    "url": "https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12?utm_campaign=business-link-post&utm_medium=social&utm_source=bluesky",
+    "source_name": "Business Insider（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-06T10:17:57.605248+00:00",
+    "source_kind": "press",
+    "body_text": "I'm an ex-cybercriminal. Here's what hackers like me count on you not doing in the age of AI.\nEx-cybercriminal Brett Shannon Johnson explains how AI helps scammers move faster -- and shares ways businesses can protect themselves against risks.\n\"It's not that you're dealing with computer geniuses in most cases anymore; it's that you haven't filled the gaps that are out there,\" said Brett Shannon Johnson, an ex-cybercriminal who helped build an early version of the \"darknet.\" https://bit.ly/49DZjFJ\n出典: Business Insider https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12?utm_campaign=business-link-post&utm_medium=social&utm_source=bluesky\n記事本文:\nI'm an Ex-Cybercriminal. Here's What AI-Era Hackers Hope You'll Skip. - Business Insider Business Insider Subscribe Newsletters Account icon Account icon Search Business Strategy Economy Finance Retail Advertising Careers Law Media Real Estate Small Business The Better Work Project Personal Finance Tech Science AI Enterprise Transportation Startups Innovation Markets News Stocks Indices Commodities Crypto Currencies ETFs Lifestyle Entertainment Culture Travel Food Health Education Parenting Military & Defense Politics Reviews Home Kitchen Style Streaming Pets Tech Deals Gifts Tickets Video Big Business So Expensive View From Above Small Business Authorized Account Risky Business Boot Camp Still Standing How Crime Works Life Lessons Live Events Tech Insider: Growth Mode The Long Play Stream Business Insider Level Up Community Job Scout Subscribe My account Log in Newsletters Saved Articles US edition Deutschland & Österreich España Japan Polska TW 全球中文版 Get the app Tech I'm an ex-cybercriminal. Here's what hackers like me count on you not doing in the age of AI. As told to Agnes Applegate You're currently following this author! Click to unsubscribe from email alerts. Follow Courtesy of Brett Shannon Johnson Brett Shannon Johnson is an ex-cybercriminal who was arrested by the Secret Service. Listen 5m 2026-12-06T10:03:01.299Z Save Saved Copy link Email Facebook LinkedIn Read in app This as-told-to-essay is based on a conversation with Brett Shannon Johnson , a former cybercriminal turned cybersecurity professional. Business Insider confirmed Johnson's criminal history using court documents and contemporaneous news reports. The conversation has been edited for length and clarity. I helped build and run an early version of the \"darknet,\" which provided a trust mechanism that many criminals continue to use today. I've since turned my life around . Agnes Applegate Senior Associate Editor I spoke to ex-cybercriminal and builder of the \"darknet\" Brett Johnson. Now I can't stop looking into cyber scams — have you fallen, or almost fallen for, a post AI-era scam? Join the discussion We had those tech outages a few weeks ago, and I've seen speculation from people about AI's involvement. When I was a criminal, we had to understand every aspect and dynamic of the crime or attack we were launching. This included our own security, the company's security, how to launder money, and everything across the board. AI now aids attackers in two major ways: it compresses the attack clock and scales up every operation. At the end of the day, a hacker's decision to try to victimize a company or individual all comes down to whether it's going to cost the hacker too much time or money. AI has come in and helped to reduce that cost dramatically. But a large majority of cyberattacks simply use known exploits. So, it's not that you're dealing with computer geniuses in most cases anymore; it's that you haven't filled the gaps that are out there. The only hope you've got is to pay attention and lock things down as much as you can. And you can do a lot of this yourself, without hiring expensive security firms. AI has perpetuated our biggest vulnerability What scammers try to do is get you to confuse recognition, which is a feeling, with verification, which is a process. If I can get you to confuse the two and take recognition as verification, I win. The problem is that when I'm attacking, I'm trying to get you to not even examine much about what's going on here, but just to approve requests and move to the next step. As long as there's movement happening, I'm winning. AI absolutely feeds into that. AI has conditioned people to want immediate information, and it delivers. So it speeds up that mentality, and all of a sudden we're like, do it, do it, do it . It's making it very difficult to slow things down right now, which leaves us most vulnerable. Want more Business Insider in your news feed? Add BI in Google so our reporting is easier to find when you’re searching for what matters. Add to Preferred Sources What matters more than anything right now is to slow down and pay attention. AI makes it easier for attackers to reach more victims AI is very good at building trust and having conversations . With a romance scam, AI could be used to build a layer of trust with victims until the handoff comes to the human being to ask for money after a relationship has been established. Before, an attacker was only able to work on three or four victims at once. Now, they can handle a couple of dozen, maybe more, with AI . Scammers can also use bot-driven social media channels to create a false sense of trust. A Telegram channel about crypto that appears to have 4,000 members may have only three real people, with thousands of bots hyping up a coin and pressuring victims to buy it to get rich — often before they lose money. Hackers are hoping you don't have containment measures in place A company should plan to be breached and already have containment measures in place. It should expect an attacker to get in. What happens when they get in? How much movement can they get? Say there's an open server somewhere and a hacker gets in; once they're in, they're going to check for any available permissions or way to move outside that server and further into the company itself. Often, this will be caught on an alert, and the company may know something is happening, but they panic and wonder whether to lock everything down or see where the hacker is trying to go. That decision takes time to make, and usually has to run up through management and many layers of the company. When I say containment is a must, I mean businesses need a system in place that, once a set of variables is met, locks everything down within that environment. You may have everything locked down, containment in place, and all your employees trained 100% effectively, but crimes can still happen that involve your company. For extra security, routinely check for websites and profiles impersonating your company You could spend millions of dollars and years building your company and the trust in it. A scammer only needs 15 minutes to borrow the website, the logo, the phone numbers, and use that trust that you spent years building to victimize someone else. So, if you're not able to do it yourself, I would advise hiring someone who can go out and look for spoofed websites, spoofed phone numbers, and any number of things. There are companies that do that as well, but with AI creating deepfakes, documents, IDs, and things that can appear very real, this is an important step for businesses to take. Scan your digital environment at least every 30 days Don't fall for the fear and uncertainty that a lot of security companies try to sell you. I call it \"cybersecurity pillow talk\" — they tout that their system cures everything. The truth is that with a dedicated attacker, nothing will stop them from getting through every single process, tool, or service that you've got running. The US government has a public list of the known exploits out there. Every company, large or small, and every person should pay attention to that list. There are free penetration testing platforms that you can use to scan your environment to see what kind of exploits are in there. I would scan at least every 30 days. If you can use something that's scanning your systems for breaches all the time, that's even better, but I would make it a common practice to scan at least every 30 days. And scanning for exploits is of no use unless you fill those gaps immediately. Claude or ChatGPT can actually help you scan that environment, find those exploits, and then help patch them. Remember: You're always compromised These days, we for some reason judge a company based on whether it's been breached. That should not be the judgment. The judgment should be understanding that a company is going to be breached. Then, what happens after that? Do you have a story to share about post-AI cybersecuri",
+    "topic": "tech",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 6.0,
+      "recency": 0.3,
+      "social": 1.66,
+      "total": 8.96,
+      "keywords": 1.0,
+      "rank_score": 8.76,
+      "engagement": {
+        "reactions": 0.4,
+        "likes": 0.69,
+        "total": 1.09
+      },
+      "final": 9.85
+    },
+    "social_uri": "at://did:plc:azsiq6a5plbpa7ekw7pdrnum/app.bsky.feed.post/3n3ylq7c4zw2x",
+    "social_count": 7
+  },
+  "script": {
+    "hook": "",
+    "news_points": [],
+    "key_figure": null,
+    "reactions": [],
+    "summary_line": "",
+    "title": "",
+    "confidence": 0.0,
+    "usable": false,
+    "skip_reason": "本題についての意見や論点を含む反応が不足しており、動画の構成を満たせないため",
+    "category": "AI・半導体",
+    "impact": "",
+    "thumb_text": "",
+    "thumb_style": "analysis",
+    "thumb_lead": "",
+    "thumb_quotes": []
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": false,
+      "detail": "本題についての意見や論点を含む反応が不足しており、動画の構成を満たせないため"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": false,
+      "detail": "どちらの反応も3件未満: 日本0件 / 海外0件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "0件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": false,
+      "detail": "範囲外: ['hook', 'news_points', 'summary_line', 'title']"
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 1.0"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "LLMの自己判定: 本題についての意見や論点を含む反応が不足しており、動画の構成を満たせないため / 反応の件数・配分: どちらの反応も3件未満: 日本0件 / 海外0件 / 文字数: 範囲外: ['hook', 'news_points', 'summary_line', 'title']",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "description": "\n\n■ニュースの出典\nBusiness Insider（Bluesky公式アカウント）: https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12?utm_campaign=business-link-post&utm_medium=social&utm_source=bluesky\n\n■紹介した反応（引用元）\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #AI半導体",
+  "candidates": [
+    {
+      "id": "bsky:3n3zbh4enqc23",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Most of those gaps are basic. Unique passwords, two factor login on your email and bank accounts, and a freeze on your credit file close the doors most fraud walks through.",
+      "url": "https://bsky.app/profile/wickandedge.bsky.social/post/3n3zbh4enqc23",
+      "author": "wickandedge.bsky.social",
+      "posted_at": "2026-12-06T16:46:34.893Z",
+      "fetched_at": "2026-12-07T16:56:47.379504+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n3zcrstsc22l",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": " \"I’m an ex-cybercriminal. Here’s what hackers like me count on you not doing in the age of #AI.\" (Business Insider) on SmartNews: l.smartnews.com/p-914J7hbq/q... #SmartNews",
+      "url": "https://bsky.app/profile/hardknoxfirst.bsky.social/post/3n3zcrstsc22l",
+      "author": "hardknoxfirst.bsky.social",
+      "posted_at": "2026-12-06T17:10:27.738Z",
+      "fetched_at": "2026-12-07T16:56:48.543960+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n3yvdvsywk2a",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "tech.yahoo.com/cybersecurit...",
+      "url": "https://bsky.app/profile/m-kreich.bsky.social/post/3n3yvdvsywk2a",
+      "author": "m-kreich.bsky.social",
+      "posted_at": "2026-12-06T13:10:02.458Z",
+      "fetched_at": "2026-12-07T16:56:48.543981+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "tech"
+}
