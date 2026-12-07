@@ -1,52 +1,55 @@
-"""投稿枠（朝・夕）の判定。
+"""その日に何本目まで作ってよいかの判定（1日 DAILY_VIDEOS 本、既定10本）。
 
-GitHub Actions の定時実行は数時間遅れたり飛ばされたりするので、枠の時間帯に何度か起動し、
-「この枠でまだ1本も出していない」ときだけ制作する。1日最大2本（朝1・夕1）は変わらない。
+GitHub Actions の定時実行は数時間遅れたり飛ばされたりするので、6〜24時（JST）に毎時起動し、
+「今の時刻までに出しておくべき本数」に届いていないときだけ1本作る。
+遅れた分は次の起動で取り戻し、1日の本数は上限を超えない。
 """
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 JST = timezone(timedelta(hours=9))
-# (名前, 開始時, 終了時) JST。終了時は含まない
-SLOTS = (("morning", 6, 12), ("evening", 17, 24))
-MAX_TRIES_PER_SLOT = 3  # 1つの枠で制作を試す回数の上限（Actions の無料枠を使い切らないため）
+START_HOUR, END_HOUR = 6, 24  # 投稿する時間帯（JST）。終了時は含まない
+DEFAULT_DAILY = 10
 
 
-def current_slot(now: datetime | None = None) -> str | None:
-    h = (now or datetime.now(JST)).astimezone(JST).hour
-    for name, start, end in SLOTS:
-        if start <= h < end:
-            return name
-    return None
-
-
-def _slot_of(run_id: str) -> tuple[str, str | None]:
-    """run_id（JSTの 2026-12-07T183012）→ (日付, 枠名)"""
+def daily_target() -> int:
     try:
-        t = datetime.strptime(run_id[:17], "%Y-%m-%dT%H%M%S")
+        return max(0, int(os.environ.get("DAILY_VIDEOS") or DEFAULT_DAILY))
     except ValueError:
-        return "", None
-    return t.strftime("%Y-%m-%d"), current_slot(t.replace(tzinfo=JST))
+        return DEFAULT_DAILY
 
 
-def status(ledger_dir: Path, now: datetime | None = None) -> dict:
+def allowed_by(now: datetime, target: int) -> int:
+    """今の時刻までに出してよい本数（時間帯の中で均等に配る）。"""
+    now = now.astimezone(JST)
+    if not (START_HOUR <= now.hour < END_HOUR) or target <= 0:
+        return 0
+    minutes = (now.hour - START_HOUR) * 60 + now.minute
+    window = (END_HOUR - START_HOUR) * 60
+    return min(target, 1 + target * minutes // window)
+
+
+def status(ledger_dir: Path, now: datetime | None = None, target: int | None = None) -> dict:
     now = (now or datetime.now(JST)).astimezone(JST)
-    slot = current_slot(now)
+    target = daily_target() if target is None else target
     today = now.strftime("%Y-%m-%d")
-    done, tries = False, set()
+    done, tries = set(), set()
     for f in (ledger_dir / "runs").glob(f"{now.strftime('%Y-%m')}/*.json"):
         try:
             d = json.loads(f.read_text())
         except Exception:
             continue
-        day, s = _slot_of(d.get("run_id", ""))
-        if day != today or s != slot or slot is None:
+        rid = d.get("run_id", "")
+        if not rid.startswith(today):
             continue
-        tries.add(d["run_id"])
+        tries.add(rid)
         if d.get("status") in ("uploaded", "rendered"):
-            done = True
-    due = slot is not None and not done and len(tries) < MAX_TRIES_PER_SLOT
-    return {"slot": slot, "done": done, "tries": len(tries), "due": due}
+            done.add(rid)
+    allowed = allowed_by(now, target)
+    max_tries = target * 2 + 2  # 失敗続きの日に Actions の時間を使い切らないための上限
+    due = len(done) < allowed and len(tries) < max_tries
+    return {"target": target, "allowed": allowed, "done": len(done), "tries": len(tries), "due": due}

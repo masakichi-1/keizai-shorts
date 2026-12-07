@@ -105,21 +105,27 @@ def test_flagged_reactions_are_dropped_not_the_whole_video():
     assert gate_llm_verify(v2, 0.75).passed
 
 
-def test_slots_run_once_per_morning_and_evening(tmp_path):
+def test_daily_videos_spread_over_the_day(tmp_path):
     import json
     from datetime import datetime
     from keizai_shorts.slots import JST, status
 
     runs = tmp_path / "runs" / "2026-12"
     runs.mkdir(parents=True)
-    t = datetime(2026, 12, 8, 9, 0, tzinfo=JST)
-    assert status(tmp_path, t) == {"slot": "morning", "done": False, "tries": 0, "due": True}
-    (runs / "2026-12-08T073001-1.json").write_text(json.dumps({"run_id": "2026-12-08T073001", "status": "skipped"}))
-    assert status(tmp_path, t)["due"] is True
-    (runs / "2026-12-08T090001-1.json").write_text(json.dumps({"run_id": "2026-12-08T090001", "status": "uploaded"}))
-    assert status(tmp_path, t)["due"] is False
-    assert status(tmp_path, datetime(2026, 12, 8, 18, 30, tzinfo=JST))["due"] is True
-    assert status(tmp_path, datetime(2026, 12, 8, 14, 0, tzinfo=JST))["due"] is False
+    at = lambda h, m=10: datetime(2026, 12, 8, h, m, tzinfo=JST)
+    assert status(tmp_path, at(5), 10)["due"] is False  # 時間帯の外
+    assert status(tmp_path, at(6), 10) == {"target": 10, "allowed": 1, "done": 0, "tries": 0, "due": True}
+    (runs / "2026-12-08T061001-1.json").write_text(json.dumps({"run_id": "2026-12-08T061001", "status": "uploaded"}))
+    assert status(tmp_path, at(7), 10)["due"] is False  # 均等に配るので、まだ2本目は早い
+    assert status(tmp_path, at(8), 10)["due"] is True
+    # cron が遅れて夜まで動かなくても、残りを取り戻せる（ただし1日の本数は超えない）
+    assert status(tmp_path, at(23), 10)["allowed"] == 10
+    for k in range(9):
+        rid = f"2026-12-08T23{k:02d}01"
+        (runs / f"{rid}-1.json").write_text(json.dumps({"run_id": rid, "status": "uploaded"}))
+    assert status(tmp_path, at(23, 50), 10)["due"] is False
+    # 失敗が続いた日は試行回数の上限で止まる
+    assert status(tmp_path, at(12), 2)["due"] is False
 
 
 def test_about_ten_reactions_split_between_sides():

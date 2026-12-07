@@ -1,7 +1,7 @@
 """使い方:
   python -m keizai_shorts run                 # 本番（環境変数で設定、PUBLISH_MODE 既定は dry-run）
   python -m keizai_shorts run --offline       # ネットなしでサンプル動画を1本作る
-  python -m keizai_shorts slot                # 今の投稿枠（朝・夕）で制作するべきか
+  python -m keizai_shorts slot                # 今の時刻に1本作るべきか（1日 DAILY_VIDEOS 本）
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def main(argv=None) -> int:
     if args.cmd == "slot":
         from .slots import status
         st = status(args.ledger)
-        print(f"slot={st['slot']} done={st['done']} tries={st['tries']}")
+        print(f"target={st['target']} allowed={st['allowed']} done={st['done']} tries={st['tries']}")
         print(f"due={'true' if st['due'] else 'false'}")
         return 0
 
