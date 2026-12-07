@@ -1,4 +1,10 @@
 {
+  "068d6d8e0ea2": {
+    "attempts": 1,
+    "last_run": "2026-12-07T093810",
+    "status": "skipped",
+    "updated_at": "2026-12-07T00:41:50.577540+00:00"
+  },
   "gd-105a086342": {
     "attempts": 2,
     "last_run": "2026-12-07T031540",
@@ -30,22 +36,22 @@
     "updated_at": "2026-12-06T17:09:04.384264+00:00"
   },
   "wp-2a05287b0c": {
-    "attempts": 1,
-    "last_run": "2026-12-07T092602",
+    "attempts": 2,
+    "last_run": "2026-12-07T093810",
     "status": "skipped",
-    "updated_at": "2026-12-07T00:29:19.823287+00:00"
+    "updated_at": "2026-12-07T00:41:50.578570+00:00"
   },
   "wp-3b805b9a7f": {
-    "attempts": 1,
-    "last_run": "2026-12-07T092602",
-    "status": "skipped",
-    "updated_at": "2026-12-07T00:29:16.637643+00:00"
+    "attempts": 2,
+    "last_run": "2026-12-07T093810",
+    "status": "failed",
+    "updated_at": "2026-12-07T00:41:47.165594+00:00"
   },
   "wp-649768633e": {
-    "attempts": 1,
-    "last_run": "2026-12-07T092602",
+    "attempts": 2,
+    "last_run": "2026-12-07T093810",
     "status": "skipped",
-    "updated_at": "2026-12-07T00:29:19.822429+00:00"
+    "updated_at": "2026-12-07T00:41:48.615704+00:00"
   },
   "wp-7bda26d286": {
     "attempts": 2,

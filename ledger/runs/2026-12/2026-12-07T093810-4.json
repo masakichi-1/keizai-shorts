@@ -1,0 +1,42 @@
+{
+  "run_id": "2026-12-07T093810",
+  "mode": "private",
+  "news": {
+    "id": "wp-2a05287b0c",
+    "title": "Turkish Cypriots in Northern Cyprus vote in early elections for 50 seats of their regional assembly, brought forward due to instability within a coalition gover",
+    "summary": "2媒体が報道: ''Ilkha''、''Policypress''（話題: 2026 Northern Cypriot parliamentary election）",
+    "url": "https://ilkha.com/english/world/trnc-voters-to-head-to-polls-for-parliamentary-and-local-elections-580337",
+    "source_name": "''Ilkha'' ほか1媒体（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-06T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Politics and elections\n話題: 2026 Northern Cypriot parliamentary election\nTurkish Cypriots in Northern Cyprus vote in early elections for 50 seats of their regional assembly, brought forward due to instability within a coalition government following the sinking of the Filo Jet on 30 August.\n出典: ''Ilkha'' https://ilkha.com/english/world/trnc-voters-to-head-to-polls-for-parliamentary-and-local-elections-580337、''Policypress'' https://policypress.cy/what-is-driving-turkish-cypriot-voters-to-the-polls/\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_6",
+    "topic": "geopolitics",
+    "attention": {
+      "outlets": 2.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 1.29,
+      "total": 3.29,
+      "keywords": 0.0,
+      "rank_score": 3.29,
+      "engagement": {
+        "reactions": 0.9,
+        "likes": 0.69,
+        "total": 1.59
+      },
+      "final": 4.88
+    }
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外0件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "",
+  "candidates": [],
+  "assets": [],
+  "audio": {},
+  "topic": "geopolitics"
+}
