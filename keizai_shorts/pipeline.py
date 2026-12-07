@@ -76,6 +76,22 @@ def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Blues
     return rx.dedupe(out)
 
 
+JP_CLAUSE = re.compile(r"日本(では|の人|の反応|国内)|国内(では|の反応)")
+
+
+def one_sided_summary(line: str, reactions: list[Reaction]) -> str:
+    """日本の反応を1件も使っていないのに「日本では〜、海外では〜」と書かれていたら、海外の部分だけ残す。
+    直せない書き方ならそのまま返し、ゲート（反応の件数・配分）で止める。"""
+    if not line or any(r.side == "jp" for r in reactions) or not JP_CLAUSE.search(line):
+        return line
+    parts = [p for p in re.split(r"(?<=[、。,])", line) if p.strip()]
+    keep = [p for p in parts if not JP_CLAUSE.search(p)]
+    if not keep or not any("海外" in p for p in keep):
+        return line
+    fixed = "".join(keep).strip().rstrip("、,")
+    return fixed if fixed.endswith("。") else fixed + "。"
+
+
 def enough_for(news: NewsItem, cands: list[Reaction], n: int) -> bool:
     jp = sum(r.side == "jp" for r in cands)
     ov = sum(r.side == "overseas" for r in cands)
@@ -415,6 +431,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     rec.script = script
     verify = llm.verify(news, raw, script.reactions)
     script, verify = drop_flagged_reactions(script, verify, s.min_reactions_per_side)
+    script.summary_line = one_sided_summary(script.summary_line, script.reactions)
     rec.script = script
     desc = build_description(news, script, s.voicevox_credit)
     rec.description = desc
