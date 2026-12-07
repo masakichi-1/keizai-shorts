@@ -204,3 +204,20 @@ def test_wikipedia_current_events_parse():
     from keizai_shorts import gates
     cfg = {"news_feeds": [], "wikipedia_current_events": {"enabled": True}}
     assert gates.gate_sources(nv, [], cfg).passed
+
+
+def test_gemini_retries_broken_json(monkeypatch):
+    outs = iter(['{"a": 1 "b": 2}', '{"a": 1}'])
+
+    class R:
+        status_code = 200
+        text = ""
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": next(outs)}]}}]}
+
+    monkeypatch.setattr(llm.requests, "post", lambda url, **k: R())
+    assert llm.GeminiLLM("k", "m")._call("x", "m") == {"a": 1}

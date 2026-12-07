@@ -168,8 +168,12 @@ class GeminiLLM:
                     continue
                 r.raise_for_status()
                 data = r.json()
-                parts = data["candidates"][0]["content"]["parts"]
-                return _extract_json("".join(p.get("text", "") for p in parts))
+                try:
+                    parts = data["candidates"][0]["content"]["parts"]
+                    return _extract_json("".join(p.get("text", "") for p in parts))
+                except (KeyError, IndexError, ValueError) as exc:  # 壊れたJSON・空の応答はもう一度
+                    last = f"{m}: 応答を読めない ({type(exc).__name__}: {exc})"
+                    continue
         raise RuntimeError(f"Gemini API が応答しません: {last}")
 
     def search_queries(self, news: NewsItem) -> dict:
