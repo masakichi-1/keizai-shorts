@@ -139,3 +139,15 @@ def test_about_ten_reactions_split_between_sides():
     sc = to_script(raw, cands, news, s)
     assert len(sc.reactions) == s.max_reactions_total == 10
     assert sum(r.side == "jp" for r in sc.reactions) == 5
+
+
+def test_one_sided_summary_drops_the_japan_clause():
+    from keizai_shorts.pipeline import one_sided_summary
+    ov = [Reaction(id="o", platform="bluesky", lang="en", side="overseas", text="t", url="u", author="a",
+                   posted_at="", fetched_at="")]
+    line = "日本では突然の発表に驚く声があり、海外では先行きを不安視する声が多い。"
+    assert one_sided_summary(line, ov) == "海外では先行きを不安視する声が多い。"
+    assert one_sided_summary("海外では歓迎する声が多い。", ov) == "海外では歓迎する声が多い。"
+    jp = [Reaction(id="j", platform="bluesky", lang="ja", side="jp", text="t", url="u", author="a",
+                   posted_at="", fetched_at="")]
+    assert one_sided_summary(line, ov + jp) == line
