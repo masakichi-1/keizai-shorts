@@ -188,3 +188,28 @@ def test_thumb_quotes_must_be_real_reaction_text():
                  url="u", author="x", posted_at="", fetched_at="", translation_ja="これは予想外だった")
     raw = {"thumb_quotes": ["これは予想外", "円安止まらん", 3, "「これは予想外」"]}
     assert thumb_quotes(raw, [r]) == ["これは予想外"]
+
+
+def test_unsupported_extras_are_removed_not_the_video():
+    from keizai_shorts.gates import gate_llm_verify
+    from keizai_shorts.pipeline import remove_unsupported
+    news, cands, raw = _cands()
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    sc.impact = "テスラ株への影響が注目されている"
+    sc.news_points = ["両社が交渉を打ち切った", "価格面で合意できなかったと伝えられている"]
+    bad_r = sc.reactions[0]
+    v = {"claims": [{"text": "テスラ株への影響が注目されている", "supported": False},
+                    {"text": "価格面で合意できなかったと伝えられている。", "supported": False},
+                    {"text": sc.summary_line, "supported": False},
+                    {"text": "両社が交渉を打ち切った", "supported": True}],
+         "translations": [{"id": bad_r.id, "faithful": False}], "confidence": 0.9}
+    sc2, v2 = remove_unsupported(sc, v, 1)
+    assert sc2.impact == "" and sc2.news_points == ["両社が交渉を打ち切った"]
+    assert "さまざまな意見" in sc2.summary_line
+    assert bad_r.id not in [r.id for r in sc2.reactions]
+    assert gate_llm_verify(v2, 0.5).passed
+    # 見出しが裏付けなしなら直さない
+    v3 = {"claims": [{"text": sc.hook, "supported": False}], "translations": [], "confidence": 0.9}
+    _, v4 = remove_unsupported(sc, v3, 1)
+    assert not gate_llm_verify(v4, 0.5).passed
