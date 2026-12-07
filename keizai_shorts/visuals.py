@@ -37,6 +37,7 @@ class Asset:
     author: str
     license: str
     license_url: str = ""
+    famous: bool = False  # 本人確認済みの有名人の写真（多くの言語版ウィキペディアに記事がある人）
 
     def credit(self) -> str:
         if self.kind == "generated":
@@ -143,75 +144,165 @@ def draw_badge(d: ImageDraw.ImageDraw, text: str, center: tuple[int, int], font)
 TRADEMARK_ONLY = re.compile(r"^\W*(trademark(ed)?|商標)[^.]*\.?\W*$", re.I | re.S)
 
 
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+
+
+def wikidata_logo_title(company_en: str) -> str:
+    """Wikidata の「ロゴ画像」(P154) に登録された Commons のファイル名。会社名の検索で最初に見つかった企業のもの。"""
+    r = requests.get(WIKIDATA_API, params={"action": "wbsearchentities", "search": company_en, "language": "en",
+                                           "type": "item", "limit": 5, "format": "json"},
+                     headers={"User-Agent": UA}, timeout=20)
+    r.raise_for_status()
+    ids = [e.get("id") for e in (r.json() or {}).get("search", []) if e.get("id")]
+    if not ids:
+        return ""
+    r = requests.get(WIKIDATA_API, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims",
+                                           "format": "json"}, headers={"User-Agent": UA}, timeout=20)
+    r.raise_for_status()
+    ents = (r.json() or {}).get("entities", {})
+    for i in ids:  # 検索順（一番それらしいもの）から
+        for c in ents.get(i, {}).get("claims", {}).get("P154", []):
+            v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+            if isinstance(v, str) and v:
+                return "File:" + v
+    return ""
+
+
+def _logo_title_ok(title: str, company_en: str, from_wikidata: bool) -> bool:
+    if from_wikidata:
+        return True
+    low = title.lower()
+    if company_en.split()[0].lower() not in low:
+        return False
+    # Commons のロゴは「Accenture.svg」のように logo と書かれていないことも多い
+    return "logo" in low or low.endswith(".svg")
+
+
 def logo_search(company_en: str, workdir: Path) -> Asset | None:
-    """企業ロゴを Wikimedia Commons から探す。
+    """企業ロゴを Wikidata（ロゴ画像の登録）→ Wikimedia Commons の検索 の順で探す。
 
     ロゴは単純な図形として PD（PD-textlogo）や CC になっているものだけ使う。商標であること自体は、
     ニュースで「どの企業か」を示す目的なら問題にならないため、制限表示が「商標」だけのものは許可する。
-    提携・推奨に見えないよう、画面の隅に小さく出すだけにする。
+    提携・推奨に見えないよう、動画では画面の隅に小さく出す。
     """
     if not company_en:
         return None
-    params = {
-        "action": "query", "format": "json", "generator": "search",
-        "gsrsearch": f'intitle:"{company_en}" logo', "gsrnamespace": 6, "gsrlimit": 8,
-        "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 800,
-    }
-    r = requests.get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
-    r.raise_for_status()
-    pages = sorted((r.json().get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
-    for p in pages:
-        title = p.get("title", "")
-        if "logo" not in title.lower() or company_en.split()[0].lower() not in title.lower():
-            continue
-        info = (p.get("imageinfo") or [{}])[0]
-        meta = info.get("extmetadata", {})
-        lic = meta.get("LicenseShortName", {}).get("value", "")
-        restr = strip_html(meta.get("Restrictions", {}).get("value", ""))
-        if not license_ok(lic, "" if TRADEMARK_ONLY.match(restr or "") else restr):
-            continue
-        url = info.get("thumburl") or info.get("url")  # SVG も PNG のサムネイルで受け取る
-        dest = workdir / f"logo_{hashlib.sha1(url.encode()).hexdigest()[:10]}.png"
-        try:
-            img = requests.get(url, headers={"User-Agent": UA}, timeout=30)
-            img.raise_for_status()
-            dest.write_bytes(img.content)
-            Image.open(dest).convert("RGBA").save(dest, "PNG")
-        except Exception as exc:
-            log.warning("logo download failed %s: %s", url, exc)
-            continue
-        return Asset(path=str(dest), kind="logo", title=title.removeprefix("File:"),
-                     source_url=info.get("descriptionurl", url),
-                     author=strip_html(meta.get("Artist", {}).get("value", "")) or "不明",
-                     license=lic, license_url=meta.get("LicenseUrl", {}).get("value", ""))
+    iiprop = {"prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 800}
+    tries: list[tuple[dict, bool]] = []
+    try:
+        wd = wikidata_logo_title(company_en)
+    except Exception as exc:
+        log.warning("wikidata logo lookup failed: %s", exc)
+        wd = ""
+    if wd:
+        tries.append(({"action": "query", "format": "json", "titles": wd, **iiprop}, True))
+    tries.append(({"action": "query", "format": "json", "generator": "search",
+                   "gsrsearch": f'intitle:"{company_en}" logo', "gsrnamespace": 6, "gsrlimit": 8, **iiprop}, False))
+    for params, from_wd in tries:
+        r = requests.get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
+        r.raise_for_status()
+        pages = sorted((r.json().get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
+        for p in pages:
+            title = p.get("title", "")
+            if not _logo_title_ok(title, company_en, from_wd):
+                continue
+            info = (p.get("imageinfo") or [{}])[0]
+            meta = info.get("extmetadata", {})
+            lic = meta.get("LicenseShortName", {}).get("value", "")
+            restr = strip_html(meta.get("Restrictions", {}).get("value", ""))
+            if not license_ok(lic, "" if TRADEMARK_ONLY.match(restr or "") else restr):
+                continue
+            url = info.get("thumburl") or info.get("url")
+            if not url:
+                continue
+            dest = workdir / f"logo_{hashlib.sha1(url.encode()).hexdigest()[:10]}.png"
+            try:
+                img = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+                img.raise_for_status()
+                dest.write_bytes(img.content)
+                Image.open(dest).convert("RGBA").save(dest, "PNG")
+            except Exception as exc:
+                log.warning("logo download failed %s: %s", url, exc)
+                continue
+            return Asset(path=str(dest), kind="logo", title=title.removeprefix("File:"),
+                         source_url=info.get("descriptionurl", url),
+                         author=strip_html(meta.get("Artist", {}).get("value", "")) or "不明",
+                         license=lic, license_url=meta.get("LicenseUrl", {}).get("value", ""))
     return None
 
 
 PERSONALITY_ONLY = re.compile(r"^\W*(personality rights?|肖像権)[^.]*\.?\W*$", re.I | re.S)
 
 
-def portrait_search(name_en: str, workdir: Path) -> Asset | None:
-    """ニュースに登場する公人（中央銀行総裁・議長・大臣など）の写真を Wikimedia Commons から探す。
+GENERIC_DESC = {"american", "japanese", "british", "chinese", "german", "french", "korean", "canadian",
+                "indian", "australian", "politician", "businessman", "businessperson", "businesswoman",
+                "economist", "lawyer", "attorney", "banker", "executive", "former", "born", "official",
+                "person", "people", "public", "servant", "manager", "member", "investment", "university",
+                "japan", "china", "united", "states", "america", "kingdom", "britain", "england", "germany",
+                "france", "korea", "canada", "india", "australia", "from", "with", "of the", "and the",
+                "company", "corporation", "group", "chief", "president", "director", "founder", "officer"}
 
+
+def identity_matches(description: str, context: str) -> bool:
+    """Wikidata の人物説明（例: Chair of the Federal Reserve）に、ニュース本文にも出てくる固有の語があるか。
+
+    同姓同名の別人（例: 企業幹部と同じ名前のテレビ司会者）の写真を使う事故を防ぐ。
+    国籍・職業などのありふれた語だけの一致は数えない。
+    """
+    low = context.lower()
+    words = re.findall(r"[a-z][a-z.&'-]{3,}", (description or "").lower())
+    return any(w not in GENERIC_DESC and re.search(r"\b" + re.escape(w) + r"\b", low) for w in words)
+
+
+FAMOUS_SITELINKS = 8  # この数以上の言語版ウィキペディアに記事がある人を「有名」とみなす
+
+
+def wikidata_portrait_title(name_en: str, context: str) -> tuple[str, bool]:
+    """名前で Wikidata を引き、説明文がニュースの内容と合う人物の写真 (P18) のファイル名を返す。"""
+    r = requests.get(WIKIDATA_API, params={"action": "wbsearchentities", "search": name_en, "language": "en",
+                                           "type": "item", "limit": 7, "format": "json"},
+                     headers={"User-Agent": UA}, timeout=20)
+    r.raise_for_status()
+    ids = [e["id"] for e in (r.json() or {}).get("search", [])
+           if e.get("id") and identity_matches(e.get("description", ""), context)]
+    if len(ids) != 1:  # 見つからない・候補が2人以上（どちらか分からない）なら使わない
+        return "", False
+    r = requests.get(WIKIDATA_API, params={"action": "wbgetentities", "ids": ids[0], "props": "claims|sitelinks",
+                                           "format": "json"}, headers={"User-Agent": UA}, timeout=20)
+    r.raise_for_status()
+    ent = (r.json() or {}).get("entities", {}).get(ids[0], {})
+    famous = len(ent.get("sitelinks") or {}) >= FAMOUS_SITELINKS
+    for c in ent.get("claims", {}).get("P18", []):
+        v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(v, str) and v:
+            return "File:" + v, famous
+    return "", False
+
+
+def portrait_search(name_en: str, workdir: Path, context: str) -> Asset | None:
+    """ニュースに登場する公人（中央銀行総裁・議長・大臣など）の写真を探す。
+
+    Commons を名前で検索すると同姓同名の別人が出るので、Wikidata で「ニュースの内容と説明が合う人物」が
+    1人に決まったときだけ、その人物に登録された写真 (P18) を使う。
     商用可ライセンス（PD・CC0・CC BY/BY-SA）のものだけ。Commons の人物写真に付く「肖像権の注意」は、
     広告や推奨に使わない限り報道・解説での利用を妨げないため、その注意書きだけなら許可する。
-    米国政府の職員が職務で撮った写真（FRBの公式写真など）はパブリックドメイン。
     """
     if not name_en:
         return None
-    params = {
-        "action": "query", "format": "json", "generator": "search",
-        "gsrsearch": f'intitle:"{name_en.split()[-1]}" "{name_en}" filetype:bitmap', "gsrnamespace": 6,
-        "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600,
-    }
+    try:
+        title, famous = wikidata_portrait_title(name_en, context)
+    except Exception as exc:
+        log.warning("wikidata portrait lookup failed: %s", exc)
+        return None
+    if not title:
+        log.info("portrait skipped (identity not confirmed): %s", name_en)
+        return None
+    params = {"action": "query", "format": "json", "titles": title,
+              "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}
     r = requests.get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
-    pages = sorted((r.json().get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
-    surname = name_en.split()[-1].lower()
-    for p in pages:
+    for p in (r.json().get("query", {}).get("pages", {}) or {}).values():
         title = p.get("title", "")
-        if surname not in title.lower():
-            continue
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         lic = meta.get("LicenseShortName", {}).get("value", "")
@@ -233,7 +324,7 @@ def portrait_search(name_en: str, workdir: Path) -> Asset | None:
         return Asset(path=str(dest), kind="photo", title=title.removeprefix("File:"),
                      source_url=info.get("descriptionurl", url),
                      author=strip_html(meta.get("Artist", {}).get("value", "")) or "不明",
-                     license=lic, license_url=meta.get("LicenseUrl", {}).get("value", ""))
+                     license=lic, license_url=meta.get("LicenseUrl", {}).get("value", ""), famous=famous)
     return None
 
 

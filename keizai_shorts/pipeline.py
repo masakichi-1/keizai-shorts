@@ -110,10 +110,23 @@ def _thumb_text(raw: dict) -> str:
     return (raw.get("category") or raw.get("hook") or "")[:12]
 
 
+POINT_MAX = 12
+
+
+def group_by_point(rs: list[Reaction]) -> list[Reaction]:
+    """同じ論点の反応を続けて並べる（論点は最初に出てきた順、論点内はLLMの並び順のまま）。"""
+    order: dict[str, int] = {}
+    for r in rs:
+        order.setdefault(r.point, len(order))
+    return sorted(rs, key=lambda r: order[r.point])
+
+
 def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, topic: dict | None = None) -> Script:
     by_id = {r.id: r for r in cands}
     chosen: list[Reaction] = []
-    for item in raw.get("reactions", []):
+    for item in raw.get("reactions") or []:
+        if not isinstance(item, dict):
+            continue  # IDだけの文字列などは翻訳・文脈判定がないので使わない
         base = by_id.get(item.get("id"))
         if base is None:
             continue  # LLMが候補にないIDを作った場合は捨てる
@@ -121,6 +134,9 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         r.translation_ja = "" if r.lang == "ja" else (item.get("translation_ja") or "").strip()
         r.stance = item.get("stance", "")
         r.context_ok = bool(item.get("context_ok", False))
+        point = item.get("point")
+        r.point = point.strip()[:POINT_MAX] if isinstance(point, str) else ""
+        r.strong = item.get("strong") is True
         shown = r.translation_ja or r.text
         # 強調語は画面の文に実際に含まれる語だけ（引用文は変えない）
         r.highlights = [h for h in (item.get("highlights") or []) if isinstance(h, str) and h and h in shown][:3]
@@ -144,11 +160,11 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
             jp, ov = jp[:n_jp], ov[:n_ov]
         else:
             jp, ov = jp[:total], ov[:total]
-    reactions = jp + ov
+    reactions = group_by_point(jp) + group_by_point(ov)
     kf = raw.get("key_figure")
     return Script(
         hook=(raw.get("hook") or "").strip(),
-        news_points=[p.strip() for p in raw.get("news_points", []) if p and p.strip()],
+        news_points=[p.strip() for p in raw.get("news_points") or [] if isinstance(p, str) and p.strip()],
         key_figure=kf if isinstance(kf, dict) and kf.get("value") else None,
         reactions=reactions,
         summary_line=(raw.get("summary_line") or "").strip(),
@@ -170,7 +186,13 @@ def drop_flagged_reactions(script: Script, verify: dict, min_per_side: int) -> t
     残りがその側で min_per_side 件未満なら、その側ごと外す（片側だけの回にする）。
     外した反応の判定は verify から除くので、残った反応だけでゲートを判定する。
     """
-    flagged = {r.get("id") for r in verify.get("relevance", [])
+    rel = [r for r in verify.get("relevance") or [] if isinstance(r, dict)]
+    # 論点ラベルが内容と合わない反応は、反応は残してラベルだけ消す
+    bad_point = {r.get("id") for r in rel if r.get("point_ok") is False}
+    for r in script.reactions:
+        if r.id in bad_point:
+            r.point, r.strong = "", False
+    flagged = {r.get("id") for r in rel
                if not r.get("about_this_news") or r.get("personal_opinion") is False}
     if not flagged:
         return script, verify
@@ -227,7 +249,7 @@ def choose_assets(news: NewsItem, script: Script, raw: dict, workdir: Path, font
     # ニュースの中心人物（出典に名前が出てくる人だけ）の写真を最初に使う
     for person in verified_people(raw, news)[:1]:
         try:
-            pic = portrait_search(person["name_en"], workdir)
+            pic = portrait_search(person["name_en"], workdir, news.source_text())
         except Exception as exc:
             log.warning("portrait search failed: %s", exc)
             pic = None
@@ -505,7 +527,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
             d = tts.synth(seg.narration, wav, voice=seg.voice)
             wavs.append(wav)
             # 場面の切り替えをBGMの拍に合わせる（効果音も拍の頭で鳴る）
-            durs.append(math.ceil(max(seg.min_seconds, d + 0.15) / beat) * beat)
+            durs.append(math.ceil(max(seg.min_seconds, d + 0.15 + seg.extra_hold) / beat) * beat)
         if sum(durs) <= MAX_SECONDS:
             break
     if s.enable_bgm:
@@ -530,7 +552,8 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         side = ("国内外の反応" if {r.side for r in script.reactions} == {"jp", "overseas"}
                 else "日本の反応" if script.reactions and script.reactions[0].side == "jp" else "海外の反応")
         thumb = render_thumbnail(workdir / "thumbnail.png", font, script.thumb_text, script.thumb_style, side,
-                                 script.category, pick_subject(script.thumb_style, assets, logo, chart))
+                                 script.category, pick_subject(script.thumb_style, assets, logo, chart),
+                                 logo=logo)
         rec.thumbnail_path = str(thumb)
     except Exception as exc:  # サムネイルがなくても動画は出す（YouTube の自動サムネになる）
         log.warning("thumbnail failed: %s", exc)

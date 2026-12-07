@@ -79,16 +79,65 @@ def test_subtitles_max_two_lines():
     assert all(len(c.wrap(x, 66, 1760)) <= 2 for x in chunks)
 
 
+def _wd_mock(pages, img, search, claims):
+    def get(url, **k):
+        if "wikidata" in url:
+            prm = k.get("params", {})
+            if prm.get("action") == "wbsearchentities":
+                return _Resp({"search": search})
+            return _Resp({"entities": {i: {"claims": c, "sitelinks": c.get("_sitelinks", {})} for i, c in claims.items()}})
+        if "api.php" in url:
+            return _Resp({"query": {"pages": pages}})
+        return _Resp(content=img)
+    return get
+
+
 def test_portrait_allows_personality_notice_only(tmp_path, monkeypatch):
     pages = {"1": _page("File:Jane Example official portrait.jpg", "Public domain", restr="Personality rights",
                         w=1200, h=1500)}
     img = _png_bytes(tmp_path, (1200, 1500))
-    monkeypatch.setattr(visuals.requests, "get",
-                        lambda url, **k: _Resp({"query": {"pages": pages}}) if "api.php" in url else _Resp(content=img))
-    pic = visuals.portrait_search("Jane Example", tmp_path)
-    assert pic and pic.license == "Public domain"
+    search = [{"id": "Q1", "description": "Chair of the Federal Reserve"}]
+    claims = {"Q1": {"P18": [{"mainsnak": {"datavalue": {"value": "Jane Example official portrait.jpg"}}}]}}
+    claims["Q1"]["_sitelinks"] = {f"w{i}": {} for i in range(12)}
+    monkeypatch.setattr(visuals.requests, "get", _wd_mock(pages, img, search, claims))
+    ctx = "The Federal Reserve chair Jane Example said..."
+    pic = visuals.portrait_search("Jane Example", tmp_path, ctx)
+    assert pic and pic.license == "Public domain" and pic.famous
     pages["1"] = _page("File:Jane Example official portrait.jpg", "CC BY-NC 2.0", w=1200, h=1500)
-    assert visuals.portrait_search("Jane Example", tmp_path) is None
+    assert visuals.portrait_search("Jane Example", tmp_path, ctx) is None
+
+
+def test_portrait_skips_namesake(tmp_path, monkeypatch):
+    """同姓同名の別人（説明がニュースと合わない人）の写真は使わない。"""
+    pages = {"1": _page("File:John Walsh.jpg", "CC BY 2.0", w=1200, h=1500)}
+    img = _png_bytes(tmp_path, (1200, 1500))
+    search = [{"id": "Q1", "description": "American television personality and victim advocate"}]
+    claims = {"Q1": {"P18": [{"mainsnak": {"datavalue": {"value": "John Walsh.jpg"}}}]}}
+    monkeypatch.setattr(visuals.requests, "get", _wd_mock(pages, img, search, claims))
+    ctx = "Accenture on Monday fired John Walsh, its CEO for the Americas, after an independent review."
+    assert visuals.portrait_search("John Walsh", tmp_path, ctx) is None
+
+
+def test_identity_matches():
+    assert visuals.identity_matches("Governor of the Bank of Japan", "BOJ: the Bank of Japan kept rates")
+    assert not visuals.identity_matches("American businessman", "an American businessman was fired")
+    assert not visuals.identity_matches("", "anything")
+
+
+def test_logo_from_wikidata_without_logo_in_title(tmp_path, monkeypatch):
+    pages = {"1": _page("File:Accenture.svg", "Public domain", restr="trademarked", mime="image/svg+xml")}
+    img = _png_bytes(tmp_path, (400, 120))
+    search = [{"id": "Q338825", "description": "Irish multinational professional services company"}]
+    claims = {"Q338825": {"P154": [{"mainsnak": {"datavalue": {"value": "Accenture.svg"}}}]}}
+    monkeypatch.setattr(visuals.requests, "get", _wd_mock(pages, img, search, claims))
+    logo = visuals.logo_search("Accenture", tmp_path)
+    assert logo and logo.kind == "logo" and logo.title == "Accenture.svg"
+
+
+def test_logo_title_rule():
+    assert visuals._logo_title_ok("File:Accenture.svg", "Accenture", False)
+    assert visuals._logo_title_ok("File:Kioxia logo.png", "Kioxia", False)
+    assert not visuals._logo_title_ok("File:Accenture office.jpg", "Accenture", False)
 
 
 def test_people_must_appear_in_source():

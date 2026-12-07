@@ -38,3 +38,35 @@ def test_one_subject_per_style():
     assert pick_subject("alert", [photo], logo, chart) is chart
     assert pick_subject("policy", [photo], logo, chart) is photo
     assert pick_subject("analysis", [photo], logo, chart) is logo
+
+
+def test_company_logo_on_every_style(tmp_path):
+    """企業のニュースは、主役がロゴでない型でも右上にロゴが入る。社名カードは主役にしない。"""
+    logo_p = tmp_path / "logo.png"
+    Image.new("RGBA", (400, 120), (160, 0, 255, 255)).save(logo_p)
+    photo_p = tmp_path / "p.png"
+    Image.new("RGB", (800, 600), (120, 120, 120)).save(photo_p)
+    logo = Asset(str(logo_p), "logo", "Accenture.svg", "u", "a", "Public domain")
+    photo = Asset(str(photo_p), "photo", "t", "u", "a", "CC0")
+    assert pick_subject("analysis", [photo], logo, None) is logo
+    card = Asset(str(logo_p), "generated", "社名", "", "自作", "CC0")
+    assert pick_subject("analysis", [photo], card, None) is photo
+    out = render_thumbnail(tmp_path / "p.png.out.png", find_font(""), "米州CEOを解任", "policy", "海外の反応", "企業",
+                           photo, logo=logo)
+    im = Image.open(out).convert("RGB")
+    # 右上のロゴカードの中にロゴの色がある
+    assert any(im.getpixel((x, y)) == (160, 0, 255) for x in range(950, 1250, 5) for y in range(50, 150, 5))
+
+
+def test_famous_person_photo_is_the_subject(tmp_path):
+    logo = Asset("l", "logo", "t", "u", "a", "CC0")
+    chart = Asset("c", "chart", "t", "u", "a", "CC0")
+    photo = Asset("p", "photo", "t", "u", "a", "CC0")
+    face = Asset("f", "photo", "t", "u", "a", "CC0", famous=True)
+    for style in ("alert", "policy", "analysis"):
+        assert pick_subject(style, [photo, face], logo, chart) is face
+    p = tmp_path / "face.jpg"
+    Image.new("RGB", (900, 1200), (200, 170, 150)).save(p)
+    out = render_thumbnail(tmp_path / "t.png", find_font(""), "社長が辞任", "analysis", "海外の反応", "企業",
+                           Asset(str(p), "photo", "t", "u", "a", "CC0", famous=True), logo=None)
+    assert Image.open(out).size == (1280, 720)

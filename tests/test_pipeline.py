@@ -151,3 +151,32 @@ def test_one_sided_summary_drops_the_japan_clause():
     jp = [Reaction(id="j", platform="bluesky", lang="ja", side="jp", text="t", url="u", author="a",
                    posted_at="", fetched_at="")]
     assert one_sided_summary(line, ov + jp) == line
+
+
+def test_to_script_skips_bare_id_strings_and_groups_points():
+    news, cands, raw = _cands()
+    items = [dict(it) for it in raw["reactions"]]
+    ov = [it for it in items if it["id"].startswith("sample:ov")]
+    if len(ov) >= 3:
+        ov[0]["point"], ov[1]["point"], ov[2]["point"] = "費用", "予算権", "費用"
+        ov[1]["strong"] = True
+    raw = dict(raw, reactions=["sample:ov1"] + items)  # IDだけの文字列が混ざっても落ちない
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    pts = [r.point for r in sc.reactions if r.side == "overseas" and r.point]
+    if len(ov) >= 3 and len(pts) >= 3:
+        # 同じ論点は続けて並ぶ
+        assert pts[:3] == ["費用", "費用", "予算権"]
+        assert any(r.strong for r in sc.reactions)
+
+
+def test_bad_point_label_is_cleared_not_dropped():
+    from keizai_shorts.pipeline import drop_flagged_reactions
+    news, cands, raw = _cands()
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    r0 = sc.reactions[0]
+    r0.point, r0.strong = "関係ない論点", True
+    v = {"relevance": [{"id": r0.id, "about_this_news": True, "personal_opinion": True, "point_ok": False}, "junk"]}
+    sc2, _ = drop_flagged_reactions(sc, v, s.min_reactions_per_side)
+    assert r0.id in [r.id for r in sc2.reactions] and r0.point == "" and not r0.strong
