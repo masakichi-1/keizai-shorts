@@ -25,7 +25,18 @@ def main(argv=None) -> int:
     r.add_argument("--ledger", type=Path)
     sl = sub.add_parser("slot", help="今の投稿枠で制作するべきか（due=true/false を出力）")
     sl.add_argument("--ledger", type=Path, default=ROOT / "ledger")
+    th = sub.add_parser("thumbnail", help="アップロード済みの動画にサムネイルを設定し直す")
+    th.add_argument("--video-id", required=True)
+    th.add_argument("--png", type=Path, required=True)
     args = ap.parse_args(argv)
+
+    if args.cmd == "thumbnail":
+        import os
+        from .upload import access_token, set_thumbnail
+        token = access_token(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+        note = set_thumbnail(args.video_id, args.png, token)
+        print(f"thumbnail: {note}")
+        return 0 if note == "設定済み" else 1
 
     if args.cmd == "slot":
         from .slots import status
