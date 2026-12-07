@@ -123,3 +123,20 @@ def test_per_day_one_is_not_a_number_claim():
     from keizai_shorts.gates import numbers_in
     assert numbers_in("1日23時間の取引") == {"23"}
     assert numbers_in("12月1日に発表") == {"12", "1"}
+
+
+def test_million_and_billion_match_oku_and_cho():
+    from keizai_shorts.gates import _source_numbers
+    src = _source_numbers("Officials plan to tap $300M TikTok settlement; Nvidia invests $5 billion; debt hits $1.2 trillion")
+    assert {"3", "50", "1.2"} <= src
+
+
+def test_rumor_gate_reads_only_headline_and_summary():
+    from keizai_shorts.gates import gate_rumor
+    from keizai_shorts.models import Script
+    n = news()
+    n.source_kind, n.title, n.summary = "press", "Tesla and SpaceX end merger talks", "The companies said on Monday"
+    n.body_text = "Analysts said shares could fall and the deal may return."
+    s = Script(hook="テスラとスペースXが合併交渉を打ち切り", news_points=["両社が発表した"], key_figure=None,
+               reactions=[], summary_line="海外では驚きの声", title="t", confidence=0.9)
+    assert gate_rumor(n, s).passed

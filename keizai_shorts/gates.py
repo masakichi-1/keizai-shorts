@@ -66,8 +66,18 @@ def _source_numbers(text: str) -> set[str]:
     for w, v in NUMBER_WORDS.items():
         if (re.search(rf"\b{w}\b", low) if w.isascii() else w in low):
             nums.add(str(v))
-    # 0.25 と .25 の両表記、25ベーシスポイント=0.25% を同一視
+    # 英語の million / billion を日本語の 万・億・兆 に直した数も認める（$300M → 3億ドル）
     extra = set()
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(million|mln|mn|m|billion|bn|b|trillion|tn|t)\b", low):
+        v, unit = float(m.group(1)), m.group(2)
+        if unit in ("million", "mln", "mn", "m"):
+            cands = (v * 100, v / 100)  # 万, 億
+        elif unit in ("billion", "bn", "b"):
+            cands = (v * 10, v / 1000)  # 億, 兆
+        else:
+            cands = (v, v * 10000)  # 兆, 億
+        extra |= {f"{c:g}" for c in cands}
+    # 0.25 と .25 の両表記、25ベーシスポイント=0.25% を同一視
     for n in nums:
         try:
             v = float(n)
@@ -83,7 +93,8 @@ def has_investment_advice(text: str) -> bool:
 
 
 def script_texts(s: Script) -> list[str]:
-    t = [s.hook, *s.news_points, s.summary_line, getattr(s, "impact", ""), s.title, s.category]
+    t = [s.hook, *s.news_points, s.summary_line, getattr(s, "impact", ""), s.title, s.category,
+         getattr(s, "thumb_text", "")]
     if s.key_figure:
         t += [s.key_figure.get("label", ""), s.key_figure.get("value", ""), s.key_figure.get("change", "")]
     return t
@@ -274,7 +285,8 @@ HEDGE_RE = re.compile(r"報じ|伝え|とされ|観測|可能性|関係者によ
 
 def gate_rumor(news: NewsItem, s: Script) -> GateResult:
     """報道ベースの未確定情報（噂・検討中・関係者によると）を事実のように言い切っていないか。"""
-    if news.source_kind != "press" or not RUMOR_RE.search(news.source_text()):
+    # 見出しと概要だけで判断する（記事本文には could / may がほぼ必ず出てくるため）
+    if news.source_kind != "press" or not RUMOR_RE.search(f"{news.title} {news.summary}"):
         return GateResult("未確定情報の扱い", True)
     text = " ".join([s.hook, *s.news_points, s.summary_line])
     if not HEDGE_RE.search(text):
