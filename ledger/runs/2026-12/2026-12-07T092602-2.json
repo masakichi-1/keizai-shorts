@@ -1,0 +1,305 @@
+{
+  "run_id": "2026-12-07T092602",
+  "mode": "private",
+  "news": {
+    "id": "wp-649768633e",
+    "title": "The electoral commission in the Gambia declares that incumbent president and National People’s Party leader Adama Barrow has won a third term in office, defeati",
+    "summary": "2媒体が報道: AP、APA（話題: 2026 Gambian presidential election）",
+    "url": "https://apnews.com/article/gambia-election-bb0f65c7554772af2c37189d6b6f079f",
+    "source_name": "AP ほか1媒体（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-06T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Politics and elections\n話題: 2026 Gambian presidential election\nThe electoral commission in the Gambia declares that incumbent president and National People’s Party leader Adama Barrow has won a third term in office, defeating United Democratic Party leader Ousainou Darboe.\n出典: AP https://apnews.com/article/gambia-election-bb0f65c7554772af2c37189d6b6f079f、APA https://apanews.net/barrow-leads-full-gambia-vote-tally-ahead-of-official-declaration/\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_6",
+    "topic": "geopolitics",
+    "attention": {
+      "outlets": 2.0,
+      "cross_sources": 0.0,
+      "hn": 3.0,
+      "recency": 1.31,
+      "total": 6.31,
+      "keywords": 0.0,
+      "rank_score": 6.31,
+      "engagement": {
+        "reactions": 2.5,
+        "likes": 1.79,
+        "total": 4.29
+      },
+      "final": 10.6
+    }
+  },
+  "script": {
+    "hook": "ガンビア大統領選で現職が3選",
+    "news_points": [
+      "ガンビア選挙管理委員会は、大統領選で現職のアダマ・バロウ氏が勝利したと発表した。",
+      "バロウ氏が3期目の当選を果たし、野党候補のウサイヌ・ダルボ氏らを破った。"
+    ],
+    "key_figure": null,
+    "reactions": [],
+    "summary_line": "ガンビア大統領選で現職バロウ氏の3選に対し、国内外で選挙結果や今後の課題を巡る議論が見られる。",
+    "title": "ガンビア大統領選で現職バロウ氏が3選 海外の反応",
+    "confidence": 0.95,
+    "usable": true,
+    "skip_reason": "",
+    "category": "世界情勢",
+    "impact": ""
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": false,
+      "detail": "どちらの反応も3件未満: 日本0件 / 海外0件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "0件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "反応の件数・配分: どちらの反応も3件未満: 日本0件 / 海外0件",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "ガンビア大統領選で現職バロウ氏の3選に対し、国内外で選挙結果や今後の課題を巡る議論が見られる。\n\n■ニュースの出典\nAP ほか1媒体（Wikipedia Current events経由）: https://apnews.com/article/gambia-election-bb0f65c7554772af2c37189d6b6f079f\n出来事の一覧: Wikipedia「Portal:Current events」（CC BY-SA 4.0） https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_6\n\n■紹介した反応（引用元）\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。引用の削除をご希望の方はコメントでお知らせください。\n音声: VOICEVOX:青山龍星\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #世界情勢",
+  "candidates": [
+    {
+      "id": "bsky:3n3ziqwgbu22c",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Gambian presidential election: incumbent Adama Barrow re-elected for a third term",
+      "url": "https://bsky.app/profile/melissaontheroad.bsky.social/post/3n3ziqwgbu22c",
+      "author": "melissaontheroad.bsky.social",
+      "posted_at": "2026-12-06T18:57:20.392Z",
+      "fetched_at": "2026-12-07T00:28:55.875568+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3zxxmcxtc2u",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Will Adama Barrow win the 2026 Gambian presidential election?\n\n📈 YES 49% → 100% (+51) in 1d\n\nPolymarket ↗",
+      "url": "https://bsky.app/profile/big-move-tracker.bsky.social/post/3n3zxxmcxtc2u",
+      "author": "big-move-tracker.bsky.social",
+      "posted_at": "2026-12-06T23:29:30.717Z",
+      "fetched_at": "2026-12-07T00:28:55.875581+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3zs3nvkqp26",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "President Adama Barrow has been re-elected for a third term in Gambia, defeating Ousainou Darboe amidst economic hardship and stalled democratic reforms.",
+      "url": "https://bsky.app/profile/frontpage.ink/post/3n3zs3nvkqp26",
+      "author": "frontpage.ink",
+      "posted_at": "2026-12-06T21:44:23.387Z",
+      "fetched_at": "2026-12-07T00:28:55.875586+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3ykxhmpoi2v",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Gambians vote Saturday in presidential election as President Adama Barrow seeks third term, using marble voting system voters say they are proud of\n#Gambia #Elections #Africa",
+      "url": "https://bsky.app/profile/sagire.online/post/3n3ykxhmpoi2v",
+      "author": "sagire.online",
+      "posted_at": "2026-12-06T10:04:07.305891+00:00",
+      "fetched_at": "2026-12-07T00:28:55.875591+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3ww4u7vvl2y",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "The Gambia holds presidential election as incumbent Adama Barrow seeks third term amid broken promises\n\nAI-drafted, source-cited brief\n\n#AdamaBarrow #OusainouDarboe #WorldNews #News",
+      "url": "https://bsky.app/profile/citelink.news/post/3n3ww4u7vvl2y",
+      "author": "citelink.news",
+      "posted_at": "2026-12-05T18:18:40.071Z",
+      "fetched_at": "2026-12-07T00:28:55.875597+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3zgtwdvzk2p",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "🚨🇬🇲 Gambia's President Adama Barrow wins re-election, securing a third term with ~39% of the vote; rival Darboe took just over 34%, the electoral commission says.\nSources: DW News, Bloomberg",
+      "url": "https://bsky.app/profile/marionawfal1.bsky.social/post/3n3zgtwdvzk2p",
+      "author": "marionawfal1.bsky.social",
+      "posted_at": "2026-12-06T18:23:13.493Z",
+      "fetched_at": "2026-12-07T00:28:55.875600+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3xkbpopxd2b",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Barrow says his chances are high after voting in Gambian presidential election\n\nAI summary from 10 sources. #News #WorldNews #Gambia",
+      "url": "https://bsky.app/profile/ungated.fyi/post/3n3xkbpopxd2b",
+      "author": "ungated.fyi",
+      "posted_at": "2026-12-06T00:17:59Z",
+      "fetched_at": "2026-12-07T00:28:55.875741+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3ziboub7c26",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "FAD congratulates Adama Barrow for securing a 3rd term as President of 🇬🇲, through an uneventful, disputed and considerably monitored democratic election.",
+      "url": "https://bsky.app/profile/thedepartment.bsky.social/post/3n3ziboub7c26",
+      "author": "thedepartment.bsky.social",
+      "posted_at": "2026-12-06T18:48:49.138Z",
+      "fetched_at": "2026-12-07T00:28:55.875744+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3xtqrjsp22m",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Gambian presidential election: Country divided over ban on FGM f24.my/CK7N.BS #Africa",
+      "url": "https://bsky.app/profile/ahol888.bsky.social/post/3n3xtqrjsp22m",
+      "author": "ahol888.bsky.social",
+      "posted_at": "2026-12-06T03:08:46.946Z",
+      "fetched_at": "2026-12-07T00:28:55.875749+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "bsky:3n3wvn4gywi2d",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "\"A person who gives promises and does not follow up on it – he is not to be trusted,\" said Ousainou Darboe, Barrow's former VP and challenger, on the incumbent's failure to institute term limits.",
+      "url": "https://bsky.app/profile/curiouscats.ai/post/3n3wvn4gywi2d",
+      "author": "curiouscats.ai",
+      "posted_at": "2026-12-05T18:09:51.763935+00:00",
+      "fetched_at": "2026-12-07T00:28:55.875751+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    },
+    {
+      "id": "hn:50772975",
+      "platform": "hackernews",
+      "lang": "en",
+      "side": "overseas",
+      "text": "It's really ironic that the company boasting of having the most advanced AI on the planet doesn't provide a competent AI driven support bot.",
+      "url": "https://news.ycombinator.com/item?id=50772975",
+      "author": "gambiting",
+      "posted_at": "2026-12-05T12:51:06Z",
+      "fetched_at": "2026-12-07T00:28:58.533556+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "geopolitics"
+}
