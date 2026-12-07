@@ -144,6 +144,7 @@ class GeminiLLM:
         self.verify_model = verify_model or model
         self.fallbacks = tuple(fallbacks if fallbacks is not None else self.FALLBACKS)
         self.dead: set[str] = set()  # この実行中に上限に達したモデル（以後は飛ばす）
+        self.pause_between_rounds = 60.0  # 全モデルが混雑のとき、もう一巡する前に待つ秒数
 
     def _call(self, prompt: str, model: str, temperature: float = 0.4) -> dict:
         body = {
@@ -152,8 +153,14 @@ class GeminiLLM:
         }
         last = None
         chain = [m for m in dict.fromkeys((model, *self.fallbacks)) if m not in self.dead]
-        for m in chain:
-            for attempt in range(2):
+        # 混雑（503）は数分で戻ることが多いので、全モデルが駄目なら少し待ってもう一巡する
+        for m in chain + [None] + chain:
+            if m is None:
+                time.sleep(self.pause_between_rounds)
+                continue
+            if m in self.dead:
+                continue
+            for attempt in range(3):
                 try:
                     r = requests.post(API.format(model=m), params={"key": self.api_key}, json=body, timeout=90)
                 except requests.Timeout:
@@ -164,7 +171,7 @@ class GeminiLLM:
                     if r.status_code == 429 and "quota" in r.text.lower():
                         self.dead.add(m)  # 1日の上限。今日はもう使わない
                         break
-                    time.sleep(10 * (attempt + 1))
+                    time.sleep(15 * (attempt + 1))
                     continue
                 r.raise_for_status()
                 data = r.json()
