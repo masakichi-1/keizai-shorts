@@ -1,0 +1,59 @@
+{
+  "run_id": "2026-12-07T124512",
+  "mode": "private",
+  "news": {
+    "id": "wp-8a86d5926f",
+    "title": "Results from yesterday's election in Northern Cyprus indicate that the Republican Turkish Party won 25 out of 50 seats, falling one seat short of a majority.",
+    "summary": "1媒体が報道: AFP via France24（話題: 2026 Northern Cypriot parliamentary election）",
+    "url": "https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election",
+    "source_name": "AFP via France24（Wikipedia Current events経由）",
+    "region": "overseas",
+    "published_at": "2026-12-07T12:00:00+00:00",
+    "source_kind": "press",
+    "body_text": "分類: Politics and elections\n話題: 2026 Northern Cypriot parliamentary election\nResults from yesterday's election in Northern Cyprus indicate that the Republican Turkish Party won 25 out of 50 seats, falling one seat short of a majority. The National Unity Party goes into opposition with 18 seats.\n出典: AFP via France24 https://www.france24.com/en/europe/20261207-pro-reunification-opposition-tops-northern-cyprus-parliamentary-election\nhttps://en.wikipedia.org/wiki/Portal:Current_events/2026_December_7",
+    "topic": "geopolitics",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 2.0,
+      "total": 3.0,
+      "keywords": 1.0,
+      "rank_score": 3.3,
+      "engagement": {
+        "reactions": 0.6,
+        "likes": 0.0,
+        "total": 0.6
+      },
+      "final": 3.9
+    }
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外1件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "description": "",
+  "candidates": [
+    {
+      "id": "bsky:3n42arw3vppbh",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Pro-reunification opposition tops Northern Cyprus parliamentary election\n\n(Source: France 24)\n\nfrance24.com",
+      "url": "https://bsky.app/profile/oninews.bsky.social/post/3n42arw3vppbh",
+      "author": "oninews.bsky.social",
+      "posted_at": "2026-12-07T02:07:27.349596+00:00",
+      "fetched_at": "2026-12-07T03:48:25.530761+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "geopolitics"
+}
