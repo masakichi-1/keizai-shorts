@@ -341,7 +341,7 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
         # 前（中央）はグラフか写真、後ろ（ぼかし）は別の素材にして、2層がはっきり違うようにする
         front, rear = react_layers(assets, chart, si)
         for k, r in enumerate(sides[side]):
-            label = ("国内の反応" if side == "jp" else "海外の反応") + f" {k + 1}/{len(sides[side])}"
+            label = "国内の反応" if side == "jp" else "海外の反応"  # 件数（2/4 など）は出さない（ユーザー要望 12/7）
             c = react_canvas(front, rear, label)
             main = r.translation_ja or r.text
             sub = (f"原文: {r.text}\n" if r.translation_ja else "") + \

@@ -119,3 +119,16 @@ def test_slots_run_once_per_morning_and_evening(tmp_path):
     assert status(tmp_path, t)["due"] is False
     assert status(tmp_path, datetime(2026, 12, 8, 18, 30, tzinfo=JST))["due"] is True
     assert status(tmp_path, datetime(2026, 12, 8, 14, 0, tzinfo=JST))["due"] is False
+
+
+def test_about_ten_reactions_split_between_sides():
+    news, _, raw = _cands()
+    mk = lambda side, i: Reaction(id=f"{side}{i}", platform="bluesky", lang="ja" if side == "jp" else "en",
+                                  side=side, text=f"反応 {side} {i} についての意見です", url="u", author="a",
+                                  posted_at="", fetched_at="")
+    cands = [mk("jp", i) for i in range(8)] + [mk("overseas", i) for i in range(8)]
+    raw = dict(raw, reactions=[{"id": c.id, "translation_ja": "訳", "context_ok": True} for c in cands])
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    assert len(sc.reactions) == s.max_reactions_total == 10
+    assert sum(r.side == "jp" for r in sc.reactions) == 5

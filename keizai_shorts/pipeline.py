@@ -49,7 +49,7 @@ def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Blues
         qs = [queries.get(key, "")] + [m for m in more if isinstance(m, str)]
         return [q.strip() for q in qs if q and q.strip()][:3]
 
-    want = s.min_reactions_per_side * 3  # 選別で減るので多めに集める
+    want = max(s.min_reactions_per_side, s.max_reactions_total) * 2  # 選別で減るので多めに集める
     if bsky and bsky.ready and news.social_uri:
         # 報道機関の投稿への返信・引用は、確実にそのニュースへの反応
         direct = safe(bsky.replies_and_quotes, news.social_uri)
@@ -108,7 +108,17 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
     for side in ("jp", "overseas"):
         if len(per_side[side]) < s.min_reactions_per_side:
             per_side[side] = []
-    reactions = per_side["jp"] + per_side["overseas"]
+    # 合計は max_reactions_total 件まで。両側あるときは交互に取り、どちらも min 件以上は残す
+    jp, ov = per_side["jp"], per_side["overseas"]
+    total = s.max_reactions_total
+    if len(jp) + len(ov) > total:
+        if jp and ov:
+            n_jp = min(len(jp), max(s.min_reactions_per_side, total - len(ov), total // 2))
+            n_ov = min(len(ov), total - n_jp)
+            jp, ov = jp[:n_jp], ov[:n_ov]
+        else:
+            jp, ov = jp[:total], ov[:total]
+    reactions = jp + ov
     kf = raw.get("key_figure")
     return Script(
         hook=(raw.get("hook") or "").strip(),
