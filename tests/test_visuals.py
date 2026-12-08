@@ -175,3 +175,26 @@ def test_portrait_confirmed_by_company_leader(tmp_path, monkeypatch):
     ctx = "Tesla and SpaceX end merger talks after failing to agree on valuation terms"
     assert visuals.portrait_search("Elon Musk", tmp_path, ctx) is None  # 名前と説明だけでは使わない
     assert visuals.portrait_search("Elon Musk", tmp_path, ctx, leaders={"Q317521"}) is not None
+
+
+def test_entity_image_uses_registered_image_not_people(tmp_path, monkeypatch):
+    pages = {"1": _page("File:NVIDIA Headquarters.jpg", "CC BY-SA 4.0", w=1600, h=900)}
+    img = _png_bytes(tmp_path)
+    search = [{"id": "Q182477", "description": "American technology company"}]
+    claims = {"Q182477": {"P18": [{"mainsnak": {"datavalue": {"value": "NVIDIA Headquarters.jpg"}}}]}}
+    monkeypatch.setattr(visuals.requests, "get", _wd_mock(pages, img, search, claims))
+    a = visuals.entity_image("Nvidia", tmp_path)
+    assert a and a.subject and a.title == "NVIDIA Headquarters.jpg"
+    claims["Q182477"]["P569"] = [{"mainsnak": {}}]  # 人物の項目は使わない
+    assert visuals.entity_image("Nvidia", tmp_path) is None
+
+
+def test_rethumb_targets_pending(tmp_path):
+    import json
+    from keizai_shorts.rethumb import targets
+    d = tmp_path / "runs" / "2026-12"
+    d.mkdir(parents=True)
+    (d / "a.json").write_text(json.dumps({"status": "uploaded", "youtube_video_id": "A", "thumbnail_note": "失敗(429): x"}))
+    (d / "b.json").write_text(json.dumps({"status": "uploaded", "youtube_video_id": "B", "thumbnail_note": "設定済み"}))
+    assert [p.name for p in targets(tmp_path, pending=True)] == ["a.json"]
+    assert [p.name for p in targets(tmp_path, video_id="B")] == ["b.json"]

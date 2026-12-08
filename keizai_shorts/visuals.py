@@ -21,6 +21,19 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from .sources.news import UA, strip_html
 
 log = logging.getLogger(__name__)
+
+
+def _http_get(url, **kw):
+    """Wikimedia は短時間に引きすぎると 429 を返すので、少し待って最大3回やり直す。"""
+    import time
+    for i in range(3):
+        r = requests.get(url, **kw)
+        if getattr(r, "status_code", 200) != 429 or i == 2:
+            return r
+        time.sleep(5 * (i + 1))
+    return r
+
+
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
 # 商用・改変OKのライセンスだけ許可する（NC=非営利、ND=改変禁止 は不可）
@@ -38,6 +51,7 @@ class Asset:
     license: str
     license_url: str = ""
     famous: bool = False  # 本人確認済みの有名人の写真（多くの言語版ウィキペディアに記事がある人）
+    subject: bool = False  # ニュースの中心の会社・組織・場所の公式な代表画像（Wikidata の画像）。サムネの主役に使える
 
     def credit(self) -> str:
         if self.kind == "generated":
@@ -61,7 +75,7 @@ def commons_search(query: str, workdir: Path, limit: int = 8) -> list[Asset]:
         "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": limit,
         "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1920,
     }
-    r = requests.get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
+    r = _http_get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
     pages = sorted((r.json().get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
     out = []
@@ -78,7 +92,7 @@ def commons_search(query: str, workdir: Path, limit: int = 8) -> list[Asset]:
         url = info.get("thumburl") or info.get("url")
         dest = workdir / f"asset_{hashlib.sha1(url.encode()).hexdigest()[:10]}.jpg"
         try:
-            img = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+            img = _http_get(url, headers={"User-Agent": UA}, timeout=30)
             img.raise_for_status()
             dest.write_bytes(img.content)
             Image.open(dest).convert("RGB").save(dest, "JPEG", quality=92)
@@ -149,14 +163,14 @@ WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 
 def wikidata_logo_title(company_en: str) -> str:
     """Wikidata の「ロゴ画像」(P154) に登録された Commons のファイル名。会社名の検索で最初に見つかった企業のもの。"""
-    r = requests.get(WIKIDATA_API, params={"action": "wbsearchentities", "search": company_en, "language": "en",
+    r = _http_get(WIKIDATA_API, params={"action": "wbsearchentities", "search": company_en, "language": "en",
                                            "type": "item", "limit": 5, "format": "json"},
                      headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
     ids = [e.get("id") for e in (r.json() or {}).get("search", []) if e.get("id")]
     if not ids:
         return ""
-    r = requests.get(WIKIDATA_API, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims",
+    r = _http_get(WIKIDATA_API, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims",
                                            "format": "json"}, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
     ents = (r.json() or {}).get("entities", {})
@@ -199,7 +213,7 @@ def logo_search(company_en: str, workdir: Path) -> Asset | None:
     tries.append(({"action": "query", "format": "json", "generator": "search",
                    "gsrsearch": f'intitle:"{company_en}" logo', "gsrnamespace": 6, "gsrlimit": 8, **iiprop}, False))
     for params, from_wd in tries:
-        r = requests.get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
+        r = _http_get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
         r.raise_for_status()
         pages = sorted((r.json().get("query", {}).get("pages", {}) or {}).values(), key=lambda p: p.get("index", 99))
         for p in pages:
@@ -217,7 +231,7 @@ def logo_search(company_en: str, workdir: Path) -> Asset | None:
                 continue
             dest = workdir / f"logo_{hashlib.sha1(url.encode()).hexdigest()[:10]}.png"
             try:
-                img = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+                img = _http_get(url, headers={"User-Agent": UA}, timeout=30)
                 img.raise_for_status()
                 dest.write_bytes(img.content)
                 Image.open(dest).convert("RGBA").save(dest, "PNG")
@@ -262,7 +276,7 @@ LEADER_PROPS = ("P169", "P112", "P488", "P1037")  # 企業の CEO・創業者・
 
 
 def _wd(params: dict) -> dict:
-    r = requests.get(WIKIDATA_API, params={**params, "format": "json"}, headers={"User-Agent": UA}, timeout=20)
+    r = _http_get(WIKIDATA_API, params={**params, "format": "json"}, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
     return r.json() or {}
 
@@ -357,7 +371,7 @@ def portrait_search(name_en: str, workdir: Path, context: str, leaders: set[str]
         return None
     params = {"action": "query", "format": "json", "titles": title,
               "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}
-    r = requests.get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
+    r = _http_get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
     r.raise_for_status()
     for p in (r.json().get("query", {}).get("pages", {}) or {}).values():
         title = p.get("title", "")
@@ -372,7 +386,7 @@ def portrait_search(name_en: str, workdir: Path, context: str, leaders: set[str]
         url = info.get("thumburl") or info.get("url")
         dest = workdir / f"person_{hashlib.sha1(url.encode()).hexdigest()[:10]}.jpg"
         try:
-            img = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+            img = _http_get(url, headers={"User-Agent": UA}, timeout=30)
             img.raise_for_status()
             dest.write_bytes(img.content)
             Image.open(dest).convert("RGB").save(dest, "JPEG", quality=92)
@@ -383,6 +397,52 @@ def portrait_search(name_en: str, workdir: Path, context: str, leaders: set[str]
                      source_url=info.get("descriptionurl", url),
                      author=strip_html(meta.get("Artist", {}).get("value", "")) or "不明",
                      license=lic, license_url=meta.get("LicenseUrl", {}).get("value", ""), famous=famous)
+    return None
+
+
+def entity_image(name_en: str, workdir: Path) -> Asset | None:
+    """ニュースの中心の会社・組織・場所（例: Nvidia, Federal Reserve）の代表画像を Wikidata の「画像」(P18) から取る。
+
+    全文検索の写真（教会・スーパーなど無関係なものが出やすい）と違い、その組織に登録された画像なので話題とずれない。
+    人物は対象外（生年月日がある項目は使わない。人物の写真は本人確認つきの portrait_search で扱う）。
+    """
+    if not name_en:
+        return None
+    hits = _wd({"action": "wbsearchentities", "search": name_en, "language": "en", "type": "item", "limit": 3})
+    ids = [e["id"] for e in hits.get("search", []) if e.get("id")]
+    if not ids:
+        return None
+    ent = _wd({"action": "wbgetentities", "ids": ids[0], "props": "claims"}).get("entities", {}).get(ids[0], {})
+    claims = ent.get("claims", {})
+    if claims.get("P569"):  # 人物
+        return None
+    files = [c.get("mainsnak", {}).get("datavalue", {}).get("value") for c in claims.get("P18", [])]
+    files = [f for f in files if isinstance(f, str) and f]
+    if not files:
+        return None
+    params = {"action": "query", "format": "json", "titles": "File:" + files[0],
+              "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}
+    r = _http_get(COMMONS_API, params=params, headers={"User-Agent": UA}, timeout=20)
+    r.raise_for_status()
+    for pg in (r.json().get("query", {}).get("pages", {}) or {}).values():
+        info = (pg.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = meta.get("LicenseShortName", {}).get("value", "")
+        restr = strip_html(meta.get("Restrictions", {}).get("value", ""))
+        if not license_ok(lic, "" if (TRADEMARK_ONLY.match(restr or "") or PERSONALITY_ONLY.match(restr or "")) else restr):
+            return None
+        if info.get("mime") not in ("image/jpeg", "image/png") or min(info.get("width", 0), info.get("height", 0)) < 500:
+            return None
+        url = info.get("thumburl") or info.get("url")
+        dest = workdir / f"entity_{hashlib.sha1(url.encode()).hexdigest()[:10]}.jpg"
+        img = _http_get(url, headers={"User-Agent": UA}, timeout=30)
+        img.raise_for_status()
+        dest.write_bytes(img.content)
+        Image.open(dest).convert("RGB").save(dest, "JPEG", quality=92)
+        return Asset(path=str(dest), kind="photo", title=pg.get("title", "").removeprefix("File:"),
+                     source_url=info.get("descriptionurl", url),
+                     author=strip_html(meta.get("Artist", {}).get("value", "")) or "不明",
+                     license=lic, license_url=meta.get("LicenseUrl", {}).get("value", ""), subject=True)
     return None
 
 

@@ -84,6 +84,7 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
  "thumb_quotes": ["サムネイルの白い札に出す反応の一言を1〜2個（4〜14字）。選んだ反応の画面に出す文（翻訳、日本語原文ならその原文）から**そのまま抜き出した部分**だけ。言い換え・作文は禁止（例: これは予想外 / 円安止まらんな）"],
  "thumb_style": "サムネイルの型。alert（株価・為替などの急騰・暴落・急変）/ policy（政策・金融政策・政府・中央銀行・選挙）/ analysis（企業・市場・その他）から1つ",
  "people": [{{"name_ja": "出典テキストか反応に名前が出てくる中心人物（例: 日銀総裁、FRB議長、有名企業の社長・CEO）の日本語名", "name_en": "英語名（姓名）", "role": "肩書き"}}]（出典にも反応にも名前がなければ空配列。記憶で補わない）,
+ "main_subject_en": "ニュースの中心にある会社・組織・機関・場所の英語の正式名を1つ（例: Nvidia / The New York Times / Federal Reserve / Bank of Japan / OpenAI）。人物名は入れない。サムネの写真に使う",
  "company": {{"name_ja": "特定の企業のニュースならその社名（例: キオクシア）", "name_en": "英語の正式名（例: Kioxia）"}} または null,
  "chart_series": "背景グラフにする実データの系列。次から1つ選ぶ（合うものがなければ null）: us_policy_rate, us_cpi, us_unemployment, us_payrolls, us_10y, usd_jpy, us_gdp, ecb_deposit_rate, jp_cpi, jp_10y, jp_unemployment, jp_short_rate, wti, us_natgas, us_housing_starts, us_trade_balance, us_wages, us_federal_debt",
  "visual_queries": ["Wikimedia Commons で画像を探す英語の検索語を3つ（話題の順。例: Federal Reserve Eccles Building / Japanese yen banknotes / Tokyo Stock Exchange。建物・紙幣・街並み・グラフなど。個人の顔写真や報道写真になりそうな語は避ける）"],

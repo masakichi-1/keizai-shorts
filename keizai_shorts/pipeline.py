@@ -18,7 +18,7 @@ from .models import GateResult, NewsItem, Reaction, RunRecord, Script
 from .audio import bgm_tempo, mix
 from .render import assemble, build_segments, probe_duration
 from .charts import Series, chart_asset, choose_series, render_chart
-from .visuals import Asset, company_leaders, generated_visual, logo_search, name_card, pick_assets, portrait_search
+from .visuals import Asset, company_leaders, entity_image, generated_visual, logo_search, name_card, pick_assets, portrait_search
 from .sources import bsky_news, gdelt, wikinews
 from .sources import news as news_src
 from .sources import reactions as rx
@@ -138,6 +138,12 @@ def point_summaries(raw: dict, reactions: list[Reaction]) -> list[dict]:
     return [{"point": pt, "line": got[pt]} for pt in order if pt in got]
 
 
+def _subject_en(raw: dict) -> str:
+    co = raw.get("company") if isinstance(raw.get("company"), dict) else {}
+    name = (co.get("name_en") or "") or str(raw.get("main_subject_en") or "")
+    return name.strip()[:80]
+
+
 def _thumb_lead(raw: dict) -> str:
     lead = raw.get("thumb_lead")
     return lead.strip() if isinstance(lead, str) and 2 <= len(lead.strip()) <= 14 else ""
@@ -221,6 +227,7 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         thumb_style=(raw.get("thumb_style") or "analysis").strip(),
         point_summaries=point_summaries(raw, reactions),
         thumb_lead=_thumb_lead(raw),
+        subject_en=_subject_en(raw),
         thumb_quotes=thumb_quotes(raw, reactions),
     )
 
@@ -404,6 +411,15 @@ def choose_assets(news: NewsItem, script: Script, raw: dict, workdir: Path, font
             pic = None
         if pic:
             assets.append(pic)
+    # ニュースの中心の会社・組織の代表画像（Wikidata に登録された画像。サムネの主役にも使う）
+    subj = (co.get("name_en") or "").strip() or str(raw.get("main_subject_en") or "").strip()
+    if subj:
+        try:
+            ent = entity_image(subj, workdir)
+            if ent:
+                assets.append(ent)
+        except Exception as exc:
+            log.warning("entity image failed: %s", exc)
     for a in pick_assets(queries, workdir, want - len(assets), fallback) if len(assets) < want else []:
         if a.kind != "generated" or not assets:
             assets.append(a)

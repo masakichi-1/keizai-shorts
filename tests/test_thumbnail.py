@@ -36,7 +36,7 @@ def test_one_subject_per_style():
     photo = Asset("p", "photo", "t", "u", "a", "CC0")
     logo = Asset("l", "logo", "t", "u", "a", "CC0")
     assert pick_subject("alert", [photo], logo, chart) is chart
-    assert pick_subject("policy", [photo], logo, chart) is photo
+    assert pick_subject("policy", [photo], logo, chart) is logo  # 検索の写真は主役にしない
     assert pick_subject("analysis", [photo], logo, chart) is logo
 
 
@@ -50,7 +50,7 @@ def test_company_logo_on_every_style(tmp_path):
     photo = Asset(str(photo_p), "photo", "t", "u", "a", "CC0")
     assert pick_subject("analysis", [photo], logo, None) is logo
     card = Asset(str(logo_p), "generated", "社名", "", "自作", "CC0")
-    assert pick_subject("analysis", [photo], card, None) is photo
+    assert pick_subject("analysis", [photo], card, None) is None  # 社名カード・検索の写真は主役にしない
     out = render_thumbnail(tmp_path / "p.png.out.png", find_font(""), "米州CEOを解任", "policy", "海外の反応", "企業",
                            photo, logo=logo)
     im = Image.open(out).convert("RGB")
@@ -70,3 +70,22 @@ def test_famous_person_photo_is_the_subject(tmp_path):
     out = render_thumbnail(tmp_path / "t.png", find_font(""), "社長が辞任", "analysis", "海外の反応", "企業",
                            Asset(str(p), "photo", "t", "u", "a", "CC0", famous=True), logo=None)
     assert Image.open(out).size == (1280, 720)
+
+
+def test_search_photos_are_never_the_subject():
+    """画像検索の写真（話題とずれやすい）は主役にしない。組織の代表画像・ロゴ・グラフの順。"""
+    random_photo = Asset("p", "photo", "1959chapelexterior.JPG", "u", "a", "CC0")
+    entity = Asset("e", "photo", "NVIDIA Headquarters.jpg", "u", "a", "CC0", subject=True)
+    logo = Asset("l", "logo", "t", "u", "a", "CC0")
+    chart = Asset("c", "chart", "t", "u", "a", "CC0")
+    assert pick_subject("analysis", [random_photo], None, None) is None
+    assert pick_subject("analysis", [random_photo, entity], logo, chart) is entity
+    assert pick_subject("analysis", [random_photo], logo, chart) is logo
+    assert pick_subject("alert", [random_photo, entity], logo, chart) is chart
+
+
+def test_plain_background_when_no_subject(tmp_path):
+    out = render_thumbnail(tmp_path / "t.png", find_font(""), "課金率はわずか2.9%", "analysis", "海外の反応", "",
+                           None, lead="生成AIビジネス", quotes=["誰も買っていない"])
+    im = Image.open(out).convert("RGB")
+    assert im.getpixel((640, 100)) != (24, 26, 32)  # 無地のグラデーション
