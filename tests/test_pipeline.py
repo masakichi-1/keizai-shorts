@@ -236,3 +236,30 @@ def test_point_cards_and_point_summaries():
     # 論点ごとの整理がまとめで読まれる
     assert any("住宅ローン：" in g.narration for g in segs if g.kind in ("summary", "news_cont"))
     assert kinds.index("point") < kinds.index("reaction")
+
+
+def test_merge_seen_keeps_both_runs():
+    from keizai_shorts.merge_seen import merge
+    a = {"x": {"attempts": 1, "status": "skipped", "updated_at": "2026-12-08T10:00"}, "y": {"attempts": 1}}
+    b = {"x": {"attempts": 2, "status": "uploaded", "updated_at": "2026-12-08T11:00"}, "z": {"attempts": 1}}
+    m = merge(a, b)
+    assert set(m) == {"x", "y", "z"} and m["x"]["status"] == "uploaded" and m["x"]["attempts"] == 2
+
+
+def test_number_mismatch_drops_only_the_part():
+    from keizai_shorts.pipeline import drop_number_mismatches
+    news, cands, raw = _cands()
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    sc.news_points = sc.news_points + ["市場では0.99%の利上げが確実視されている"]
+    r = next(r for r in sc.reactions if r.translation_ja)
+    r.translation_ja += " 777"
+    sc2 = drop_number_mismatches(sc, news, 1)
+    assert all("0.99" not in p for p in sc2.news_points) and r.id not in [x.id for x in sc2.reactions]
+
+
+def test_long_hook_falls_back_to_thumbnail_lines():
+    news, cands, raw = _cands()
+    raw = dict(raw, hook="これはとても長すぎる見出しで二十四文字を軽く超えてしまう文章です", thumb_lead="日銀", thumb_text="利上げを決定")
+    sc = to_script(raw, cands, news, load_settings(offline=True))
+    assert sc.hook == "日銀、利上げを決定"

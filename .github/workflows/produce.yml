@@ -111,7 +111,14 @@ jobs:
           git commit -m "ledger: run ${{ github.run_id }}"
           # 実行中に main が進んでいても台帳を失わないよう、取り込み直して数回試す（台帳は実行ごとに別ファイル）
           for i in 1 2 3 4; do
-            git pull --rebase origin main && git push && exit 0
+            if ! git pull --rebase origin main; then
+              # 同時に走った実行と seen.json がぶつかったら、両方の記録を残して続ける（他の台帳は実行ごとに別ファイル）
+              git show :2:ledger/seen.json > /tmp/seen_a.json && git show :3:ledger/seen.json > /tmp/seen_b.json \
+                && python -m keizai_shorts.merge_seen /tmp/seen_a.json /tmp/seen_b.json > ledger/seen.json \
+                && git add ledger/seen.json && GIT_EDITOR=true git rebase --continue \
+                || { git rebase --abort; sleep $((i * 10)); continue; }
+            fi
+            git push && exit 0
             sleep $((i * 10))
           done
           exit 1
