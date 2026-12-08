@@ -1,0 +1,66 @@
+{
+  "run_id": "2026-12-08T194645",
+  "mode": "private",
+  "news": {
+    "id": "bn-69ba4b870d",
+    "title": "Why EU-bashing nationalists need the EU more than ever",
+    "summary": "The paradox of Euro-populism",
+    "url": "https://bit.ly/4k1EIBd",
+    "source_name": "The Economist（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-08T06:20:10+00:00",
+    "source_kind": "press",
+    "body_text": "Why EU-bashing nationalists need the EU more than ever\nThe paradox of Euro-populism\nCall it the paradox of European nationalism: the easiest way to Make Germany Great Again, or France, or Finland, would appear to be banding together into some kind of club...\n出典: The Economist https://bit.ly/4k1EIBd",
+    "topic": "fx",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 3.0,
+      "recency": 1.75,
+      "social": 2.54,
+      "total": 8.29,
+      "keywords": 0.0,
+      "rank_score": 8.29,
+      "engagement": {
+        "reactions": 0.2,
+        "likes": 0.0,
+        "total": 0.2
+      },
+      "final": 8.49
+    },
+    "social_uri": "at://did:plc:mhzk3blh4pfxo3fqh2meowbb/app.bsky.feed.post/3n457eu5u2b25",
+    "social_count": 23
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外1件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "description": "",
+  "candidates": [
+    {
+      "id": "bsky:3n457mu2cuk2w",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "the irony of paradoxon...",
+      "url": "https://bsky.app/profile/schlgr.bsky.social/post/3n457mu2cuk2w",
+      "author": "schlgr.bsky.social",
+      "posted_at": "2026-12-08T06:24:38.963Z",
+      "fetched_at": "2026-12-08T10:50:01.965665+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "fx"
+}

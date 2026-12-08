@@ -1,0 +1,189 @@
+{
+  "run_id": "2026-12-08T194645",
+  "mode": "private",
+  "news": {
+    "id": "bn-22ad24d5d3",
+    "title": "South Korea says US asked for $7.6 billion second payment for Texas AI power plant",
+    "summary": "The United States asked South ​Korea for $7.6 billion in ‌a second round of funding to help build a massive ​gas-fired power plant to ​power AI data centres in ⁠Texas, South Korea's Finance ​Ministry said in a ​statement on Tuesday.",
+    "url": "https://reut.rs/3WeBeSX",
+    "source_name": "Reuters（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-08T09:50:06+00:00",
+    "source_kind": "press",
+    "body_text": "South Korea says US asked for $7.6 billion second payment for Texas AI power plant\nThe United States asked South ​Korea for $7.6 billion in ‌a second round of funding to help build a massive ​gas-fired power plant to ​power AI data centres in ⁠Texas, South Korea's Finance ​Ministry said in a ​statement on Tuesday.\nSouth Korea says US asked for $7.6 billion second payment for Texas AI power plant reut.rs/3WeBeSX\n出典: Reuters https://reut.rs/3WeBeSX",
+    "topic": "tech",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 3.0,
+      "recency": 1.94,
+      "social": 2.31,
+      "total": 8.25,
+      "keywords": 1.0,
+      "rank_score": 8.55,
+      "engagement": {
+        "reactions": 0.5,
+        "likes": 0.69,
+        "total": 1.19
+      },
+      "final": 9.74
+    },
+    "social_uri": "at://did:plc:jbvnehrrdqoulco4rf5gxg5r/app.bsky.feed.post/3n45l4aya3z26",
+    "social_count": 17
+  },
+  "script": {
+    "hook": "米が韓国に76億ドル要請",
+    "news_points": [],
+    "key_figure": null,
+    "reactions": [],
+    "summary_line": "",
+    "title": "米テスラ・AI電力めぐる韓国への資金要請の反応",
+    "confidence": 0.9,
+    "usable": false,
+    "skip_reason": "有効な反応候補が不足している（botによるニュースの再投稿や、不適切なコンテキスト・内容の薄い投稿のみのため）",
+    "category": "AI電力",
+    "impact": "",
+    "thumb_text": "AI電力に76億ドル",
+    "thumb_style": "analysis",
+    "thumb_lead": "米が韓国に追加資金要請",
+    "thumb_quotes": []
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": false,
+      "detail": "有効な反応候補が不足している（botによるニュースの再投稿や、不適切なコンテキスト・内容の薄い投稿のみのため）"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": false,
+      "detail": "どちらの反応も3件未満: 日本0件 / 海外0件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "0件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": false,
+      "detail": "範囲外: ['news_points', 'summary_line']"
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.9"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "LLMの自己判定: 有効な反応候補が不足している（botによるニュースの再投稿や、不適切なコンテキスト・内容の薄い投稿のみのため） / 反応の件数・配分: どちらの反応も3件未満: 日本0件 / 海外0件 / 文字数: 範囲外: ['news_points', 'summary_line']",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "description": "\n\n■ニュースの出典\nReuters（Bluesky公式アカウント）: https://reut.rs/3WeBeSX\n\n■紹介した反応（引用元）\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #AI電力",
+  "candidates": [
+    {
+      "id": "bsky:3n45mgwa64225",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Who is scamming this money?",
+      "url": "https://bsky.app/profile/shelley112.bsky.social/post/3n45mgwa64225",
+      "author": "shelley112.bsky.social",
+      "posted_at": "2026-12-08T10:13:58.568Z",
+      "fetched_at": "2026-12-08T10:49:57.776763+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n45ns6aojk26",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "The grift is in.",
+      "url": "https://bsky.app/profile/vickiecarey.bsky.social/post/3n45ns6aojk26",
+      "author": "vickiecarey.bsky.social",
+      "posted_at": "2026-12-08T10:38:09.805Z",
+      "fetched_at": "2026-12-08T10:49:57.776733+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n45iij24o22i",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "🚨 US wants $7.6 BILLION from South Korea for a Texas AI power plant! 🇺🇸 Full story on our website 👇 👉👉 usanewsdailyhub4.blogspot.com/2026/12/us-w... 👈👈 #USNews #BreakingNews #USA #SouthKorea",
+      "url": "https://bsky.app/profile/usanewsdaily.bsky.social/post/3n45iij24o22i",
+      "author": "usanewsdaily.bsky.social",
+      "posted_at": "2026-12-08T09:03:16.877Z",
+      "fetched_at": "2026-12-08T10:49:58.133203+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "tech"
+}
