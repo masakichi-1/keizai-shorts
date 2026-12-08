@@ -1,0 +1,531 @@
+{
+  "run_id": "2026-12-08T125149",
+  "mode": "private",
+  "news": {
+    "id": "bn-5ebd0c5e96",
+    "title": "Experimental GLP-1 drug is more powerful than Zepbound, Eli Lilly says",
+    "summary": "People on retatrutide lost about 15 more pounds on average than those who used Zepbound after 80 weeks, according to trial results released by the company.",
+    "url": "https://www.washingtonpost.com/health/2026/12/07/experimental-glp-1-drug-is-more-powerful-than-zepbound-eli-lilly-says/?utm_campaign=wp_main&utm_source=bluesky&utm_medium=social",
+    "source_name": "The Washington Post（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-07T22:15:04.647503+00:00",
+    "source_kind": "press",
+    "body_text": "Experimental GLP-1 drug is more powerful than Zepbound, Eli Lilly says\nPeople on retatrutide lost about 15 more pounds on average than those who used Zepbound after 80 weeks, according to trial results released by the company.\nAn experimental GLP-1 drug has outperformed the popular weight-loss medication Zepbound in a Phase 3 trial, drugmaker Eli Lilly announced, potentially marking a shift in next-generation weight-loss drugs.\n出典: The Washington Post https://www.washingtonpost.com/health/2026/12/07/experimental-glp-1-drug-is-more-powerful-than-zepbound-eli-lilly-says/?utm_campaign=wp_main&utm_source=bluesky&utm_medium=social",
+    "topic": "healthcare",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 3.0,
+      "recency": 1.69,
+      "social": 2.44,
+      "total": 8.13,
+      "keywords": 1.0,
+      "rank_score": 8.43,
+      "engagement": {
+        "reactions": 3.5,
+        "likes": 3.91,
+        "total": 7.41
+      },
+      "final": 15.84
+    },
+    "social_uri": "at://did:plc:k5nskatzhyxersjilvtnz4lh/app.bsky.feed.post/3n44ebgkhfr2e",
+    "social_count": 20
+  },
+  "script": {
+    "hook": "新型肥胖症治療薬の治験結果",
+    "news_points": [
+      "米製薬大手イーライリリーは、開発中のGLP-1受容体作動薬「レタトルチド」の治験結果を発表した。",
+      "80週間の臨床試験で、既存の「ゼップバウンド」を上回る減重効果が確認されたとされている。"
+    ],
+    "key_figure": null,
+    "reactions": [
+      {
+        "id": "bsky:3n43kdipngx25",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Retatrutide users lost 25.7% of their weight after 80 weeks, versus 20.3% for Zepbound, Lilly says. The tradeoff: more patients stopped treatment over side effects.\n\n#EliLillyRetatrutide #ZepboundTrial",
+        "url": "https://bsky.app/profile/marketresearchintellect.com/post/3n43kdipngx25",
+        "author": "marketresearchintellect.com",
+        "posted_at": "2026-12-07T14:30:56.000Z",
+        "fetched_at": "2026-12-08T03:55:12.866079+00:00",
+        "translation_ja": "リリーによると、レタトルチドの利用者は80週間後に体重の25.7%が減少したのに対し、ゼップバウンドは20.3%だった。代償として、副作用のために治療を中止した患者が増えた。",
+        "stance": "mixed",
+        "context_ok": true,
+        "highlights": [
+          "25.7%"
+        ],
+        "engagement": 0,
+        "point": "効果と副作用のトレードオ",
+        "strong": true
+      },
+      {
+        "id": "bsky:3n4435abute26",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Eli Lilly announced that its experimental drug retatrutide cut weight 25.7% over 80 weeks, surpassing competitor Zepbound’s 20.3% in a head‑to‑head Phase 3 study.\n#business #retatrutide",
+        "url": "https://bsky.app/profile/6iccom.bsky.social/post/3n4435abute26",
+        "author": "6iccom.bsky.social",
+        "posted_at": "2026-12-07T19:31:38.601Z",
+        "fetched_at": "2026-12-08T03:55:12.866102+00:00",
+        "translation_ja": "イーライリリーは、第3相臨床試験の直接比較において、治験薬レタトルチドが80週間で25.7%の減量効果を記録し、競合のゼップバウンドの20.3%を上回ったと発表した。",
+        "stance": "positive",
+        "context_ok": true,
+        "highlights": [
+          "25.7%",
+          "20.3%"
+        ],
+        "engagement": 0,
+        "point": "既存薬を上回る減量効果",
+        "strong": true
+      },
+      {
+        "id": "bsky:3n43irkibua2w",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Retatrutide topped Zepbound in a head-to-head trial, so Lilly is now competing with its own cash cow, and winning.",
+        "url": "https://bsky.app/profile/nobullsnews.com/post/3n43irkibua2w",
+        "author": "nobullsnews.com",
+        "posted_at": "2026-12-07T14:03:00.847Z",
+        "fetched_at": "2026-12-08T03:55:12.866086+00:00",
+        "translation_ja": "レタトルチドは直接比較試験でゼップバウンドを上回った。リリーは自社のドル箱商品と競合し、そして勝利している。",
+        "stance": "positive",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0,
+        "point": "自社製品との競合",
+        "strong": false
+      }
+    ],
+    "summary_line": "海外では既存のゼップバウンドを上回る減量効果や副作用のトレードオフに意見が集中",
+    "title": "イーライリリーの新薬、既存薬を上回る効果",
+    "confidence": 0.95,
+    "usable": true,
+    "skip_reason": "",
+    "category": "ヘルスケア",
+    "impact": "",
+    "thumb_text": "新薬の減量効果が従来薬超え",
+    "thumb_style": "analysis",
+    "thumb_lead": "イーライリリー",
+    "thumb_quotes": [
+      "体重の25.7%が減少"
+    ]
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": true,
+      "detail": "日本0件 / 海外3件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "3件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    },
+    {
+      "name": "品質: 題材と反応の一致",
+      "passed": true,
+      "detail": "95/100点（合格70） 反応の訳文および論点ラベルはニュースの事実（レタトルチドの効果・副作用、ゼップバウンドとの比較、自社競合）に正確に噛み合っています。ただし1件目の論点ラベルの末尾が「トレードオ」と少し途切れている点に留意（typosで指摘）。"
+    },
+    {
+      "name": "品質: 誤字・不自然な表現",
+      "passed": true,
+      "detail": "70/100点（合格60） 重大1件・軽微1件 「新型肥胖症治療薬の治験結果」→「新型肥満症治療薬の治験結果」"
+    },
+    {
+      "name": "品質: サムネ文字とニュースの一致",
+      "passed": true,
+      "detail": "95/100点（合格70） タイトル、サムネのテキストともにイーライリリーの新薬が従来薬を超えたという事実を正確に伝えており、誤解を招く表現はありません。"
+    },
+    {
+      "name": "画像の権利",
+      "passed": true,
+      "detail": "4枚（CC BY 2.0, CC BY-SA 3.0, Public domain）"
+    },
+    {
+      "name": "尺（暴走防止の上限）",
+      "passed": true,
+      "detail": "55.6秒"
+    },
+    {
+      "name": "品質: 字幕の崩れ",
+      "passed": true,
+      "detail": "100/100点（合格70）"
+    },
+    {
+      "name": "品質: 声の崩れ",
+      "passed": true,
+      "detail": "100/100点（合格70）"
+    },
+    {
+      "name": "音声",
+      "passed": true,
+      "detail": "VOICEVOX"
+    }
+  ],
+  "status": "uploaded",
+  "skip_reason": "",
+  "video_path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T125149/video.mp4",
+  "youtube_video_id": "KvVVHfzaQX8",
+  "thumbnail_path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T125149/thumbnail.png",
+  "thumbnail_note": "設定済み",
+  "description": "海外では既存のゼップバウンドを上回る減量効果や副作用のトレードオフに意見が集中\n\n■ニュースの出典\nThe Washington Post（Bluesky公式アカウント）: https://www.washingtonpost.com/health/2026/12/07/experimental-glp-1-drug-is-more-powerful-than-zepbound-eli-lilly-says/?utm_campaign=wp_main&utm_source=bluesky&utm_medium=social\n\n■紹介した反応（引用元）\n1. [海外] https://bsky.app/profile/marketresearchintellect.com/post/3n43kdipngx25\n2. [海外] https://bsky.app/profile/6iccom.bsky.social/post/3n4435abute26\n3. [海外] https://bsky.app/profile/nobullsnews.com/post/3n43irkibua2w\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星、VOICEVOX:No.7、VOICEVOX:WhiteCUL、VOICEVOX:春日部つむぎ\n\n■画像\n・Lilly - Building 44.jpg / Paul Sableman / CC BY 2.0 / https://commons.wikimedia.org/wiki/File:Lilly_-_Building_44.jpg\n・Pano-bayer-leverkusen.jpg / A.Savin / CC BY-SA 3.0 / https://commons.wikimedia.org/wiki/File:Pano-bayer-leverkusen.jpg\n・Clinical Trial Admissions Coordinator with Study Volunteer (45116549061).jpg / NIAID / CC BY 2.0 / https://commons.wikimedia.org/wiki/File:Clinical_Trial_Admissions_Coordinator_with_Study_Volunteer_(45116549061).jpg\n・Eli Lilly and Company.svg / Eli Lilly and Company, converted to PNG by Huwmanbeing / Public domain / https://commons.wikimedia.org/wiki/File:Eli_Lilly_and_Company.svg\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #ヘルスケア #海外の反応",
+  "candidates": [
+    {
+      "id": "bsky:3n44es6h6d22e",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "I am part of the drug trial for this and I currently weigh 6 pounds.",
+      "url": "https://bsky.app/profile/harmlessavocado.bsky.social/post/3n44es6h6d22e",
+      "author": "harmlessavocado.bsky.social",
+      "posted_at": "2026-12-07T22:24:26.612Z",
+      "fetched_at": "2026-12-08T03:55:12.337041+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 3,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n44d277krs2q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "So retatrutide is going to be one of the biggest drugs of all time alongside tirzepatide. \n\nEli Lilly instead of being satisfied with that said what if we TRIPLED DOWN and went even further?? \n\nThese trials alone will probably cost 20-25 BILLION to complete.",
+      "url": "https://bsky.app/profile/rnflex.bsky.social/post/3n44d277krs2q",
+      "author": "rnflex.bsky.social",
+      "posted_at": "2026-12-07T21:53:08.363Z",
+      "fetched_at": "2026-12-08T03:55:12.866030+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 12,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43osf66mc2n",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "JUST IN: Eli Lilly to seek FDA approval for its next-generation weight loss drug, retatrutide, in early 2027.",
+      "url": "https://bsky.app/profile/polymarket.extwitter.link/post/3n43osf66mc2n",
+      "author": "polymarket.extwitter.link",
+      "posted_at": "2026-12-07T15:50:51.245102+00:00",
+      "fetched_at": "2026-12-08T03:55:12.866071+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43vilepppd2",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Eli Lilly says its next-generation weight loss drug beat Zepbound in head-to-head clinical trial\nabc7chicago.com/story/eli-li…",
+      "url": "https://bsky.app/profile/chicagonewsbot.bertshouse.social.ap.brid.gy/post/3n43vilepppd2",
+      "author": "chicagonewsbot.bertshouse.social.ap.brid.gy",
+      "posted_at": "2026-12-07T17:50:29.000Z",
+      "fetched_at": "2026-12-08T03:55:12.866075+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43kdipngx25",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Retatrutide users lost 25.7% of their weight after 80 weeks, versus 20.3% for Zepbound, Lilly says. The tradeoff: more patients stopped treatment over side effects.\n\n#EliLillyRetatrutide #ZepboundTrial",
+      "url": "https://bsky.app/profile/marketresearchintellect.com/post/3n43kdipngx25",
+      "author": "marketresearchintellect.com",
+      "posted_at": "2026-12-07T14:30:56.000Z",
+      "fetched_at": "2026-12-08T03:55:12.866079+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43irkibua2w",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Retatrutide topped Zepbound in a head-to-head trial, so Lilly is now competing with its own cash cow, and winning.",
+      "url": "https://bsky.app/profile/nobullsnews.com/post/3n43irkibua2w",
+      "author": "nobullsnews.com",
+      "posted_at": "2026-12-07T14:03:00.847Z",
+      "fetched_at": "2026-12-08T03:55:12.866086+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43bvqn3jp2g",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Eli Lilly&#8217;s retatrutide beats its own Zepbound with 25.7% weight loss #Glp #EliLilly #Zepbound",
+      "url": "https://bsky.app/profile/martincid.com/post/3n43bvqn3jp2g",
+      "author": "martincid.com",
+      "posted_at": "2026-12-07T12:00:04.851510Z",
+      "fetched_at": "2026-12-08T03:55:12.866094+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n4435abute26",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Eli Lilly announced that its experimental drug retatrutide cut weight 25.7% over 80 weeks, surpassing competitor Zepbound’s 20.3% in a head‑to‑head Phase 3 study.\n#business #retatrutide",
+      "url": "https://bsky.app/profile/6iccom.bsky.social/post/3n4435abute26",
+      "author": "6iccom.bsky.social",
+      "posted_at": "2026-12-07T19:31:38.601Z",
+      "fetched_at": "2026-12-08T03:55:12.866102+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43g33byok23",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "$LLY plans to expand its obesity drug portfolio as retatrutide outperforms Zepbound and the global market continues to grow. notreload.xyz/xy/retatruti...",
+      "url": "https://bsky.app/profile/notreload.bsky.social/post/3n43g33byok23",
+      "author": "notreload.bsky.social",
+      "posted_at": "2026-12-07T13:14:39.291Z",
+      "fetched_at": "2026-12-08T03:55:12.866106+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43l3ofktb2q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Lilly plans to file for Food and Drug Administration approval of the drug for obesity in the first quarter of 2027. ",
+      "url": "https://bsky.app/profile/some-news.bsky.social/post/3n43l3ofktb2q",
+      "author": "some-news.bsky.social",
+      "posted_at": "2026-12-07T14:44:27.939752+00:00",
+      "fetched_at": "2026-12-08T03:55:13.239424+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n44ojppuis2k",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "礼来（Eli Lilly）周一在波士顿举行五年来首次投资者“创新日”，其披露公司研发投入自2021年以来暴增92%至每年逾130亿美元，正将降糖减重王牌药Mounjaro与Zepbound带来的逾1000亿美元累计营收，全面投入阿尔茨海默病预防、戒瘾及癌症与黄斑变性细胞重编程等高难度“治愈型”疗法研发。目前礼来约三分之二在研管线已分布在肥胖症之外，以提前对冲约十年后GLP-1重磅专利悬崖的冲击\n来源：Bloomberg",
+      "url": "https://bsky.app/profile/fingraph.bsky.social/post/3n44ojppuis2k",
+      "author": "fingraph.bsky.social",
+      "posted_at": "2026-12-08T01:18:40.151Z",
+      "fetched_at": "2026-12-08T03:55:13.239455+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43jlli4f22e",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Lilly’s highly anticipated GLP-1 drug retatrutide helped people with Type 2 diabetes lose up to 60 pounds, or about 23% of their body weight, according to late-stage trial results published Tuesday in The Lancet. \n\n share.google/9dqOxxP3kTe8...",
+      "url": "https://bsky.app/profile/helpyougetgains.bsky.social/post/3n43jlli4f22e",
+      "author": "helpyougetgains.bsky.social",
+      "posted_at": "2026-12-07T14:17:34.362Z",
+      "fetched_at": "2026-12-08T03:55:13.735248+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2,
+      "point": "",
+      "strong": false
+    },
+    {
+      "id": "bsky:3n43kimpohs2z",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Lilly's retatrutide beat Zepbound head-to-head in a Phase 3 obesity trial with 25.7% weight loss, building its next-gen case.\n\nendpoints.news/lilly-builds...",
+      "url": "https://bsky.app/profile/endpts.com/post/3n43kimpohs2z",
+      "author": "endpts.com",
+      "posted_at": "2026-12-07T14:33:48.739Z",
+      "fetched_at": "2026-12-08T03:55:13.735278+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false
+    }
+  ],
+  "assets": [
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T125149/asset_904b9a13a0.jpg",
+      "kind": "photo",
+      "title": "Lilly - Building 44.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lilly_-_Building_44.jpg",
+      "author": "Paul Sableman",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "famous": false
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T125149/asset_a44b88288f.jpg",
+      "kind": "photo",
+      "title": "Pano-bayer-leverkusen.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pano-bayer-leverkusen.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "famous": false
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T125149/asset_7338d1b84d.jpg",
+      "kind": "photo",
+      "title": "Clinical Trial Admissions Coordinator with Study Volunteer (45116549061).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Clinical_Trial_Admissions_Coordinator_with_Study_Volunteer_(45116549061).jpg",
+      "author": "NIAID",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "famous": false
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-08T125149/logo_6466381fe7.png",
+      "kind": "logo",
+      "title": "Eli Lilly and Company.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eli_Lilly_and_Company.svg",
+      "author": "Eli Lilly and Company, converted to PNG by Huwmanbeing",
+      "license": "Public domain",
+      "license_url": "",
+      "famous": false
+    }
+  ],
+  "audio": {
+    "style": "pop",
+    "bpm": 146,
+    "key": "D",
+    "progression": [
+      0,
+      9,
+      5,
+      7,
+      0,
+      9,
+      5,
+      7
+    ],
+    "source": "generated-in-repo (CC0)",
+    "bgm_volume": 0.16
+  },
+  "topic": "healthcare"
+}
