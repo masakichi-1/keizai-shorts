@@ -62,7 +62,7 @@ def test_online_path_dry_run(tmp_path, monkeypatch):
                       gemini_api_key="x", voicevox_url="http://127.0.0.1:9")
     rec = pipeline.run(s)
     assert rec.status == "rendered", rec.skip_reason
-    assert rec.topic == "monetary" and rec.script.category == "金融政策"
+    assert rec.topic == "monetary" and rec.script.category != "金融政策"  # ジャンル名は出さない
     assert rec.news.attention.get("final") is not None
     seen = json.loads((tmp_path / "l" / "seen.json").read_text())
     assert seen["boj1"]["status"] == "rendered"

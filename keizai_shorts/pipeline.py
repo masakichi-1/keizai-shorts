@@ -190,8 +190,8 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         confidence=float(raw.get("confidence") or 0),
         usable=bool(raw.get("usable", False)),
         skip_reason=raw.get("skip_reason", ""),
-        # 左上の◆ラベルはジャンル名（決まらないときだけ LLM の短いラベル）
-        category=((topic or {}).get("label") or raw.get("category") or "").strip()[:8],
+        # 左上の◆ラベルは話題の短いラベル（例: 利上げ）。ジャンル名（為替・ヘルスケア等）は出さない（12/8 ユーザー決定）
+        category=(raw.get("category") or "").strip()[:8],
         impact=(raw.get("impact") or "").strip(),
         thumb_text=_thumb_text(raw),
         thumb_style=(raw.get("thumb_style") or "analysis").strip(),
@@ -512,13 +512,9 @@ def rank_today(s: Settings, sources_cfg: dict, topics_cfg: list[dict], ledger: L
         it.topic = t["key"] if t else ""
     # 一般報道は、どれかの経済ジャンルに当てはまるものだけ（事件・芸能などを除く）
     items = [it for it in items if it.source_kind != "press" or (it.topic and tp.economic_enough(it))]
-    bal = sources_cfg.get("topic_balance", {})
-    recent = tp.recent_topics(s.ledger_dir, bal.get("recent_runs", 4))
-    per = bal.get("penalty_per_recent", 0.5)
     return news_src.pick_candidates(
         items, ledger.skip_ids(), sources_cfg["priority_keywords"], sources_cfg["skip_keywords"],
         s.max_news_age_hours, trending_titles=trending,
-        topic_bonus=lambda it: -tp.balance_penalty(it.topic, recent, per),
         used_titles=attention.recent_titles(s.ledger_dir),
     )[:top]
 
@@ -656,7 +652,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         side = ("国内外の反応" if {r.side for r in script.reactions} == {"jp", "overseas"}
                 else "日本の反応" if script.reactions and script.reactions[0].side == "jp" else "海外の反応")
         thumb = render_thumbnail(workdir / "thumbnail.png", font, script.thumb_text, script.thumb_style, side,
-                                 script.category, pick_subject(script.thumb_style, assets, logo, chart),
+                                 "", pick_subject(script.thumb_style, assets, logo, chart),
                                  logo=logo, lead=script.thumb_lead, quotes=script.thumb_quotes)
         rec.thumbnail_path = str(thumb)
     except Exception as exc:  # サムネイルがなくても動画は出す（YouTube の自動サムネになる）
