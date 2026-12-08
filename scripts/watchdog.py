@@ -2,7 +2,7 @@
 
 GitHub の定時実行（produce、毎時17分）が起動しなかったときだけ、手動で produce を起動し直す。
 - produce が実行中・待機中なら何もしない
-- 直近70分以内に produce が起動していれば何もしない（品質チェックや重複で見送られた回も「起動した」扱い）
+- 今の枠（毎時15分以降）に produce が起動していれば何もしない（品質チェックや重複で見送られた回も「起動した」扱い）
 - 起動していなければ、台帳から「今1本作るべきか」（slot）を計算し、作るべきときだけ非公開で起動する
 
 使い方: python3 scripts/watchdog.py [--dry-run]   （gh CLI と、main を取り込んだ作業コピーが必要）
@@ -28,7 +28,8 @@ def gh(*args: str) -> str:
 
 def main(dry_run: bool = False) -> int:
     now = datetime.now(timezone.utc)
-    since = (now - timedelta(minutes=70)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # 45分の実行時に「17分の定時実行」だけを見る。1時間前に自分が起動した回は数えない（数えると1枠飛ばしてしまう）
+    since = (now - timedelta(minutes=35)).strftime("%Y-%m-%dT%H:%M:%SZ")
     runs = json.loads(gh(f"repos/{REPO}/actions/workflows/produce.yml/runs?per_page=20"))["workflow_runs"]
     active = [r for r in runs if r["status"] in ("queued", "in_progress", "waiting", "pending", "requested")]
     recent = [r for r in runs if r["created_at"] >= since]
