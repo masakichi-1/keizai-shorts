@@ -64,11 +64,6 @@ def test_same_story_not_repeated():
                               used_titles=["Jensen Huang unveils Nvidia AI chip roadmap"]) == []
 
 
-def test_balance_penalty_is_small_tiebreaker():
-    assert topics.balance_penalty("energy", ["energy", "energy", "fx"], 0.5) == 1.0
-    assert topics.balance_penalty("", ["energy"], 0.5) == 0
-
-
 def test_engagement_uses_likes():
     r = Reaction(id="1", platform="bluesky", lang="en", side="overseas", text="t", url="u", author="a",
                  posted_at="", fetched_at="", engagement=200)

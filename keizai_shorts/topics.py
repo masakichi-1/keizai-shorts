@@ -65,25 +65,3 @@ def gdelt_queries(topics: list[dict], per_query: int = 4) -> dict[str, str]:
 def _inner(expr: str) -> str:
     e = expr.strip()
     return e[1:-1] if e.startswith("(") and e.endswith(")") else e
-
-
-def recent_topics(ledger_dir: Path, n: int) -> list[str]:
-    """直近 n 回の制作済み（rendered/uploaded）のジャンル。新しい順。"""
-    files = sorted((ledger_dir / "runs").glob("*/*.json"), reverse=True)
-    out = []
-    for f in files:
-        try:
-            d = json.loads(f.read_text())
-        except Exception:
-            continue
-        if d.get("status") in ("rendered", "uploaded") and d.get("topic"):
-            out.append(d["topic"])
-            if len(out) >= n:
-                break
-    return out
-
-
-def balance_penalty(topic_key: str | None, recent: list[str], per_recent: float) -> float:
-    if not topic_key:
-        return 0.0
-    return per_recent * recent.count(topic_key)
