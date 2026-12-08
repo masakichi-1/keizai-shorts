@@ -1,0 +1,48 @@
+{
+  "run_id": "2026-12-08T234705",
+  "mode": "private",
+  "news": {
+    "id": "bn-72accc79d2",
+    "title": "TotalEnergies, Papua New Guinea partners to supply Japan's Marubeni with LNG for 15 years",
+    "summary": "TotalEnergies and its Papua New ​Guinea partners have agreed ‌to supply Japan's Marubeni with 900,000 tons ​of liquefied ​natural gas per year for ⁠15 years ​from the Papua LNG ​project, the French oil major said on Tuesday.",
+    "url": "https://reut.rs/4jK9iOK",
+    "source_name": "Reuters（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-08T11:30:22+00:00",
+    "source_kind": "press",
+    "body_text": "TotalEnergies, Papua New Guinea partners to supply Japan's Marubeni with LNG for 15 years\nTotalEnergies and its Papua New ​Guinea partners have agreed ‌to supply Japan's Marubeni with 900,000 tons ​of liquefied ​natural gas per year for ⁠15 years ​from the Papua LNG ​project, the French oil major said on Tuesday.\nTotalEnergies, Papua New Guinea partners to supply Japan's Marubeni with LNG for 15 years reut.rs/4jK9iOK\n出典: Reuters https://reut.rs/4jK9iOK",
+    "topic": "energy",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 3.0,
+      "recency": 1.81,
+      "social": 1.66,
+      "total": 7.47,
+      "keywords": 0.0,
+      "rank_score": 7.47,
+      "engagement": {
+        "reactions": 0.3,
+        "likes": 0.0,
+        "total": 0.3
+      },
+      "final": 7.77
+    },
+    "social_uri": "at://did:plc:jbvnehrrdqoulco4rf5gxg5r/app.bsky.feed.post/3n45qpjlbvl2b",
+    "social_count": 7,
+    "related_social_uris": []
+  },
+  "script": null,
+  "gates": [],
+  "status": "skipped",
+  "skip_reason": "反応候補が不足（日本0件 / 海外0件）",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "description": "",
+  "candidates": [],
+  "assets": [],
+  "audio": {},
+  "topic": "energy"
+}
