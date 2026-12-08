@@ -177,13 +177,10 @@ def pick_candidates(
         scored.append((s, it.published_at, it))
     scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
     # 同じ出来事を複数の媒体が出していたら、注目度がいちばん高い1件だけ残す（候補が同じ話題で埋まらないように）
-    from .gdelt import _sim, _tokens
+    from ..attention import same_event
     out: list[NewsItem] = []
-    kept: list[set[str]] = []
     for _, _, it in scored:
-        tk = _tokens(it.title)
-        if len(tk) >= 3 and any(_sim(tk, k) >= 0.5 for k in kept):
+        if any(same_event(it.title, k.title, 0.5) for k in out):
             continue
         out.append(it)
-        kept.append(tk)
     return out
