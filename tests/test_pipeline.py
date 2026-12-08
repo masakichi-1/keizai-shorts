@@ -131,17 +131,17 @@ def test_daily_videos_spread_over_the_day(tmp_path):
     assert status(tmp_path, at(12), 2)["due"] is False
 
 
-def test_up_to_twenty_reactions_split_between_sides():
+def test_up_to_forty_reactions_split_between_sides():
     news, _, raw = _cands()
     mk = lambda side, i: Reaction(id=f"{side}{i}", platform="bluesky", lang="ja" if side == "jp" else "en",
                                   side=side, text=f"反応 {side} {i} についての意見です", url="u", author="a",
                                   posted_at="", fetched_at="")
-    cands = [mk("jp", i) for i in range(14)] + [mk("overseas", i) for i in range(14)]
+    cands = [mk("jp", i) for i in range(26)] + [mk("overseas", i) for i in range(26)]
     raw = dict(raw, reactions=[{"id": c.id, "translation_ja": "訳", "context_ok": True} for c in cands])
     s = load_settings(offline=True)
     sc = to_script(raw, cands, news, s)
-    assert len(sc.reactions) == s.max_reactions_total == 20
-    assert sum(r.side == "jp" for r in sc.reactions) == 10
+    assert len(sc.reactions) == s.max_reactions_total == 40
+    assert sum(r.side == "jp" for r in sc.reactions) == 20
 
 
 def test_one_sided_summary_drops_the_japan_clause():
@@ -216,3 +216,23 @@ def test_unsupported_extras_are_removed_not_the_video():
     v3 = {"claims": [{"text": sc.hook, "supported": False}], "translations": [], "confidence": 0.9}
     _, v4 = remove_unsupported(sc, v3, 1)
     assert not gate_llm_verify(v4, 0.5).passed
+
+
+def test_point_cards_and_point_summaries():
+    from keizai_shorts.config import find_font
+    from keizai_shorts.render import build_segments
+    from keizai_shorts.visuals import name_card
+    import tempfile
+    news, cands, raw = _cands()
+    s = load_settings(offline=True)
+    sc = to_script(raw, cands, news, s)
+    assert {p["point"] for p in sc.point_summaries} == {"物価への影響", "住宅ローン"}
+    with tempfile.TemporaryDirectory() as d:
+        a = name_card(Path(d), "テスト", find_font(""))
+        segs = build_segments(news, sc, [a], Path(d), find_font(""), True, "VOICEVOX")
+    kinds = [g.kind for g in segs]
+    points = [g.narration for g in segs if g.kind == "point"]
+    assert points and points[0].startswith("まずは") and all(p.startswith("続いて") for p in points[1:2] if "物価" not in p)
+    # 論点ごとの整理がまとめで読まれる
+    assert any("住宅ローン：" in g.narration for g in segs if g.kind in ("summary", "news_cont"))
+    assert kinds.index("point") < kinds.index("reaction")

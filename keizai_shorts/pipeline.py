@@ -29,7 +29,7 @@ from .upload import access_token, build_metadata, set_thumbnail, upload
 
 log = logging.getLogger(__name__)
 JST = timezone(timedelta(hours=9))
-MAX_SECONDS = 600.0  # 尺は決めない（ユーザー決定 12/7）。暴走防止の上限だけ
+MAX_SECONDS = 600.0  # 目安は5分（ユーザー決定 12/8）。これは暴走防止の上限。短い回は見送らない
 
 
 # ---------- 収集 ----------
@@ -52,11 +52,15 @@ def collect_reactions(news: NewsItem, queries: dict, s: Settings, bsky: rx.Blues
         return [q.strip() for q in qs if q and q.strip()][:3]
 
     want = max(s.min_reactions_per_side, s.max_reactions_total) * 2  # 選別で減るので多めに集める
-    if bsky and bsky.ready and news.social_uri:
-        # 報道機関の投稿への返信・引用は、確実にそのニュースへの反応
-        direct = safe(bsky.replies_and_quotes, news.social_uri)
-        log.info("bluesky replies/quotes -> %d", len(direct))
-        out += direct
+    if bsky and bsky.ready and (news.social_uri or news.related_social_uris):
+        # 報道機関の投稿への返信・引用は、確実にそのニュースへの反応。同じ出来事を伝えた他社の投稿の分も集める
+        for uri in [news.social_uri, *news.related_social_uris][:6]:
+            if not uri:
+                continue
+            direct = safe(bsky.replies_and_quotes, uri)
+            log.info("bluesky replies/quotes %s -> %d", uri.rsplit("/", 1)[-1], len(direct))
+            out += direct
+        out = rx.dedupe(out)
     if bsky and bsky.ready:
         for lang, side, key in (("en", "overseas", "en_query"), ("ja", "jp", "ja_query")):
             got: list[Reaction] = []
@@ -119,6 +123,18 @@ def group_by_point(rs: list[Reaction]) -> list[Reaction]:
     for r in rs:
         order.setdefault(r.point, len(order))
     return sorted(rs, key=lambda r: order[r.point])
+
+
+def point_summaries(raw: dict, reactions: list[Reaction]) -> list[dict]:
+    """論点ごとの整理。実際に使う反応に付いた論点のものだけ、反応の並び順で。"""
+    order = list(dict.fromkeys(r.point for r in reactions if r.point))
+    got = {}
+    for it in raw.get("point_summaries") or []:
+        if isinstance(it, dict) and isinstance(it.get("point"), str) and isinstance(it.get("line"), str):
+            pt, line = it["point"].strip(), it["line"].strip()
+            if pt in order and line and pt not in got:
+                got[pt] = line
+    return [{"point": pt, "line": got[pt]} for pt in order if pt in got]
 
 
 def _thumb_lead(raw: dict) -> str:
@@ -195,6 +211,7 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         impact=(raw.get("impact") or "").strip(),
         thumb_text=_thumb_text(raw),
         thumb_style=(raw.get("thumb_style") or "analysis").strip(),
+        point_summaries=point_summaries(raw, reactions),
         thumb_lead=_thumb_lead(raw),
         thumb_quotes=thumb_quotes(raw, reactions),
     )
@@ -248,7 +265,7 @@ def remove_unsupported(script: Script, verify: dict, min_per_side: int) -> tuple
     if not bad and all(t.get("faithful", True) for t in verify.get("translations") or [] if isinstance(t, dict)):
         return script, verify
 
-    _orig_texts = [*script.news_points, script.summary_line, script.impact]
+    _orig_texts = [*script.news_points, script.summary_line, script.impact, *(p["line"] for p in script.point_summaries)]
 
     def hit(text: str) -> bool:
         n = _norm(text)
@@ -259,6 +276,8 @@ def remove_unsupported(script: Script, verify: dict, min_per_side: int) -> tuple
     points = [pt for pt in script.news_points if not hit(pt)]
     if points and len(points) < len(script.news_points):
         script = replace(script, news_points=points)
+    if any(hit(p["line"]) for p in script.point_summaries):
+        script = replace(script, point_summaries=[p for p in script.point_summaries if not hit(p["line"])])
     if hit(script.summary_line):
         sides = {r.side for r in script.reactions}
         who = "国内外" if sides == {"jp", "overseas"} else "日本" if sides == {"jp"} else "海外"
@@ -289,7 +308,9 @@ def remove_unsupported(script: Script, verify: dict, min_per_side: int) -> tuple
 def _with_reactions(script: Script, reactions: list[Reaction]) -> Script:
     from dataclasses import replace
     quotes = [q for q in script.thumb_quotes if any(q in (r.translation_ja or r.text) for r in reactions)]
-    return replace(script, reactions=reactions, thumb_quotes=quotes)
+    points = {r.point for r in reactions}
+    ps = [p for p in script.point_summaries if p["point"] in points]
+    return replace(script, reactions=reactions, thumb_quotes=quotes, point_summaries=ps)
 
 
 def verified_people(raw: dict, news: NewsItem, reactions: list[Reaction] | None = None) -> list[dict]:
@@ -536,7 +557,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
         raw_cands = collect_reactions(news, llm.search_queries(news), s, bsky)
     cands = gates.filter_candidates(raw_cands, banned)
     log.info("reactions for %r: %d collected, %d usable", news.title[:60], len(raw_cands), len(cands))
-    cands = [r for r in cands if r.side == "jp"][:40] + [r for r in cands if r.side == "overseas"][:40]
+    cands = [r for r in cands if r.side == "jp"][:60] + [r for r in cands if r.side == "overseas"][:60]
     rec.candidates = cands
     if not enough_for(news, cands, s.min_reactions_per_side):
         rec.status = "skipped"

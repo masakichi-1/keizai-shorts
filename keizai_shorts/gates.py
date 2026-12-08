@@ -94,7 +94,8 @@ def has_investment_advice(text: str) -> bool:
 
 def script_texts(s: Script) -> list[str]:
     t = [s.hook, *s.news_points, s.summary_line, getattr(s, "impact", ""), s.title, s.category,
-         getattr(s, "thumb_text", ""), getattr(s, "thumb_lead", "")]
+         getattr(s, "thumb_text", ""), getattr(s, "thumb_lead", ""),
+         *(p.get("line", "") for p in getattr(s, "point_summaries", []) or [])]
     if s.key_figure:
         t += [s.key_figure.get("label", ""), s.key_figure.get("value", ""), s.key_figure.get("change", "")]
     return t
@@ -203,7 +204,7 @@ def gate_lengths(s: Script, reactions: list[Reaction]) -> GateResult:
     bad = []
     if not s.hook or len(s.hook) > LIMITS["hook"]:
         bad.append("hook")
-    if not (1 <= len(s.news_points) <= 5) or any(len(p) > LIMITS["news_point"] for p in s.news_points):
+    if not (1 <= len(s.news_points) <= 8) or any(len(p) > LIMITS["news_point"] for p in s.news_points):
         bad.append("news_points")
     if not s.summary_line or len(s.summary_line) > LIMITS["summary_line"]:
         bad.append("summary_line")
@@ -211,6 +212,8 @@ def gate_lengths(s: Script, reactions: list[Reaction]) -> GateResult:
         bad.append("title")
     if len(getattr(s, "impact", "")) > LIMITS["impact"]:
         bad.append("impact")
+    if any(len(p.get("line", "")) > LIMITS["summary_line"] for p in getattr(s, "point_summaries", []) or []):
+        bad.append("point_summaries")
     bad += [r.id for r in reactions if len(r.translation_ja) > LIMITS["translation"]]
     if bad:
         return GateResult("文字数", False, f"範囲外: {bad}")

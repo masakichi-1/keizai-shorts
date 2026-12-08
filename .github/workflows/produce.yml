@@ -43,7 +43,7 @@ jobs:
     # 手動実行はいつでも。定時実行は「今の枠でまだ出していない」ときだけ
     if: github.event_name == 'workflow_dispatch' || needs.slot.outputs.due == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     services:
       voicevox:
         image: voicevox/voicevox_engine:cpu-latest
