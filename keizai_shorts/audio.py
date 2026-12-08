@@ -376,7 +376,7 @@ def make_sfx(kinds: list[tuple[str, str]], starts: list[float], seconds: float, 
         if kind == "hook":
             _add(track, sfx_whoosh(rng), at, 0.5)
             _add(track, sfx_stab(), at + int(0.12 * SR), 0.55)
-        elif kind == "news":
+        elif kind in ("news", "point"):
             _add(track, sfx_whoosh(rng, 0.3), at, 0.45)
         elif kind == "reaction":
             _add(track, sfx_pop(high=(side == "overseas")), at, 0.6)

@@ -180,7 +180,11 @@ def pick_candidates(
     from ..attention import same_event
     out: list[NewsItem] = []
     for _, _, it in scored:
-        if any(same_event(it.title, k.title, 0.5) for k in out):
+        twin = next((k for k in out if same_event(it.title, k.title, 0.5)), None)
+        if twin is not None:
+            # 同じ出来事の別の報道投稿は、反応を集める先として残す
+            if it.social_uri and it.social_uri != twin.social_uri and it.social_uri not in twin.related_social_uris:
+                twin.related_social_uris.append(it.social_uri)
             continue
         out.append(it)
     return out

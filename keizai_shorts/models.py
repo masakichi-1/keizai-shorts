@@ -20,6 +20,7 @@ class NewsItem:
     attention: dict = field(default_factory=dict)  # その日の注目度の内訳
     social_uri: str = ""  # Bluesky の報道投稿（返信・引用を反応として集める）
     social_count: int = 0  # その投稿のいいね・リポスト・返信・引用の合計
+    related_social_uris: list = field(default_factory=list)  # 同じ出来事を伝えた他の報道投稿（その返信・引用も反応にする）
 
     def source_text(self) -> str:
         """事実確認の照合対象になるテキスト。"""
@@ -72,6 +73,7 @@ class Script:
     impact: str = ""  # 株価・為替・経済への影響の一言（断定・投資助言なし）
     thumb_text: str = ""  # サムネイルの大きな文字（5〜12字）
     thumb_style: str = "analysis"  # alert / policy / analysis
+    point_summaries: list = field(default_factory=list)  # まとめで読む論点ごとの整理 [{"point", "line"}]
     thumb_lead: str = ""  # サムネの黄色い帯の1行目（何の話か。黒字）
     thumb_quotes: list = field(default_factory=list)  # サムネの白い札に出す反応の一言（実際の反応の文の一部だけ）
 

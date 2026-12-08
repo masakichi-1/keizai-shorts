@@ -130,8 +130,12 @@ class Bluesky:
             return []
         posts: list[dict] = []
         try:
-            th = self._get("app.bsky.feed.getPostThread", uri=uri, depth=1, parentHeight=0)
-            posts += [r["post"] for r in (th.get("thread") or {}).get("replies", []) if r.get("post")]
+            th = self._get("app.bsky.feed.getPostThread", uri=uri, depth=2, parentHeight=0)
+            for r in (th.get("thread") or {}).get("replies", []) or []:
+                if r.get("post"):
+                    posts.append(r["post"])
+                # 返信への返信も、多くはニュースそのものへの意見（話がずれたものは台本の段階で外す）
+                posts += [rr["post"] for rr in r.get("replies", []) or [] if rr.get("post")]
         except Exception as exc:
             log.warning("bluesky thread failed: %s", exc)
         try:

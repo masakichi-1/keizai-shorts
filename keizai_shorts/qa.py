@@ -58,7 +58,7 @@ def qa_payload(news: NewsItem, s: Script) -> tuple[str, str]:
         "title": s.title, "thumb_text": s.thumb_text, "thumb_lead": s.thumb_lead, "thumb_quotes": s.thumb_quotes, "hook": s.hook, "news_points": s.news_points,
         "reactions": [{"original": r.text[:400], "translation_ja": r.translation_ja, "point": r.point}
                       for r in s.reactions],
-        "summary_line": s.summary_line, "impact": s.impact,
+        "summary_line": s.summary_line, "point_summaries": s.point_summaries, "impact": s.impact,
     }
     return source, json.dumps(body, ensure_ascii=False, indent=1)
 

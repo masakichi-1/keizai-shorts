@@ -291,6 +291,21 @@ def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, bord
 
 # ---------------- 画面の組み立て ----------------
 
+def point_card(c: Canvas, point: str, color) -> None:
+    """論点の区切りの見出し（中央に大きく）。"""
+    text = "論点：" + point
+    size = 88
+    f = c.font(size)
+    while c.d.textlength(text, font=f) > W - 2 * MARGIN - 120 and size > 48:
+        size -= 6
+        f = c.font(size)
+    w = int(c.d.textlength(text, font=f))
+    x0, y0 = (W - w) // 2 - 60, H // 2 - size // 2 - 40
+    c.d.rectangle([x0 + 10, y0 + 10, x0 + w + 130, y0 + size + 90], fill=(0, 0, 0, 150))
+    c.d.rectangle([x0, y0, x0 + w + 120, y0 + size + 80], fill=color)
+    c.text((x0 + 60, y0 + 30), text, size, (255, 255, 255), bold=True)
+
+
 def react_layers(assets: list[Asset], chart: Asset | None, side_index: int) -> tuple[Asset, Asset]:
     """反応パートの (中央, 背景)。中央はグラフ（あれば）か写真、背景は中央と違う写真・図。"""
     photos = [a for a in assets if a.kind == "photo"]
@@ -363,8 +378,18 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
     for si, side in enumerate(order):
         # 前（中央）はグラフか写真、後ろ（ぼかし）は別の素材にして、2層がはっきり違うようにする
         front, rear = react_layers(assets, chart, si)
+        prev_point = None
         for k, r in enumerate(sides[side]):
             label = "国内の反応" if side == "jp" else "海外の反応"  # 件数（2/4 など）は出さない（ユーザー要望 12/7）
+            point = getattr(r, "point", "")
+            if point and point != prev_point:
+                # 論点の区切り: 「まずは〇〇について」と見出しを出してから、その論点の反応を続ける
+                c = react_canvas(front, rear, label)
+                point_card(c, point, BLUE if side == "overseas" else GREEN)
+                lead = "まずは" if prev_point is None else "続いて"
+                segs.append(Segment("point", save(c), f"{lead}、{point}についての声です。", 1.8, side,
+                                    screen_text="論点：" + point))
+            prev_point = point or prev_point
             c = react_canvas(front, rear, label)
             main = drawable(r.translation_ja or r.text, font_path)  # 絵文字などフォントにない文字は画面にだけ出さない
             sub = (f"原文: {r.text}\n" if r.translation_ja else "") + \
@@ -387,6 +412,11 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
     # まとめ（ニュース紹介と同じ画面構成で、字幕にまとめの一言）
     chunks = chunk_subtitles(probe, script.summary_line)
     # 株価・為替・経済への影響の一言（断定なし）も、まとめに続けて字幕と読み上げで入れる
+    # 論点ごとの整理（どの論点でどんな意見が多かったか）
+    shown = [g.screen_text.removeprefix("論点：") for g in segs if g.kind == "point"]
+    for ps in sorted(getattr(script, "point_summaries", []) or [],
+                     key=lambda p: shown.index(p["point"]) if p["point"] in shown else len(shown)):
+        chunks += chunk_subtitles(probe, f"{ps['point']}：{ps['line']}")
     if getattr(script, "impact", ""):
         chunks += chunk_subtitles(probe, script.impact)
     for j, chunk in enumerate(chunks):
