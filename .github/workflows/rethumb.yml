@@ -41,7 +41,7 @@ jobs:
           VIDEO_ID: ${{ inputs.video_id }}
         run: |
           if [ -n "$VIDEO_ID" ]; then
-            python -m keizai_shorts rethumb --video-id "$VIDEO_ID"
+            python -m keizai_shorts rethumb --video-id "$VIDEO_ID" --preview
           else
             python -m keizai_shorts rethumb --pending --limit 2
           fi

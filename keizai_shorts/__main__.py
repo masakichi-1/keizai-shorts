@@ -32,6 +32,7 @@ def main(argv=None) -> int:
     rt.add_argument("--video-id", default="")
     rt.add_argument("--pending", action="store_true", help="未設定（回数制限など）のものを付け直す")
     rt.add_argument("--limit", type=int, default=2)
+    rt.add_argument("--preview", action="store_true", help="縮小画像をログに出す")
     rt.add_argument("--ledger", type=Path, default=ROOT / "ledger")
     rt.add_argument("--out", type=Path, default=Path("out/rethumb"))
     args = ap.parse_args(argv)
@@ -58,6 +59,13 @@ def main(argv=None) -> int:
             png = rebuild(rec, work, find_font(s.font_path), llm)
             note = set_thumbnail(rec["youtube_video_id"], png, token)
             print(f"rethumb {rec['youtube_video_id']}: {note} ({png})")
+            if args.preview:  # 手動実行の確認用: 縮小した画像をログに出す（成果物を取り出せない環境でも見られるように）
+                import base64
+                import io
+                from PIL import Image
+                buf = io.BytesIO()
+                Image.open(png).convert("RGB").resize((640, 360)).save(buf, "JPEG", quality=70)
+                print("PREVIEW_BEGIN " + base64.b64encode(buf.getvalue()).decode() + " PREVIEW_END")
             rec["thumbnail_note"] = note if note == "設定済み" else note
             f.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
             if "429" in note:
