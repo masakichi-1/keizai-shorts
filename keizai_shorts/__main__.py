@@ -28,7 +28,41 @@ def main(argv=None) -> int:
     th = sub.add_parser("thumbnail", help="アップロード済みの動画にサムネイルを設定し直す")
     th.add_argument("--video-id", required=True)
     th.add_argument("--png", type=Path, required=True)
+    rt = sub.add_parser("rethumb", help="台帳の記録からサムネを作り直して設定する")
+    rt.add_argument("--video-id", default="")
+    rt.add_argument("--pending", action="store_true", help="未設定（回数制限など）のものを付け直す")
+    rt.add_argument("--limit", type=int, default=2)
+    rt.add_argument("--ledger", type=Path, default=ROOT / "ledger")
+    rt.add_argument("--out", type=Path, default=Path("out/rethumb"))
     args = ap.parse_args(argv)
+
+    if args.cmd == "rethumb":
+        import json
+        import os
+        from .config import find_font
+        from .llm import GeminiLLM
+        from .rethumb import rebuild, targets
+        from .upload import access_token, set_thumbnail
+        logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+        files = targets(args.ledger, args.video_id, args.pending, args.limit)
+        if not files:
+            print("rethumb: 対象なし")
+            return 0
+        s = load_settings()
+        llm = GeminiLLM(s.gemini_api_key, s.gemini_model) if s.gemini_api_key else None
+        token = access_token(os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"], os.environ["YT_REFRESH_TOKEN"])
+        for f in files:
+            rec = json.loads(f.read_text(encoding="utf-8"))
+            work = args.out / f.stem
+            work.mkdir(parents=True, exist_ok=True)
+            png = rebuild(rec, work, find_font(s.font_path), llm)
+            note = set_thumbnail(rec["youtube_video_id"], png, token)
+            print(f"rethumb {rec['youtube_video_id']}: {note} ({png})")
+            rec["thumbnail_note"] = note if note == "設定済み" else note
+            f.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+            if "429" in note:
+                break  # 回数制限中は次の実行で
+        return 0
 
     if args.cmd == "thumbnail":
         import os

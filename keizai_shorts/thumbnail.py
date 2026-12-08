@@ -145,6 +145,11 @@ def _background(subject: Asset | None, style: str) -> Image.Image:
     """上側の写真（全面）。人物は少し暗く・色を抑えて文字を立たせる。ロゴは白地の中央。"""
     img = Image.new("RGB", (TW, TH), (24, 26, 32))
     if subject is None or not Path(subject.path).exists():
+        # 主役がないときは、濃紺のグラデーションの無地（無関係な写真を出すよりよい）
+        d = ImageDraw.Draw(img)
+        for y in range(TH):
+            k = y / TH
+            d.line([(0, y), (TW, y)], fill=(int(10 + 20 * k), int(24 + 30 * k), int(70 + 60 * k)))
         return img
     if subject.kind == "logo":
         img = Image.new("RGB", (TW, TH), (245, 245, 247))
@@ -250,21 +255,19 @@ def render_thumbnail(out: Path, font_path: str, text: str, style: str, side_labe
 
 
 def pick_subject(style: str, assets: list[Asset], logo: Asset | None, chart: Asset | None) -> Asset | None:
-    """主役は1つ: 急変はチャート、政策は写真（人物・建物）、それ以外は企業ロゴ→写真→チャートの順。
-    社名カード（ロゴが見つからないときの自作の文字）は主役にしない。
-    本人確認できた有名人（有名な社長・総裁など）の写真があれば、型に関係なくそれを主役にする（ロゴは右上）。"""
+    """サムネの主役は1つ。ニュースとはっきり結びついたものだけを使う（12/8 改訂）:
+    本人確認できた有名人 → ニュースの中心の会社・組織の代表画像（Wikidata）→ 企業ロゴ → グラフ → なし（無地）。
+    画像検索で拾った写真（教会・スーパーなど話題とずれやすい）は主役にしない。社名カードも主役にしない。"""
     photos = [a for a in assets if a.kind != "generated"]
     famous = next((a for a in photos if getattr(a, "famous", False)), None)
     if famous is not None:
         return famous
+    entity = next((a for a in photos if getattr(a, "subject", False)), None)
     if logo is not None and logo.kind != "logo":
         logo = None
-    order = {
-        "alert": [chart, *photos, logo],
-        "policy": [*photos, logo, chart],
-        "analysis": [logo, *photos, chart],
-    }[style_of(style)]
-    return next((a for a in order if a is not None), assets[0] if assets else None)
+    if style_of(style) == "alert" and chart is not None:
+        return chart  # 急変はグラフが一番伝わる
+    return next((a for a in (entity, logo, chart) if a is not None), None)
 
 
 def thumb_text_ok(text: str) -> bool:
