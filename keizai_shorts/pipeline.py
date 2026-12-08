@@ -115,6 +115,7 @@ def _thumb_text(raw: dict) -> str:
 
 
 POINT_MAX = 12
+HOOK_MAX = 24  # gates.LIMITS["hook"] と同じ
 
 
 def group_by_point(rs: list[Reaction]) -> list[Reaction]:
@@ -195,9 +196,13 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         else:
             jp, ov = jp[:total], ov[:total]
     reactions = group_by_point(jp) + group_by_point(ov)
+    hook = (raw.get("hook") or "").strip()
+    if len(hook) > HOOK_MAX:  # 見出しが長すぎるときは、サムネの2行（事実確認の対象）を見出しにする
+        lead, main = _thumb_lead(raw), _thumb_text(raw)
+        hook = next((h for h in (f"{lead}、{main}" if lead else "", main) if h and len(h) <= HOOK_MAX), hook)
     kf = raw.get("key_figure")
     return Script(
-        hook=(raw.get("hook") or "").strip(),
+        hook=hook,
         news_points=[p.strip() for p in raw.get("news_points") or [] if isinstance(p, str) and p.strip()],
         key_figure=kf if isinstance(kf, dict) and kf.get("value") else None,
         reactions=reactions,
@@ -303,6 +308,33 @@ def remove_unsupported(script: Script, verify: dict, min_per_side: int) -> tuple
     log.info("removed unsupported parts: %d claims left unsupported, %d reactions dropped",
              len(still), len(script.reactions) - len(kept) if unfaithful and ok_sides else 0)
     return script, v
+
+
+def drop_number_mismatches(script: Script, news: NewsItem, min_per_side: int) -> Script:
+    """数字が出典（翻訳なら原文）にない部分だけを外す。外せない場所（見出し・サムネ等）はゲートで止まる。
+
+    - 翻訳に原文にない数字がある反応 → その側に min 件以上残るなら外す
+    - ニュースの説明・論点ごとの整理・影響の一言 → その文だけ外す（説明は1文以上残す）
+    """
+    from dataclasses import replace
+    from .gates import _source_numbers, numbers_in
+    src = _source_numbers(news.source_text())
+    ok = lambda text: all(n in src for n in numbers_in(text))
+    bad_r = {r.id for r in script.reactions if r.translation_ja
+             and not all(n in _source_numbers(r.text) for n in numbers_in(r.translation_ja))}
+    if bad_r:
+        kept = [r for r in script.reactions if r.id not in bad_r]
+        if all(sum(r.side == side for r in kept) >= min_per_side or not any(r.side == side for r in script.reactions)
+               for side in ("jp", "overseas")):
+            log.info("dropped %d reactions whose translation adds numbers", len(bad_r))
+            script = _with_reactions(script, kept)
+    points = [pt for pt in script.news_points if ok(pt)]
+    if points and len(points) < len(script.news_points):
+        script = replace(script, news_points=points)
+    script = replace(script, point_summaries=[p for p in script.point_summaries if ok(p["line"])])
+    if script.impact and not ok(script.impact):
+        script = replace(script, impact="")
+    return script
 
 
 def _with_reactions(script: Script, reactions: list[Reaction]) -> Script:
@@ -582,6 +614,7 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     verify = llm.verify(news, raw, script.reactions)
     script, verify = drop_flagged_reactions(script, verify, s.min_reactions_per_side)
     script, verify = remove_unsupported(script, verify, s.min_reactions_per_side)
+    script = drop_number_mismatches(script, news, s.min_reactions_per_side)
     script.summary_line = one_sided_summary(script.summary_line, script.reactions)  # 外した反応で片側になった場合
     rec.script = script
     desc = build_description(news, script, s.voicevox_credit)
