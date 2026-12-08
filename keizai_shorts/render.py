@@ -254,7 +254,7 @@ def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, bord
     x0 = (W - box_w) // 2
     y0 = max(180 if tag else 120, min(H - 60 - h, y_center - h // 2))
     if tag:  # 論点の小見出し（パネルの左上にくっつける）
-        tag = "論点：" + tag
+        tag = point_label(tag)
         tf = c.font(36)
         tw = int(c.d.textlength(tag, font=tf))
         c.d.rectangle([x0, y0 - 62, x0 + tw + 48, y0], fill=border)
@@ -291,9 +291,17 @@ def comment_panel(c: Canvas, text: str, sub: str = "", y_center: int = 500, bord
 
 # ---------------- 画面の組み立て ----------------
 
+def point_label(point: str) -> str:
+    """画面に出す論点の見出し。関連する声は「関連する声：〇〇」。"""
+    if point.startswith("関連"):
+        rest = point.removeprefix("関連：").removeprefix("関連する声").strip("：")
+        return "関連する声" + (f"：{rest}" if rest else "")
+    return "論点：" + point
+
+
 def point_card(c: Canvas, point: str, color) -> None:
     """論点の区切りの見出し（中央に大きく）。"""
-    text = "論点：" + point
+    text = point_label(point)
     size = 88
     f = c.font(size)
     while c.d.textlength(text, font=f) > W - 2 * MARGIN - 120 and size > 48:
@@ -387,8 +395,10 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
                 c = react_canvas(front, rear, label)
                 point_card(c, point, BLUE if side == "overseas" else GREEN)
                 lead = "まずは" if prev_point is None else "続いて"
-                segs.append(Segment("point", save(c), f"{lead}、{point}についての声です。", 1.8, side,
-                                    screen_text="論点：" + point))
+                said = (f"ここからは、{point.removeprefix('関連：')}についての関連する声です。"
+                        if point.startswith("関連") else f"{lead}、{point}についての声です。")
+                segs.append(Segment("point", save(c), said, 1.8, side,
+                                    screen_text=point_label(point)))
             prev_point = point or prev_point
             c = react_canvas(front, rear, label)
             main = drawable(r.translation_ja or r.text, font_path)  # 絵文字などフォントにない文字は画面にだけ出さない
@@ -413,7 +423,9 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
     chunks = chunk_subtitles(probe, script.summary_line)
     # 株価・為替・経済への影響の一言（断定なし）も、まとめに続けて字幕と読み上げで入れる
     # 論点ごとの整理（どの論点でどんな意見が多かったか）
-    shown = [g.screen_text.removeprefix("論点：") for g in segs if g.kind == "point"]
+    shown = [g.narration for g in segs if g.kind == "point"]
+    shown = [next((ps["point"] for ps in getattr(script, "point_summaries", []) or [] if ps["point"] in n), n)
+             for n in shown]
     for ps in sorted(getattr(script, "point_summaries", []) or [],
                      key=lambda p: shown.index(p["point"]) if p["point"] in shown else len(shown)):
         chunks += chunk_subtitles(probe, f"{ps['point']}：{ps['line']}")

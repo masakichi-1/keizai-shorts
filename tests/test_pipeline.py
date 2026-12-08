@@ -263,3 +263,17 @@ def test_long_hook_falls_back_to_thumbnail_lines():
     raw = dict(raw, hook="これはとても長すぎる見出しで二十四文字を軽く超えてしまう文章です", thumb_lead="日銀", thumb_text="利上げを決定")
     sc = to_script(raw, cands, news, load_settings(offline=True))
     assert sc.hook == "日銀、利上げを決定"
+
+
+def test_related_voices_go_last_under_their_own_heading():
+    from keizai_shorts.render import point_label
+    news, cands, raw = _cands()
+    items = [dict(it) for it in raw["reactions"]]
+    items[0]["related"] = True
+    items[0]["point"] = "エヌビディア株"
+    sc = to_script(dict(raw, reactions=items), cands, news, load_settings(offline=True))
+    r = next(x for x in sc.reactions if x.id == items[0]["id"])
+    assert r.related and r.point == "関連：エヌビディア株"
+    same_side = [x for x in sc.reactions if x.side == r.side]
+    assert same_side[-1].id == r.id
+    assert point_label(r.point) == "関連する声：エヌビディア株" and point_label("住宅ローン") == "論点：住宅ローン"

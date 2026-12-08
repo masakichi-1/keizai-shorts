@@ -45,6 +45,7 @@ class Reaction:
     engagement: int = 0  # いいね＋リポスト数など（注目度の計算にだけ使う）
     point: str = ""  # この反応が触れている論点の短いラベル（画面のパネル上に出す）
     strong: bool = False  # 論点をはっきり突いた反応（少し長めに表示する）
+    related: bool = False  # このニュースそのものではなく、同じ会社・テーマについての「関連する声」
 
     def display_author(self) -> str:
         labels = {
