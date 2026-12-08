@@ -2,7 +2,7 @@
 
 画面は2種類（動画編集スタイル仕様書に準拠）:
 - ニュース紹介パート: ぼかして暗くした背景 + 中央に大きな画像 + 下部に黄色太字・黒縁の字幕（1〜2行、ナレーションと同期）
-- 反応集パート: ぼかし背景 + 中央に画像 + 左上ピンクのカテゴリ + 右上ラベル + 青い太枠の白パネルにコメント1件
+- 反応集パート: ぼかし背景 + 中央に画像 + 右上ラベル（左上のラベルは出さない: 12/8 ユーザー決定） + 青い太枠の白パネルにコメント1件
 
 ズーム・回転・派手なトランジションは使わない。画像は visuals.py が選んだ権利的に安全なものだけ。
 """
@@ -189,10 +189,6 @@ def image_credit(c: Canvas, asset: Asset):
     c.d.text((W - w - 15, H - 34), s, font=f, fill=SUB)
 
 
-def category_label(c: Canvas, category: str):
-    c.text((40, 22), "◆" + category, 64, PINK, stroke=WHITE, stroke_w=7)
-
-
 def right_label(c: Canvas, label: str):
     f = c.font(48)
     w = c.d.textlength(label, font=f)
@@ -313,7 +309,6 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
                    voices: list[str] | None = None) -> list[Segment]:
     from .config import DISCLAIMER
 
-    category = (script.category or (script.key_figure or {}).get("label") or "経済ニュース")[:8]
     segs: list[Segment] = []
     cache: dict = {}
     n_assets = len(assets)
@@ -323,7 +318,6 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
         if key not in cache:
             cache[key] = base_frame(asset, IMG_BOX_NEWS)
         c = Canvas(font_path, cache[key])
-        category_label(c, category)
         image_credit(c, asset)
         logo_badge(c, logo)
         if sample:
@@ -335,7 +329,6 @@ def build_segments(news: NewsItem, script: Script, assets: list[Asset], workdir:
         if key not in cache:
             cache[key] = base_frame(front, IMG_BOX_REACT, rear=rear)
         c = Canvas(font_path, cache[key])
-        category_label(c, category)
         right_label(c, label)
         image_credit(c, front)
         if sample:
