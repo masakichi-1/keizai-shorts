@@ -44,7 +44,8 @@ def status(ledger_dir: Path, now: datetime | None = None, target: int | None = N
         except Exception:
             continue
         rid = d.get("run_id", "")
-        if not rid.startswith(today):
+        # 試作（dry-run）はアップロードしないので、その日の本数にも試行回数にも数えない
+        if not rid.startswith(today) or d.get("mode") == "dry-run":
             continue
         tries.add(rid)
         if d.get("status") in ("uploaded", "rendered"):

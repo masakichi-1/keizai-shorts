@@ -115,6 +115,9 @@ def test_daily_videos_spread_over_the_day(tmp_path):
     at = lambda h, m=10: datetime(2026, 12, 8, h, m, tzinfo=JST)
     assert status(tmp_path, at(5), 10)["due"] is False  # 時間帯の外
     assert status(tmp_path, at(6), 10) == {"target": 10, "allowed": 1, "done": 0, "tries": 0, "due": True}
+    (runs / "2026-12-08T010255-1.json").write_text(json.dumps({"run_id": "2026-12-08T010255", "mode": "dry-run",
+                                                                "status": "rendered"}))
+    assert status(tmp_path, at(6), 10)["done"] == 0  # 試作は数えない
     (runs / "2026-12-08T061001-1.json").write_text(json.dumps({"run_id": "2026-12-08T061001", "status": "uploaded"}))
     assert status(tmp_path, at(7), 10)["due"] is False  # 均等に配るので、まだ2本目は早い
     assert status(tmp_path, at(8), 10)["due"] is True
