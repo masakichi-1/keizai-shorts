@@ -77,8 +77,10 @@ def rebuild(rec: dict, workdir: Path, font: str, llm=None) -> Path:
     sides = {r.get("side") for r in s.get("reactions") or []}
     side = "国内外の反応" if sides == {"jp", "overseas"} else "日本の反応" if sides == {"jp"} else "海外の反応"
     style = s.get("thumb_style") or "analysis"
+    chosen = pick_subject(style, assets, logo, None)
+    log.info("rethumb subject=%r (%s) logo=%s", subj, chosen.title if chosen else "無地", bool(logo))
     return render_thumbnail(workdir / "thumbnail.png", font, s.get("thumb_text") or "", style, side, "",
-                            pick_subject(style, assets, logo, None), logo=logo,
+                            chosen, logo=logo,
                             lead=s.get("thumb_lead") or "", quotes=s.get("thumb_quotes") or [])
 
 
