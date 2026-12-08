@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -63,7 +64,9 @@ def engagement(cands: list[Reaction]) -> dict:
 def recent_titles(ledger_dir: Path, hours: int = 48, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(timezone.utc)
     out = []
-    for f in sorted((ledger_dir / "runs").glob("*/*.json"), reverse=True)[:40]:
+    # 1回の実行で最大5件試すので、直近の数十件だけだと48時間分を見落とす。直近2か月分のフォルダを見る
+    files = sorted((ledger_dir / "runs").glob("*/*.json"), reverse=True)[:600]
+    for f in files:
         try:
             d = json.loads(f.read_text())
         except Exception:
@@ -79,6 +82,51 @@ def recent_titles(ledger_dir: Path, hours: int = 48, now: datetime | None = None
     return out
 
 
+_WORD = re.compile(r"[a-z0-9][a-z0-9.%$]+")
+_STOP_EXTRA = set("view update exclusive analysis breaking live suddenly now least".split())
+
+
+def _words(title: str) -> set[str]:
+    """英語見出しの語。ハイフン・所有格で分けて、複数形の s を落とす（言い換えた見出しでも一致させるため）。"""
+    from .sources.gdelt import STOP
+    t = unicodedata.normalize("NFKC", title).lower().replace("’", "'")
+    t = re.sub(r"'s\b", "", t).replace("-", " ")
+    out = set()
+    for w in _WORD.findall(t):
+        if w in STOP or w in _STOP_EXTRA or len(w) <= 2:
+            continue
+        if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.add(w)
+    return out
+
+
+def _proper(title: str) -> set[str]:
+    """見出し中の固有名詞らしい語（文頭以外で大文字始まり）。全語が大文字始まりの見出しでは判別できないので空にする。"""
+    words = re.findall(r"[A-Za-z][A-Za-z0-9.&]+", unicodedata.normalize("NFKC", title).replace("\u2019", "'"))
+    words = [w for w in words if len(w) > 2]
+    caps = [w for w in words[1:] if w[0].isupper()]
+    if len(words) >= 4 and len(caps) >= 0.7 * (len(words) - 1):
+        return set()
+    out = {w.lower() for w in caps}
+    if words and words[0][0].isupper():
+        out.add(words[0].lower())  # 英語見出しは主語（社名など）から始まることが多い
+    return out
+
+
+def same_event(a: str, b: str, threshold: float = 0.6) -> bool:
+    """同じ出来事の見出しか。媒体ごとに言い回しが違うので、従来の一致率に加えて
+    「語が3つ以上重なり（うち固有名詞2つ以上）、一致率も0.35以上」なら同じとみなす
+    （例: Tesla, SpaceX end mega-merger talks / Tesla, SpaceX slam brakes on merger talks）。"""
+    ta, tb = _tokens(a), _tokens(b)
+    if len(ta) >= 3 and len(tb) >= 3 and _sim(ta, tb) >= threshold:
+        return True
+    wa, wb = _words(a), _words(b)
+    shared = wa & wb
+    if len(shared) < 3 or len(shared) / max(1, min(len(wa), len(wb))) < 0.35:
+        return False
+    return len(shared & _proper(a) & _proper(b)) >= 2
+
+
 def same_story(item: NewsItem, titles: list[str], threshold: float = 0.6) -> bool:
-    tk = _tokens(item.title)
-    return len(tk) >= 3 and any(_sim(tk, _tokens(t)) >= threshold for t in titles)
+    return any(same_event(item.title, t, threshold) for t in titles)

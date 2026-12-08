@@ -304,3 +304,18 @@ def test_gemini_waits_and_retries_when_every_model_is_busy(monkeypatch):
     monkeypatch.setattr(llm.time, "sleep", lambda s: None)
     g = llm.GeminiLLM("k", "a", fallbacks=("b",))
     assert g._call("x", "a") == {"ok": 1}
+
+
+def test_same_story_with_different_wording():
+    # 12/8: 同じ合併中止のニュースが媒体違いの見出しで2本アップロードされた
+    used = ["Tesla, SpaceX suddenly end mega-merger talks over valuation deadlock"]
+    for t in ["VIEW Tesla, SpaceX slam brakes on merger talks; Elon Musk's AI plans dented",
+              "Tesla and SpaceX call off a merger — at least for now"]:
+        assert ns.pick_candidates([_n("x", t, "3媒体が報道: a")], set(), CFG["priority_keywords"], [], 36, NOW,
+                                  used_titles=used) == []
+
+
+def test_different_events_are_not_merged():
+    assert not attention.same_event("Tesla, SpaceX end merger talks", "Tesla shares jump after record deliveries")
+    assert not attention.same_event("Fed holds interest rates steady, signals cuts later this year",
+                                    "ECB holds interest rates steady as inflation cools")
