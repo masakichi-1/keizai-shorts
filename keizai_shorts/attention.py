@@ -101,13 +101,13 @@ def _words(title: str) -> set[str]:
     return out
 
 
-def _proper(title: str) -> set[str]:
-    """見出し中の固有名詞らしい語（文頭以外で大文字始まり）。全語が大文字始まりの見出しでは判別できないので空にする。"""
+def _proper(title: str) -> set[str] | None:
+    """見出し中の固有名詞らしい語（大文字始まり）。全語が大文字始まりの見出しでは判別できないので None。"""
     words = re.findall(r"[A-Za-z][A-Za-z0-9.&]+", unicodedata.normalize("NFKC", title).replace("\u2019", "'"))
     words = [w for w in words if len(w) > 2]
     caps = [w for w in words[1:] if w[0].isupper()]
     if len(words) >= 4 and len(caps) >= 0.7 * (len(words) - 1):
-        return set()
+        return None
     out = {w.lower() for w in caps}
     if words and words[0][0].isupper():
         out.add(words[0].lower())  # 英語見出しは主語（社名など）から始まることが多い
@@ -117,7 +117,8 @@ def _proper(title: str) -> set[str]:
 def same_event(a: str, b: str, threshold: float = 0.6) -> bool:
     """同じ出来事の見出しか。媒体ごとに言い回しが違うので、従来の一致率に加えて
     「語が3つ以上重なり（うち固有名詞2つ以上）、一致率も0.35以上」なら同じとみなす
-    （例: Tesla, SpaceX end mega-merger talks / Tesla, SpaceX slam brakes on merger talks）。"""
+    （例: Tesla, SpaceX end mega-merger talks / Tesla, SpaceX slam brakes on merger talks）。
+    全語が大文字始まりの見出し（Title Case）は、もう一方の見出しで固有名詞を判定する。"""
     ta, tb = _tokens(a), _tokens(b)
     if len(ta) >= 3 and len(tb) >= 3 and _sim(ta, tb) >= threshold:
         return True
@@ -125,7 +126,11 @@ def same_event(a: str, b: str, threshold: float = 0.6) -> bool:
     shared = wa & wb
     if len(shared) < 3 or len(shared) / max(1, min(len(wa), len(wb))) < 0.35:
         return False
-    return len(shared & _proper(a) & _proper(b)) >= 2
+    pa, pb = _proper(a), _proper(b)
+    if pa is None and pb is None:
+        return False
+    proper = pa if pb is None else pb if pa is None else pa & pb
+    return len(shared & proper) >= 2
 
 
 def same_story(item: NewsItem, titles: list[str], threshold: float = 0.6) -> bool:

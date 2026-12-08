@@ -310,7 +310,8 @@ def test_same_story_with_different_wording():
     # 12/8: 同じ合併中止のニュースが媒体違いの見出しで2本アップロードされた
     used = ["Tesla, SpaceX suddenly end mega-merger talks over valuation deadlock"]
     for t in ["VIEW Tesla, SpaceX slam brakes on merger talks; Elon Musk's AI plans dented",
-              "Tesla and SpaceX call off a merger — at least for now"]:
+              "Tesla and SpaceX call off a merger — at least for now",
+              "Tesla and SpaceX End Merger Talks After Reaching Impasse"]:
         assert ns.pick_candidates([_n("x", t, "3媒体が報道: a")], set(), CFG["priority_keywords"], [], 36, NOW,
                                   used_titles=used) == []
 
