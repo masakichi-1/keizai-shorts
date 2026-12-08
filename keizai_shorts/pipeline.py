@@ -123,7 +123,7 @@ def group_by_point(rs: list[Reaction]) -> list[Reaction]:
     order: dict[str, int] = {}
     for r in rs:
         order.setdefault(r.point, len(order))
-    return sorted(rs, key=lambda r: order[r.point])
+    return sorted(rs, key=lambda r: (r.related, order[r.point]))  # 関連する声は最後
 
 
 def point_summaries(raw: dict, reactions: list[Reaction]) -> list[dict]:
@@ -172,6 +172,9 @@ def to_script(raw: dict, cands: list[Reaction], news: NewsItem, s: Settings, top
         point = item.get("point")
         r.point = point.strip()[:POINT_MAX] if isinstance(point, str) else ""
         r.strong = item.get("strong") is True
+        r.related = item.get("related") is True
+        if r.related:  # 関連する声は必ず「関連：」の論点にまとめる（このニュースへの反応と混ぜない）
+            r.point = r.point if r.point.startswith("関連") else ("関連：" + r.point if r.point else "関連する声")
         shown = r.translation_ja or r.text
         # 強調語は画面の文に実際に含まれる語だけ（引用文は変えない）
         r.highlights = [h for h in (item.get("highlights") or []) if isinstance(h, str) and h and h in shown][:3]

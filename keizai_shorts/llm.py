@@ -49,6 +49,8 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
 4. 皮肉・冗談・別の話題への返信など、本題への意見として文脈が確かでないものは context_ok=false にする（使われない）。
    **このニュースそのもの（同じ国・同じ会社・同じ出来事）についての投稿だけ**を選ぶ。似た話題でも別の国の中央銀行、別の会社、別の選挙などについての投稿は context_ok=false。
    ニュースの見出しを流しただけの投稿（【速報】・bot・報道機関の告知）や、AIの回答を貼っただけの投稿は「反応」ではないので選ばない。
+   例外: このニュースそのものへの反応が15件に満たないときだけ、**同じ会社・同じ中心テーマ（例: エヌビディア株、日銀の金融政策、円相場）**についての投稿を related=true として追加してよい（合計30〜40件の目安まで）。
+   related の反応は point を「関連：〇〇」（例: 関連：エヌビディア株）にして、このニュースへの反応とは別の論点にまとめ、後ろに並べる。別の会社・別の国・別のテーマは related でも不可。
 5. 個人攻撃・差別・誹謗中傷・誤情報を含む反応は選ばない。賛否の比率を恣意的に偏らせない。
 6. summary_line は、両側の反応があるときは国内外の受け止め方の違いを一言で（例:「日本では〇〇、海外では△△」）。片側の反応しかない場合はその側の傾向だけを一言で書き、もう一方（ない側）には触れない。断定的な予測や投資判断は書かない。
    title も同様に、片側しかないときは「国内外の反応」と書かず「海外の反応」などにする。
@@ -71,7 +73,7 @@ SCRIPT_PROMPT = """あなたは経済ニュースの「国内外の反応」横�
  "hook": "冒頭3秒の見出し（20字以内、疑問形可、煽りすぎない）",
  "news_points": ["何が起きたかを説明する文1（40字以内）", "文2（40字以内）"]（3〜8文。何が起きたか→背景・これまでの経緯→当事者の説明→今後の予定、の順。出典に書かれている範囲だけ）,
  "key_figure": {{"label": "数値の名前（例: 政策金利）", "value": "出典にある数値（例: 4.25%）", "change": "出典で確認できる変化だけ（例: +0.25%（3会合連続））。前回値や連続回数が出典に書かれていなければ空文字"}} または null,
- "reactions": [{{"id": "候補のid", "translation_ja": "翻訳（日本語原文なら空）", "stance": "positive|negative|neutral|mixed", "context_ok": true, "point": "論点ラベル（4〜10字）", "strong": false, "highlights": ["画面に出す文（翻訳、日本語原文ならその原文）にそのまま含まれる重要語を1〜2個（例: 住宅ローン更新、インフレ率3.1%）"]}}],
+ "reactions": [{{"id": "候補のid", "translation_ja": "翻訳（日本語原文なら空）", "stance": "positive|negative|neutral|mixed", "context_ok": true, "point": "論点ラベル（4〜10字。related なら「関連：〇〇」）", "related": false, "strong": false, "highlights": ["画面に出す文（翻訳、日本語原文ならその原文）にそのまま含まれる重要語を1〜2個（例: 住宅ローン更新、インフレ率3.1%）"]}}],
  "summary_line": "まとめの一言（45字以内）。反応が集中した論点を整理する",
  "point_summaries": [{{"point": "reactions で使った論点ラベル", "line": "その論点でどんな意見が多かったかの要約（45字以内。選んだ反応で裏付けられることだけ。賛否が分かれていればそう書く）"}}]（論点ごとに1つ、反応の並び順と同じ順）,
  "impact": "株価・為替・経済への影響の一言（40字以内、断定しない。裏付けがなければ空文字）",
@@ -106,6 +108,7 @@ VERIFY_PROMPT = """あなたは厳格なファクトチェッカーです。以�
 - claims: 台本の hook / news_points / key_figure / summary_line / point_summaries / impact / thumb_lead / thumb_text に含まれる事実の主張それぞれについて、出典テキストで裏付けられるか（supported）。意見・感想の要約（summary_line や point_summaries の「〜という声」など）は、反応一覧で裏付けられれば supported とする。
 - translations: 各反応の翻訳が原文の意味を変えていないか（faithful）。誇張・付け足し・省略による意味の変化があれば false。
 - relevance: 各反応が、このニュースそのもの（同じ国・同じ会社・同じ出来事）についての投稿か（about_this_news）。似た話題でも別の国・別の会社・別の出来事についての投稿なら false。
+  ただし related=true の反応は「関連する声」として出すので、同じ会社・同じ中心テーマについての投稿なら about_this_news=true とする（別の会社・別の国・別のテーマなら false）。
   あわせて、一般の人の感想・意見か（personal_opinion）。台本の point（論点ラベル）がその反応の内容と合っているか（point_ok）。
   ニュースの要約・見出し・関係者の発言の引用を流しただけの投稿、報道機関やbotの投稿なら false。
 - investment_advice: 台本全体が特定の金融商品の売買を勧める内容を含むなら true。
@@ -212,7 +215,8 @@ class GeminiLLM:
 
     def verify(self, news: NewsItem, script: dict, reactions: list[Reaction]) -> dict:
         rs = "\n".join(
-            json.dumps({"id": r.id, "original": r.text, "translation_ja": r.translation_ja, "point": r.point}, ensure_ascii=False)
+            json.dumps({"id": r.id, "original": r.text, "translation_ja": r.translation_ja, "point": r.point,
+                        "related": r.related}, ensure_ascii=False)
             for r in reactions
         )
         prompt = VERIFY_PROMPT.format(
