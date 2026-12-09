@@ -10,7 +10,8 @@ import json
 import logging
 from pathlib import Path
 
-from .thumbnail import pick_subject, render_thumbnail
+from . import thumb_bg
+from .thumbnail import pick_subject, render_thumbnail, style_of
 from .visuals import Asset, _http_get, COMMONS_API, entity_image, license_ok, logo_search, strip_html, UA, PERSONALITY_ONLY
 
 log = logging.getLogger(__name__)
@@ -79,8 +80,11 @@ def rebuild(rec: dict, workdir: Path, font: str, llm=None) -> Path:
     style = s.get("thumb_style") or "analysis"
     chosen = pick_subject(style, assets, logo, None)
     log.info("rethumb subject=%r (%s) logo=%s", subj, chosen.title if chosen else "無地", bool(logo))
+    theme = rec.get("thumbnail_theme") or thumb_bg.choose(str(news.get("id") or news.get("title") or ""),
+                                                          style_of(style), thumb_bg.subject_kind(chosen))
+    rec["thumbnail_theme"] = theme
     return render_thumbnail(workdir / "thumbnail.png", font, s.get("thumb_text") or "", style, side, "",
-                            chosen, logo=logo,
+                            chosen, logo=logo, theme=theme,
                             lead=s.get("thumb_lead") or "", quotes=s.get("thumb_quotes") or [])
 
 

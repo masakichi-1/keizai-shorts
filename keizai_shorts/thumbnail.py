@@ -1,6 +1,7 @@
 """YouTube サムネイル（1280x720 PNG）を作る。
 
 見た目（12/8 改訂）: まとめ系チャンネル風。上に大きな写真、下に黄色い帯と2行の太字、帯の上に反応の一言の白い札。
+帯より上の背景は動画ごとに変える（12/9、thumb_bg.py: 配置×模様×色、直近と同じものは避ける）。
 方針（ネヘルさんのサムネイル7原則、2026-12-07。見た目以外は今も有効）:
 - テーマは1つ、主役は1つ、メイン文字は5〜12字、色は3色程度
 - 毎回同じフォント・色・ロゴ位置（左上に「海外の反応」などの帯、左下にジャンル）
@@ -15,8 +16,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from . import thumb_bg
 from .visuals import Asset, contain, cover
 
 TW, TH = 1280, 720
@@ -141,32 +143,71 @@ BLUE = (10, 70, 210)
 BAND_TOP = 452  # 黄色い帯の上端（下 3分の1強）
 
 
-def _background(subject: Asset | None, style: str) -> Image.Image:
-    """上側の写真（全面）。人物は少し暗く・色を抑えて文字を立たせる。ロゴは白地の中央。"""
-    img = Image.new("RGB", (TW, TH), (24, 26, 32))
-    if subject is None or not Path(subject.path).exists():
+def _photo(subject: Asset, size: tuple[int, int]) -> Image.Image:
+    """写真を指定の大きさに切り抜く。人物は上寄りで切り、白黒寄りにして文字を立たせる。"""
+    im = Image.open(subject.path).convert("RGB")
+    if getattr(subject, "famous", False):
+        im = _face_crop(im, size)
+        im = Image.blend(im, im.convert("L").convert("RGB"), 0.55)  # 参考のように白黒寄りに
+        return Image.eval(im, lambda v: int(v * 0.9))
+    return cover(im, size)
+
+
+def _background(subject: Asset | None, style: str, theme: str = "") -> Image.Image:
+    """帯より上の背景。theme は thumb_bg.choose() の "配置/模様/色"（空なら従来の見た目）。"""
+    lay, pat, pal = (theme.split("/") + ["", "", ""])[:3] if theme else ("", "", "")
+    kind = thumb_bg.subject_kind(subject)
+    if kind == "none":
+        if pat:
+            return thumb_bg.pattern(pat, pal)
         # 主役がないときは、濃紺のグラデーションの無地（無関係な写真を出すよりよい）
+        img = Image.new("RGB", (TW, TH), (24, 26, 32))
         d = ImageDraw.Draw(img)
         for y in range(TH):
             k = y / TH
             d.line([(0, y), (TW, y)], fill=(int(10 + 20 * k), int(24 + 30 * k), int(70 + 60 * k)))
         return img
-    if subject.kind == "logo":
-        img = Image.new("RGB", (TW, TH), (245, 245, 247))
+    if kind == "logo":
+        img = thumb_bg.pattern(pat, pal) if pat else Image.new("RGB", (TW, TH), (245, 245, 247))
         card = _logo_card(subject.path, (760, 300), 30)
         img.paste(card, ((TW - card.width) // 2, max(30, (BAND_TOP - card.height) // 2 - 10)), card)
         return img
-    im = Image.open(subject.path).convert("RGB")
-    if getattr(subject, "famous", False):
-        im = _face_crop(im, (TW, TH))
-        gray = im.convert("L").convert("RGB")
-        im = Image.blend(im, gray, 0.55)  # 参考のように白黒寄りに
-        im = Image.eval(im, lambda v: int(v * 0.9))
-    else:
-        im = cover(im, (TW, TH))
-        if style == "policy":
-            im = Image.eval(im, lambda v: int(v * 0.85))
+    if lay == "split":  # 左に模様、右に写真（斜めの切り口・白い線）
+        img = thumb_bg.pattern(pat, pal)
+        pw = 800
+        ph = _photo(subject, (pw, TH)) if kind != "chart" else _chart_fit(subject, (pw, TH), pal)
+        x0 = TW - pw
+        mask = thumb_bg.slant_mask((pw, TH), 120, 0)
+        img.paste(ph, (x0, 0), mask)
+        ImageDraw.Draw(img).line([(x0 + 120, 0), (x0, TH)], fill=(255, 255, 255), width=10)
+        return img
+    if lay in ("card", "blur"):  # 白枠の写真を少し傾けて置く
+        if lay == "blur" and kind != "chart":
+            img = Image.eval(cover(Image.open(subject.path).convert("RGB"), (TW, TH))
+                             .filter(ImageFilter.GaussianBlur(26)), lambda v: int(v * 0.6))
+        else:
+            img = thumb_bg.pattern(pat, pal)
+        box = (640, 340)
+        ph = _photo(subject, box) if kind != "chart" else contain(Image.open(subject.path).convert("RGB"), box)
+        angle = (-3, 2.5, -2, 3)[thumb_bg._h(theme) % 4]
+        card = thumb_bg.framed(ph, box, angle)
+        img.paste(card, ((TW - card.width) // 2, max(0, (BAND_TOP - card.height) // 2 + 6)), card)
+        return img
+    # full（従来）: 全面の写真
+    if kind == "chart":
+        return cover(Image.open(subject.path).convert("RGB"), (TW, TH))
+    im = _photo(subject, (TW, TH))
+    if style == "policy" and kind != "person":
+        im = Image.eval(im, lambda v: int(v * 0.85))
     return im
+
+
+def _chart_fit(subject: Asset, size: tuple[int, int], pal: str) -> Image.Image:
+    bg = thumb_bg.PALETTES.get(pal, thumb_bg.PALETTES["navy"])[0]
+    canvas = Image.new("RGB", size, bg)
+    c = contain(Image.open(subject.path).convert("RGB"), (size[0] - 140, size[1] - 300))
+    canvas.paste(c, ((size[0] - c.width) // 2 + 60, max(20, (BAND_TOP - c.height) // 2)))
+    return canvas
 
 
 def _fit_line(d: ImageDraw.ImageDraw, font_path: str, text: str, max_w: int, start: int, low: int = 56):
@@ -205,12 +246,13 @@ def heavy_font(fallback: str) -> str:
 
 def render_thumbnail(out: Path, font_path: str, text: str, style: str, side_label: str, category: str,
                      subject: Asset | None, logo: Asset | None = None, lead: str = "",
-                     quotes: list[str] | None = None) -> Path:
+                     quotes: list[str] | None = None, theme: str = "") -> Path:
     """まとめ系チャンネル風のサムネ: 上に大きな写真、下に黄色い帯と2行の太字（1行目は黒、2行目は赤か青）、
-    帯の上に反応の一言の白い札。左上にチャンネルの帯（反応の側とジャンル）、企業ならロゴを右上に。"""
+    帯の上に反応の一言の白い札。左上にチャンネルの帯（反応の側とジャンル）、企業ならロゴを右上に。
+    theme は背景の種類（thumb_bg.choose()）。空なら従来の全面写真／無地。"""
     style = style_of(style)
     font_path = heavy_font(font_path)
-    img = _background(subject, style)
+    img = _background(subject, style, theme)
     # 企業のニュースは、主役がロゴでなくても右上にロゴを小さく入れる
     if logo is not None and logo.kind == "logo" and logo is not subject and Path(logo.path).exists():
         card = _logo_card(logo.path, (300, 110), 16)

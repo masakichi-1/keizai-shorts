@@ -24,7 +24,8 @@ from .sources import news as news_src
 from .sources import reactions as rx
 from .tts import VoiceVox
 from .voices import REACTION_VOICES, credit_line, reaction_voices
-from .thumbnail import pick_subject, render_thumbnail
+from . import thumb_bg
+from .thumbnail import pick_subject, render_thumbnail, style_of
 from .upload import access_token, build_metadata, set_thumbnail, upload
 
 log = logging.getLogger(__name__)
@@ -724,9 +725,12 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     try:
         side = ("国内外の反応" if {r.side for r in script.reactions} == {"jp", "overseas"}
                 else "日本の反応" if script.reactions and script.reactions[0].side == "jp" else "海外の反応")
+        subject = pick_subject(script.thumb_style, assets, logo, chart)
+        rec.thumbnail_theme = thumb_bg.choose(news.id, style_of(script.thumb_style), thumb_bg.subject_kind(subject),
+                                              thumb_bg.recent_themes(s.ledger_dir))
         thumb = render_thumbnail(workdir / "thumbnail.png", font, script.thumb_text, script.thumb_style, side,
-                                 "", pick_subject(script.thumb_style, assets, logo, chart),
-                                 logo=logo, lead=script.thumb_lead, quotes=script.thumb_quotes)
+                                 "", subject, logo=logo, lead=script.thumb_lead, quotes=script.thumb_quotes,
+                                 theme=rec.thumbnail_theme)
         rec.thumbnail_path = str(thumb)
     except Exception as exc:  # サムネイルがなくても動画は出す（YouTube の自動サムネになる）
         log.warning("thumbnail failed: %s", exc)
