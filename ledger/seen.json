@@ -336,10 +336,10 @@
     "updated_at": "2026-12-09T10:04:39.083444+00:00"
   },
   "bn-df3d16527a": {
-    "attempts": 1,
-    "last_run": "2026-12-09T194656",
-    "status": "skipped",
-    "updated_at": "2026-12-09T11:01:04.441112+00:00"
+    "attempts": 2,
+    "last_run": "2026-12-09T214719",
+    "status": "uploaded",
+    "updated_at": "2026-12-09T12:54:49.907998+00:00"
   },
   "bn-e1c4303447": {
     "attempts": 2,
