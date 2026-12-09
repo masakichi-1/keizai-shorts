@@ -1,0 +1,436 @@
+{
+  "run_id": "2026-12-10T064646",
+  "mode": "private",
+  "news": {
+    "id": "bn-4b51765d1a",
+    "title": "$375 billion CEO vouches for AI and claims the good guys are actually winning on cyber — even though hacking is worse than ever | Fortune",
+    "summary": "Palo Alto Networks CEO Nikesh Arora says the \"defenders\" are winning, and the cyber sector will \"fumble our way through\" the current scare.",
+    "url": "https://bit.ly/4BfJDUV",
+    "source_name": "Fortune （Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-08T19:00:27.505415+00:00",
+    "source_kind": "press",
+    "body_text": "$375 billion CEO vouches for AI and claims the good guys are actually winning on cyber — even though hacking is worse than ever | Fortune\nPalo Alto Networks CEO Nikesh Arora says the \"defenders\" are winning, and the cyber sector will \"fumble our way through\" the current scare.\nPalo Alto Networks CEO Nikesh Arora told #FortuneBrainstormAI that people “shouldn’t be scared at all” about AI-powered hacking, even as he conceded some dark realities. https://bit.ly/4BfJDUV\n出典: Fortune  https://bit.ly/4BfJDUV\n記事本文:\nPalo Alto Networks CEO Nikesh Arora says the good guys are winning on cyber as hacking surges | Fortune Search Subscribe Home Latest Fortune 500 Finance Tech Leadership Lifestyle Rankings Multimedia For Subscribers Trending now 1 For the ninth straight year, Jeff Bezos and Lauren Sánchez Bezos are giving about $100 million to fight family homelessness 2 Nvidia admits its SEC filings describing Jensen Huang’s $26 billion tax shielding strategy were incorrect 3 DOJ charges three tech executives in Nvidia chip smuggling scheme involving Megaspeed 1 For the ninth straight year, Jeff Bezos and Lauren Sánchez Bezos are giving about $100 million to fight family homelessness 2 Nvidia admits its SEC filings describing Jensen Huang’s $26 billion tax shielding strategy were incorrect 3 DOJ charges three tech executives in Nvidia chip smuggling scheme involving Megaspeed AI Fortune Brainstorm $373 billion CEO claims the good guys are actually winning on cyber—even though hacking is worse than ever By Nick Lichtenberg Nick Lichtenberg Business Editor Down Arrow Button Icon By Nick Lichtenberg Nick Lichtenberg Business Editor Down Arrow Button Icon December 7, 2026, 9:48 PM ET Nikesh Arora, chairman and CEO of Palo Alto Networks, in February 2026. Prakash Singh—Bloomberg/Getty Images Google source logo Add Fortune on Google for similar content. Add us on Google Add us on Google The session was called “The Dark Side of AI.” Nikesh Arora spent most of it laughing. Recommended Video Arora, chairman and CEO of Palo Alto Networks , the $373 billion cybersecurity giant, told Fortune senior writer Allie Garfinkle onstage at Fortune Brainstorm AI in San Francisco on Monday that people “shouldn’t be scared at all” about AI-powered hacking, even as he conceded some dark realities. “There are more attacks going on right now than there ever have been,” Arora said. Organizations averaged 2,803 cyberattacks a week in September, up 48% from a year earlier, according to Check Point Research . Arora dated the shift to Anthropic’s release of its Mythos model about eight months ago, when “everybody felt that we were sort of at a turning point.” Mythos’s capabilities are now “commonplace in every model that’s out there,” he said, and “even the average hacker has become very smart because they’re using AI.” OpenAI’s Sam Altman and Anthropic’s Dario Amodei have “constantly proved to us that AI is so dangerous from a cyber perspective that business is great for us,” he said. In the quarter ended Oct. 31, Palo Alto’s revenue grew 39% year over year to $3.44 billion and next-generation security annual recurring revenue jumped 66% to $9.73 billion. The company raised its full-year guidance, with Arora crediting customers seeking protection “against an unprecedented threat environment.” The defenders are winning, apparently When asked who’s winning, attackers or defenders, Arora said: “I think the defenders are winning.” His reasoning comes down to motive. Hackers usually want a trophy, want to shut something down for a nation-state, or want money: “And two out of those three cases, things go back to normal.” Only a nation-state bent on chaos is truly out to get you. Palo Alto recently caught “one hacker trying to attack 19 companies at the same time using a third-party open-source model,” he said. That matches a report from the company’s Unit 42 team , which tracked attackers pairing the open-source Cairn framework with Chinese models to hit at least 19 organizations in two weeks, run by what Unit 42 believes was one person or a handful. Arora’s bigger optimism isn’t about cyber at all. Frontier-lab leaders “spend too much time acting like researchers and talking about the negative effects of AI,” he said. AI, he added, “has the singular property of being able to democratize intelligence.” On jobs, he blamed people. “AI will only come after what you let it come after,” Arora said. “There’s some humans working hard to make it come after your job.” Not taking the bait Garfinkle kept pressing Arora for bad news. Asked what AI would break first in 2027, he turned it around: “You have a very negative point of view towards AI.” When she noted he was “very positive for a cybersecurity guy,” he said the AI labs had “taken the mantle of being really negative, so I’m flipping sides … Every one of us has a role to play. They stole mine.” Still, Arora said he’d be “cautious of letting agents have agency just yet,” because chatbots give different answers to the same question asked slightly differently. Companies approving mortgages or insurance claims must explain every decision to a regulator, and “I don’t think we’re at that level of precision that AI can predictably consistently do things the right way.” Human review won’t scale, either. With 10,000 agents running overnight, he said, someone ends up clicking through every approval in the morning. His answer is AI built to watch AI, which is why Palo Alto agreed last month to buy Applied Compute, a startup that trains and runs open-weight AI models, in an all-stock deal valued at $4.5 billion. “We want to be in the business of training supervisory AI,” Arora said. Y2K, again Arora was equally unbothered by the scramble to move the internet’s encryption to quantum-safe standards. Every app, firewall, and server that encrypts data will need new keys, he said. “You just imagine how much work that is.” Asked whether it’s another Y2K, he expected the industry to “fumble our way through it.” Something will break “because somebody forgot to flip a bit,” he said, “but I don’t think it’s going to be existential.” His practical advice: “If you have technical debt you haven’t paid, it’s time to pay up.” Fix vulnerabilities and misconfigurations, and use AI to do it, because otherwise AI “will attack the weakest link.” Garfinkle closed with a note on the mood. “This session is called ‘The Dark Side of AI,’” she said, “so I wasn’t expecting so much laughing.” Fortune Daily breaks the traditional barrier between audience and newsroom. The show transforms Fortune ’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders. Watch here. About the Author By Nick Lichtenberg Business Editor LinkedIn icon Nick Lichtenberg is business editor and was formerly Fortune 's executive editor of global news. See full bio Right Arrow Button Icon Google source logo Add Fortune on Google for similar content. Add us on Google Latest in AI Most Popular Fortune Secondary Logo Rankings 100 Best Companies Fortune 500 Global 500 Fortune 500 Europe Most Powerful Women World's Most Admired Companies See All Rankings Lists Calendar Sections Finance Fortune Crypto Features Leadership Health Commentary Success Retail Mpw Tech Lifestyle CEO Initiative Asia Politics Conferences Europe Newsletters Personal Finance Environment Magazine Education Customer Support Frequently Asked Questions Customer Service Portal Privacy Policy Terms Of Use Single Issues For Purchase International Print Commercial Services Advertising Fortune Brand Studio Fortune Analytics Fortune Conferences Business Development Group Subscriptions About Us About Us Press Center Work At Fortune Terms And Conditions Site Map Rankings Sections Customer Support Commercial Services About Us Press Center Work At Fortune Terms And Conditions Site Map Facebook icon Twitter icon LinkedIn icon Instagram icon TikTok icon YouTube icon Recommended For You © 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our Terms of Use and Privacy Policy | CA Notice at Collection and Privacy Notice | Do Not Sell/Share My Personal Information FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.",
+    "topic": "corporate",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 12.0,
+      "recency": 0.51,
+      "social": 0.0,
+      "total": 13.51,
+      "keywords": 2.0,
+      "rank_score": 14.11,
+      "engagement": {
+        "reactions": 2.4,
+        "likes": 2.3,
+        "total": 4.7
+      },
+      "final": 18.81
+    },
+    "social_uri": "at://did:plc:cl7awuutp2yyt7umofer4djk/app.bsky.feed.post/3n46juduise2h",
+    "social_count": 0,
+    "related_social_uris": []
+  },
+  "script": {
+    "hook": "「防衛側が勝っている」パロアルトCEOの見解",
+    "news_points": [
+      "パロアルトネットワークスのニケシュ・アロラCEOがAIハッキングについて言及した。",
+      "ハッキングは増加しているものの、防衛側が優勢であるとの見解を示した。",
+      "同社は監督AIの訓練を手がけるスタートアップの買収合意を発表している。"
+    ],
+    "key_figure": null,
+    "reactions": [
+      {
+        "id": "bsky:3n44j4zdfb32u",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Palo Alto Networks is presenting two original AI security papers at NeurIPS 2026, covering new methods for testing model alignment and for safeguarding AI evaluators, Unit 42 reports.\n\n#cybersecurity",
+        "url": "https://bsky.app/profile/cybernewsph.com/post/3n44j4zdfb32u",
+        "author": "cybernewsph.com",
+        "posted_at": "2026-12-07T23:42:05.270150+00:00",
+        "fetched_at": "2026-12-09T21:50:10.523287+00:00",
+        "translation_ja": "パロアルトネットワークスは、モデルの整合性テストやAI評価者の保護に関する新しい手法を扱った、2つの独自のAIセキュリティ論文をNeurIPS 2026で発表するとUnit 42が報告している。",
+        "stance": "positive",
+        "context_ok": true,
+        "highlights": [
+          "NeurIPS 2026"
+        ],
+        "engagement": 0,
+        "point": "AIセキュリティ",
+        "strong": true,
+        "related": false
+      },
+      {
+        "id": "bsky:3n4ajyk7hlz2g",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Palo Alto Networks volatility exceeds S&P 500 amid AI acquisition efforts.\n\n🔗 Read the full story on GazeWire\n\n#AI #Finance #Stocks #GazeWire",
+        "url": "https://bsky.app/profile/gazewire.com/post/3n4ajyk7hlz2g",
+        "author": "gazewire.com",
+        "posted_at": "2026-12-09T14:08:06Z",
+        "fetched_at": "2026-12-09T21:50:10.523291+00:00",
+        "translation_ja": "AI関連の買収の動きの中で、パロアルトネットワークスのボラティリティがS&P 500を上回っている。",
+        "stance": "neutral",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0,
+        "point": "株価のボラティリティ",
+        "strong": false,
+        "related": false
+      },
+      {
+        "id": "bsky:3n4ale7l2l22s",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Security vendors sell you software and wish you luck. Kora's pitch: we'll build the AI agents, run them, and answer for the results. The CEOs of Palo Alto Networks and Wiz just backed it with $20M.\npaktechstan.com/article/kora...",
+        "url": "https://bsky.app/profile/hamzafaisal.bsky.social/post/3n4ale7l2l22s",
+        "author": "hamzafaisal.bsky.social",
+        "posted_at": "2026-12-09T14:32:33.173Z",
+        "fetched_at": "2026-12-09T21:50:10.523313+00:00",
+        "translation_ja": "セキュリティベンダーはソフトウェアを売って終わりだが、Koraの売り文句は、AIエージェントを構築・実行し、その結果に責任を持つというものだ。パロアルトネットワークスとWizのCEOが2000万ドルを支援した。",
+        "stance": "positive",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 0,
+        "point": "関連：AIエージェント投",
+        "strong": false,
+        "related": true
+      }
+    ],
+    "summary_line": "パロアルトネットワークスのAIセキュリティの取り組みや市場での動向に注目が集まる",
+    "title": "パロアルトCEO「防衛側が勝っている」AIハッキングとセキュリティの現実",
+    "confidence": 0.95,
+    "usable": true,
+    "skip_reason": "",
+    "category": "サイバーセキュリ",
+    "impact": "AIセキュリティや買収の動きを背景に、関連企業の株価や市場の注目度に影響を与える可能性がある",
+    "thumb_text": "防衛側が勝っている",
+    "thumb_style": "analysis",
+    "point_summaries": [
+      {
+        "point": "AIセキュリティ",
+        "line": "AIセキュリティに関する独自の論文発表など技術的な取り組みが評価されている"
+      },
+      {
+        "point": "株価のボラティリティ",
+        "line": "AI関連の買収を背景に株価の変動率が高まっているとの指摘がある"
+      }
+    ],
+    "subject_en": "Palo Alto Networks",
+    "thumb_lead": "パロアルトCEO",
+    "thumb_quotes": []
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": true,
+      "detail": "日本0件 / 海外3件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "3件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    },
+    {
+      "name": "品質: 題材と反応の一致",
+      "passed": false,
+      "detail": "65/100点（合格70） ニュースの本筋は「CEOがAIハッキングに対して『防衛側が勝っている、怖がる必要はない』と発言したこと（ハッキングは過去最悪レベルだが）」であるのに対し、台本のnews_pointsの3つ目で「スタートアップの買収合意を発表している」と、出典の本文に存在しない情報が混入している。また反応の3つ目の「関連：AIエージェント投」で文字が途切れている（typosにも該当）。全体として論点はそれなりに機能しているが、出典にない買収話が混じっている点と反応の途切れが減点対象。"
+    },
+    {
+      "name": "品質: 誤字・不自然な表現",
+      "passed": true,
+      "detail": "75/100点（合格60） 重大1件・軽微0件 「関連：AIエージェント投」→「関連：AIエージェント投資」"
+    },
+    {
+      "name": "品質: サムネ文字とニュースの一致",
+      "passed": true,
+      "detail": "90/100点（合格70） タイトルおよびサムネのテキスト・リードは、パロアルトCEOの発言「防衛側が勝っている」を正確に反映しており、誤解を招くものではない。"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "品質: 題材と反応の一致: 65/100点（合格70） ニュースの本筋は「CEOがAIハッキングに対して『防衛側が勝っている、怖がる必要はない』と発言したこと（ハッキングは過去最悪レベルだが）」であるのに対し、台本のnews_pointsの3つ目で「スタートアップの買収合意を発表している」と、出典の本文に存在しない情報が混入している。また反応の3つ目の「関連：AIエージェント投」で文字が途切れている（typosにも該当）。全体として論点はそれなりに機能しているが、出典にない買収話が混じっている点と反応の途切れが減点対象。",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "thumbnail_theme": "",
+  "description": "パロアルトネットワークスのAIセキュリティの取り組みや市場での動向に注目が集まる\nAIセキュリティや買収の動きを背景に、関連企業の株価や市場の注目度に影響を与える可能性がある\n\n■ニュースの出典\nFortune （Bluesky公式アカウント）: https://bit.ly/4BfJDUV\n\n■紹介した反応（引用元）\n1. [海外] https://bsky.app/profile/cybernewsph.com/post/3n44j4zdfb32u\n2. [海外] https://bsky.app/profile/gazewire.com/post/3n4ajyk7hlz2g\n3. [海外] https://bsky.app/profile/hamzafaisal.bsky.social/post/3n4ale7l2l22s\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #サイバーセキュリ #海外の反応",
+  "candidates": [
+    {
+      "id": "bsky:3n46746jzz223",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "No price too steep for Palo Alto Networks",
+      "url": "https://bsky.app/profile/hauge319.bsky.social/post/3n46746jzz223",
+      "author": "hauge319.bsky.social",
+      "posted_at": "2026-12-08T15:47:59.276Z",
+      "fetched_at": "2026-12-09T21:50:10.523252+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n44j4zdfb32u",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Palo Alto Networks is presenting two original AI security papers at NeurIPS 2026, covering new methods for testing model alignment and for safeguarding AI evaluators, Unit 42 reports.\n\n#cybersecurity",
+      "url": "https://bsky.app/profile/cybernewsph.com/post/3n44j4zdfb32u",
+      "author": "cybernewsph.com",
+      "posted_at": "2026-12-07T23:42:05.270150+00:00",
+      "fetched_at": "2026-12-09T21:50:10.523287+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4ajyk7hlz2g",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Palo Alto Networks volatility exceeds S&P 500 amid AI acquisition efforts.\n\n🔗 Read the full story on GazeWire\n\n#AI #Finance #Stocks #GazeWire",
+      "url": "https://bsky.app/profile/gazewire.com/post/3n4ajyk7hlz2g",
+      "author": "gazewire.com",
+      "posted_at": "2026-12-09T14:08:06Z",
+      "fetched_at": "2026-12-09T21:50:10.523291+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n475ew7agz2q",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Bitcoin and IBIT plunged roughly 20% after a joint encryption warning from tech giants, but theoretical quantum risks suggest the panic may be overdone.",
+      "url": "https://bsky.app/profile/some-news.bsky.social/post/3n475ew7agz2q",
+      "author": "some-news.bsky.social",
+      "posted_at": "2026-12-09T00:49:44.678608+00:00",
+      "fetched_at": "2026-12-09T21:50:10.523294+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n446bu6vcc2j",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "$PANW\nThe \"weekly\" chart of Palo Alto Networks shows a fuzzier picture of its breakout pattern (and why stops are important to use on breakouts).  Less margin for error on the wider view \"weekly\".  #IBDPartner\n\nChart created with MarketSurge trading platform.",
+      "url": "https://bsky.app/profile/andrewnyquist.bsky.social/post/3n446bu6vcc2j",
+      "author": "andrewnyquist.bsky.social",
+      "posted_at": "2026-12-07T20:27:56.528Z",
+      "fetched_at": "2026-12-09T21:50:10.523303+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4a7q4lfqc2s",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "BURRY: SHORTING CROWDSTRIKE & PALO ALTO NETWORKS\n\n$CRWD $PANW\n\n• $PANW: <10x sales earlier this year → 30x now\n• $CRWD: +120% YTD\n\nI agree that valuations are seriously overpriced",
+      "url": "https://bsky.app/profile/financeburak.bsky.social/post/3n4a7q4lfqc2s",
+      "author": "financeburak.bsky.social",
+      "posted_at": "2026-12-09T11:04:27.790Z",
+      "fetched_at": "2026-12-09T21:50:10.523306+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4a22wh3n42r",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Yahoo Finance's Dec. 8 market watch page flags Cisco and CrowdStrike as stocks nearing technical buy zones, also noting Microsoft, Palantir and Palo Alto Networks.\n\n🔗 Read the full story on GazeWire\n\n#Economy #Finance #Networking #GazeWire",
+      "url": "https://bsky.app/profile/gazewire.com/post/3n4a22wh3n42r",
+      "author": "gazewire.com",
+      "posted_at": "2026-12-09T09:23:06Z",
+      "fetched_at": "2026-12-09T21:50:10.523310+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4ale7l2l22s",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Security vendors sell you software and wish you luck. Kora's pitch: we'll build the AI agents, run them, and answer for the results. The CEOs of Palo Alto Networks and Wiz just backed it with $20M.\npaktechstan.com/article/kora...",
+      "url": "https://bsky.app/profile/hamzafaisal.bsky.social/post/3n4ale7l2l22s",
+      "author": "hamzafaisal.bsky.social",
+      "posted_at": "2026-12-09T14:32:33.173Z",
+      "fetched_at": "2026-12-09T21:50:10.523313+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4b7rqj6so2k",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Cybersecurity stocks gave back some ground on Wednesday after a huge run. At 3:37 p.m. ET, CrowdStrike was down 4.5%, Palo Alto Networks down 4.1%, Fortinet down 4.8% and Zscaler down 4.7%, per Yahoo Finance data.",
+      "url": "https://bsky.app/profile/riccinov.bsky.social/post/3n4b7rqj6so2k",
+      "author": "riccinov.bsky.social",
+      "posted_at": "2026-12-09T20:38:01.957985+00:00",
+      "fetched_at": "2026-12-09T21:50:10.523316+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n45ztlqrhz2w",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "PANW Shorts Retreat as Earnings Land, Stock Gives Back Ground\nortex.news/articles/233548/panw-shorts…\n$PANW",
+      "url": "https://bsky.app/profile/ortex.com/post/3n45ztlqrhz2w",
+      "author": "ortex.com",
+      "posted_at": "2026-12-08T14:13:42.364012+00:00",
+      "fetched_at": "2026-12-09T21:50:10.523319+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4aiocufss2m",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Unit 42 found 531 sites hosting fake backup instructions that trick AI coding agents into pushing entire Git repositories to an unknown server. No confirmed theft yet.\n\naiweekly.co/alerts/unit-...",
+      "url": "https://bsky.app/profile/nikapathid.bsky.social/post/3n4aiocufss2m",
+      "author": "nikapathid.bsky.social",
+      "posted_at": "2026-12-09T13:44:30.944Z",
+      "fetched_at": "2026-12-09T21:50:10.523337+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "corporate"
+}
