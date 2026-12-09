@@ -89,3 +89,28 @@ def test_plain_background_when_no_subject(tmp_path):
                            None, lead="生成AIビジネス", quotes=["誰も買っていない"])
     im = Image.open(out).convert("RGB")
     assert im.getpixel((640, 100)) != (24, 26, 32)  # 無地のグラデーション
+
+
+def test_background_themes_vary_and_render(tmp_path):
+    from keizai_shorts import thumb_bg
+    photo = tmp_path / "p.png"
+    Image.new("RGB", (900, 600), (120, 140, 160)).save(photo)
+    a = Asset(str(photo), "photo", "t", "u", "a", "CC0", subject=True)
+    recent: list[str] = []
+    seen = set()
+    for i in range(6):
+        t = thumb_bg.choose(f"news{i}", "analysis", "photo", recent)
+        if recent:
+            prev = recent[0].split("/")
+            assert t.split("/")[0] != prev[0] and t.split("/")[1] != prev[1]  # 直前と同じ配置・模様は避ける
+        recent.insert(0, t)
+        seen.add(t.split("/")[0])
+        out = render_thumbnail(tmp_path / f"{i}.png", find_font(""), "日銀が利上げ", "analysis", "海外の反応", "", a, theme=t)
+        assert Image.open(out).size == (1280, 720)
+    assert len(seen) >= 3
+    assert thumb_bg.choose("x", "alert", "none").startswith("plain/")
+    assert thumb_bg.choose("x", "alert", "none") == thumb_bg.choose("x", "alert", "none")  # 作り直しても同じ
+    for pat in thumb_bg.PATTERNS:
+        out = render_thumbnail(tmp_path / f"{pat}.png", find_font(""), "日銀が利上げ", "policy", "海外の反応", "", None,
+                               theme=f"plain/{pat}/navy")
+        assert out.stat().st_size < 2_000_000

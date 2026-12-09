@@ -100,6 +100,7 @@ class RunRecord:
     youtube_video_id: str = ""
     thumbnail_path: str = ""
     thumbnail_note: str = ""  # サムネイル設定の結果（設定済み / 失敗の理由）
+    thumbnail_theme: str = ""  # サムネの背景の種類 "配置/模様/色"（次の動画で同じものを避ける）
     description: str = ""
     candidates: list[Reaction] = field(default_factory=list)
     assets: list = field(default_factory=list)  # 使った画像の出典・ライセンス
