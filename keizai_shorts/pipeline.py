@@ -321,14 +321,20 @@ def remove_unsupported(script: Script, verify: dict, min_per_side: int) -> tuple
     return script, v
 
 
-def drop_number_mismatches(script: Script, news: NewsItem, min_per_side: int) -> Script:
-    """数字が出典（翻訳なら原文）にない部分だけを外す。外せない場所（見出し・サムネ等）はゲートで止まる。
+NUMBER_FIX_FIELDS = ("hook", "title", "summary_line", "thumb_text", "thumb_lead", "category")
+
+
+def drop_number_mismatches(script: Script, news: NewsItem, min_per_side: int,
+                           removed: list[str] | None = None) -> Script:
+    """数字が出典（翻訳なら原文）にない部分だけを外す。外したものは removed に「どこ: 文」で残す。
 
     - 翻訳に原文にない数字がある反応 → その側に min 件以上残るなら外す
-    - ニュースの説明・論点ごとの整理・影響の一言 → その文だけ外す（説明は1文以上残す）
+    - ニュースの説明・論点ごとの整理・影響の一言・数字のボード → その部分だけ外す（説明は1文以上残す）
+    - 見出し・サムネ等の外せない文は fix_number_fields で書き直す（直らなければゲートで止まる）
     """
     from dataclasses import replace
     from .gates import _source_numbers, numbers_in
+    removed = removed if removed is not None else []
     src = _source_numbers(news.source_text())
     ok = lambda text: all(n in src for n in numbers_in(text))
     bad_r = {r.id for r in script.reactions if r.translation_ja
@@ -338,14 +344,46 @@ def drop_number_mismatches(script: Script, news: NewsItem, min_per_side: int) ->
         if all(sum(r.side == side for r in kept) >= min_per_side or not any(r.side == side for r in script.reactions)
                for side in ("jp", "overseas")):
             log.info("dropped %d reactions whose translation adds numbers", len(bad_r))
+            removed += [f"反応 {r.id}: {r.translation_ja}" for r in script.reactions if r.id in bad_r]
             script = _with_reactions(script, kept)
     points = [pt for pt in script.news_points if ok(pt)]
     if points and len(points) < len(script.news_points):
+        removed += [f"説明: {pt}" for pt in script.news_points if not ok(pt)]
         script = replace(script, news_points=points)
+    removed += [f"論点の整理: {p['line']}" for p in script.point_summaries if not ok(p["line"])]
     script = replace(script, point_summaries=[p for p in script.point_summaries if ok(p["line"])])
     if script.impact and not ok(script.impact):
+        removed.append(f"影響の一言: {script.impact}")
         script = replace(script, impact="")
+    kf = script.key_figure
+    if kf and not all(ok(str(kf.get(k, ""))) for k in ("label", "value", "change")):
+        removed.append(f"数字のボード: {kf.get('label', '')} {kf.get('value', '')} {kf.get('change', '')}")
+        script = replace(script, key_figure=None)
     return script
+
+
+def fix_number_fields(script: Script, news: NewsItem, llm, removed: list[str]) -> Script:
+    """外せない文（見出し・サムネ・まとめ等）に出典にない数字があれば、その数字を使わずに書き直してもらう（1回だけ）。"""
+    from dataclasses import replace
+    from .gates import _source_numbers, numbers_in
+    src = _source_numbers(news.source_text())
+    bad = {f: getattr(script, f) for f in NUMBER_FIX_FIELDS
+           if getattr(script, f) and any(n not in src for n in numbers_in(getattr(script, f)))}
+    if not bad or not hasattr(llm, "fix_numbers"):
+        return script
+    nums = sorted({n for t in bad.values() for n in numbers_in(t) if n not in src})
+    try:
+        fixed = llm.fix_numbers(bad, nums)
+    except Exception as exc:
+        log.warning("fix_numbers failed: %s", exc)
+        return script
+    changes = {}
+    for f, old in bad.items():
+        new = (fixed.get(f) or "").strip() if isinstance(fixed, dict) else ""
+        if new and all(n in src for n in numbers_in(new)):
+            changes[f] = new
+            removed.append(f"{f} を書き直し: {old} → {new}")
+    return replace(script, **changes) if changes else script
 
 
 def _with_reactions(script: Script, reactions: list[Reaction]) -> Script:
@@ -634,7 +672,10 @@ def _attempt(s, rec, news, llm, bsky, fixed_reactions, banned, sources_cfg, pre=
     verify = llm.verify(news, raw, script.reactions)
     script, verify = drop_flagged_reactions(script, verify, s.min_reactions_per_side)
     script, verify = remove_unsupported(script, verify, s.min_reactions_per_side)
-    script = drop_number_mismatches(script, news, s.min_reactions_per_side)
+    script = drop_number_mismatches(script, news, s.min_reactions_per_side, rec.number_fixes)
+    script = fix_number_fields(script, news, llm, rec.number_fixes)
+    if rec.number_fixes:
+        log.info("出典にない数字を含む部分を外した/直した: %s", rec.number_fixes)
     script.summary_line = one_sided_summary(script.summary_line, script.reactions)  # 外した反応で片側になった場合
     rec.script = script
     desc = build_description(news, script, s.voicevox_credit)

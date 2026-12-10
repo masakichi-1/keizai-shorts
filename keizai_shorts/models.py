@@ -99,6 +99,7 @@ class RunRecord:
     video_path: str = ""
     youtube_video_id: str = ""
     thumbnail_path: str = ""
+    number_fixes: list = field(default_factory=list)  # 出典にない数字のせいで外した・書き直した部分（台帳に残す）
     thumbnail_note: str = ""  # サムネイル設定の結果（設定済み / 失敗の理由）
     thumbnail_theme: str = ""  # サムネの背景の種類 "配置/模様/色"（次の動画で同じものを避ける）
     description: str = ""

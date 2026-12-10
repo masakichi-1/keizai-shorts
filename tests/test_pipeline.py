@@ -277,3 +277,24 @@ def test_related_voices_go_last_under_their_own_heading():
     same_side = [x for x in sc.reactions if x.side == r.side]
     assert same_side[-1].id == r.id
     assert point_label(r.point) == "関連する声：エヌビディア株" and point_label("住宅ローン") == "論点：住宅ローン"
+
+
+def test_number_fixes_are_logged_and_headline_rewritten():
+    from keizai_shorts.gates import gate_numbers
+    from keizai_shorts.pipeline import drop_number_mismatches, fix_number_fields
+    news, cands, raw = _cands()
+    sc = to_script(raw, cands, news, load_settings(offline=True))
+    sc.key_figure = {"label": "政策金利", "value": "8.76%", "change": "+0.25%"}
+    sc.hook = "政策金利を9.87%に"
+    removed: list[str] = []
+    sc = drop_number_mismatches(sc, news, 1, removed)
+    assert sc.key_figure is None and any("数字のボード" in x for x in removed)
+
+    class FakeLLM:
+        def fix_numbers(self, fields, numbers):
+            assert "9.87" in numbers
+            return {k: "政策金利を引き上げ" for k in fields}
+
+    sc = fix_number_fields(sc, news, FakeLLM(), removed)
+    assert sc.hook == "政策金利を引き上げ" and any("hook を書き直し" in x for x in removed)
+    assert gate_numbers(sc, news, sc.reactions).passed
