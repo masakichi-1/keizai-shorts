@@ -138,6 +138,14 @@ VERIFY_PROMPT = """あなたは厳格なファクトチェッカーです。以�
 """
 
 
+FIX_NUMBERS_PROMPT = """次の動画用の文には、出典で確認できない数字（{numbers}）が入っています。
+それぞれの文を、これらの数字を一切使わずに、意味と長さがほぼ同じ自然な日本語に書き直してください。
+新しい数字や事実は足さないでください。同じキーのJSONだけを返してください。
+
+{fields}
+"""
+
+
 def _extract_json(text: str) -> dict:
     text = text.strip()
     m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
@@ -227,6 +235,12 @@ class GeminiLLM:
         )
         return self._call(prompt, self.verify_model, 0.0)
 
+
+    def fix_numbers(self, fields: dict, numbers: list[str]) -> dict:
+        """出典にない数字を使わずに、同じ意味の短い文に書き直してもらう。"""
+        prompt = FIX_NUMBERS_PROMPT.format(numbers="、".join(numbers),
+                                           fields=json.dumps(fields, ensure_ascii=False, indent=1))
+        return self._call(prompt, self.model, 0.2)
 
     def qa(self, news: NewsItem, script) -> dict:
         from .qa import QA_PROMPT, qa_payload
