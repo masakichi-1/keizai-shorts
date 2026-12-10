@@ -372,10 +372,10 @@
     "updated_at": "2026-12-08T07:51:35.797350+00:00"
   },
   "bn-dc2269a5a3": {
-    "attempts": 1,
-    "last_run": "2026-12-10T090331",
+    "attempts": 2,
+    "last_run": "2026-12-10T104638",
     "status": "skipped",
-    "updated_at": "2026-12-10T00:07:23.764305+00:00"
+    "updated_at": "2026-12-10T01:50:56.113728+00:00"
   },
   "bn-dd31783790": {
     "attempts": 2,
@@ -432,10 +432,10 @@
     "updated_at": "2026-12-09T22:51:20.662116+00:00"
   },
   "bn-fa2e53d1fb": {
-    "attempts": 1,
-    "last_run": "2026-12-10T094643",
-    "status": "skipped",
-    "updated_at": "2026-12-10T00:50:47.016074+00:00"
+    "attempts": 2,
+    "last_run": "2026-12-10T104638",
+    "status": "uploaded",
+    "updated_at": "2026-12-10T01:53:25.107562+00:00"
   },
   "bn-fdc6e5e70b": {
     "attempts": 2,
