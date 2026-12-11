@@ -1,0 +1,608 @@
+{
+  "run_id": "2026-12-11T214717",
+  "mode": "private",
+  "news": {
+    "id": "bn-1ca6a3b3f6",
+    "title": "Trump administration turns to AI to screen civil rights complaints",
+    "summary": "The U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.",
+    "url": "https://n.pr/4CVPUqs",
+    "source_name": "NPR（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-11T10:15:18.953691+00:00",
+    "source_kind": "press",
+    "body_text": "Trump administration turns to AI to screen civil rights complaints\nThe U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school.\nThe U.S. Education Department is outsourcing tasks previously done by federal lawyers to contractors, including one that will use AI to screen complaints about discrimination at school. n.pr/4CVPUqs\n出典: NPR https://n.pr/4CVPUqs",
+    "topic": "tech",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 0.0,
+      "recency": 1.86,
+      "social": 3.98,
+      "total": 6.84,
+      "keywords": 1.0,
+      "rank_score": 7.14,
+      "engagement": {
+        "reactions": 3.1,
+        "likes": 5.53,
+        "total": 8.63
+      },
+      "final": 15.77
+    },
+    "social_uri": "at://did:plc:ln72v57ivz2g46uqf4xxqiuh/app.bsky.feed.post/3n4f5w3dcw42i",
+    "social_count": 144,
+    "related_social_uris": []
+  },
+  "script": {
+    "hook": "教育省が差別苦情の審査にAI導入",
+    "news_points": [
+      "米教育省が業務を外部の業者に委託している",
+      "学校での差別に関する苦情の審査にAIが使われる予定",
+      "これまで連邦弁護士が担っていた業務の一部が移行される"
+    ],
+    "key_figure": null,
+    "reactions": [
+      {
+        "id": "bsky:3n4fb3b7y7k2i",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Telling about the politics of AI that its initial rollout in the federal government was to weaken civil rights.",
+        "url": "https://bsky.app/profile/iansociologo.bsky.social/post/3n4fb3b7y7k2i",
+        "author": "iansociologo.bsky.social",
+        "posted_at": "2026-12-11T11:11:54.188Z",
+        "fetched_at": "2026-12-11T12:52:15.311620+00:00",
+        "translation_ja": "政府におけるAIの最初の導入が公民権を弱めることだったというのは、AIの政治性を物語っている。",
+        "stance": "negative",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 17,
+        "point": "公民権への懸念",
+        "strong": true,
+        "related": false
+      },
+      {
+        "id": "bsky:3n4falk35nk2d",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "And I am willing to bet these private market AIs are going to cost more than the in-house Gov't hired lawyers that got fired. /rage",
+        "url": "https://bsky.app/profile/paulwartenberg.bsky.social/post/3n4falk35nk2d",
+        "author": "paulwartenberg.bsky.social",
+        "posted_at": "2026-12-11T11:03:06.599Z",
+        "fetched_at": "2026-12-11T12:52:15.311612+00:00",
+        "translation_ja": "解雇された政府直属の弁護士よりも、この民間市場のAIの方が出るお金が高くつくと賭けてもいい。",
+        "stance": "negative",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 9,
+        "point": "費用の妥当性",
+        "strong": false,
+        "related": false
+      },
+      {
+        "id": "bsky:3n4fd5ykt4s26",
+        "platform": "bluesky",
+        "lang": "en",
+        "side": "overseas",
+        "text": "Let me guess, AI will scan for the words diversity, equity, and inclusion, then toss the complaints out.",
+        "url": "https://bsky.app/profile/galegreenoak.bsky.social/post/3n4fd5ykt4s26",
+        "author": "galegreenoak.bsky.social",
+        "posted_at": "2026-12-11T11:49:13.247Z",
+        "fetched_at": "2026-12-11T12:52:15.311563+00:00",
+        "translation_ja": "当ててみせよう。AIが「多様性」「公平性」「包摂」という言葉をスキャンして、苦情をポイと捨てるんだろ。",
+        "stance": "negative",
+        "context_ok": true,
+        "highlights": [],
+        "engagement": 5,
+        "point": "審査の公平性",
+        "strong": true,
+        "related": false
+      }
+    ],
+    "summary_line": "海外では公民権への影響や審査の公平性、費用の妥当性に懸念の声が上がっている",
+    "title": "米教育省が差別苦情の審査にAI導入、海外での反応は",
+    "confidence": 0.95,
+    "usable": true,
+    "skip_reason": "",
+    "category": "行政・AI",
+    "impact": "行政手続きの効率化と公平性をめぐり、今後の対応が注目されている",
+    "thumb_text": "差別苦情の審査にAI導入",
+    "thumb_style": "analysis",
+    "point_summaries": [
+      {
+        "point": "公民権への懸念",
+        "line": "AIの導入によって公民権が弱まるのではないかという不安の声が複数寄せられている"
+      },
+      {
+        "point": "費用の妥当性",
+        "line": "外部委託やAIの導入がかえって費用を押し上げるのではないかとの指摘がある"
+      },
+      {
+        "point": "審査の公平性",
+        "line": "特定の言葉を基準にして苦情が適切に扱われなくなるのではないかと懸念されている"
+      }
+    ],
+    "subject_en": "U.S. Department of Education",
+    "thumb_lead": "米教育省",
+    "thumb_quotes": []
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": true,
+      "detail": "日本0件 / 海外3件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "3件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.95"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    },
+    {
+      "name": "品質: 題材と反応の一致",
+      "passed": true,
+      "detail": "95/100点（合格70） 反応はニュース内容（AIによる差別苦情審査の外部委託）に対して適切であり、論点（公民権への懸念、費用の妥当性、審査の公平性）も中身とよく噛み合っている。"
+    },
+    {
+      "name": "品質: 誤字・不自然な表現",
+      "passed": true,
+      "detail": "100/100点（合格60） 重大0件・軽微0件"
+    },
+    {
+      "name": "品質: サムネ文字とニュースの一致",
+      "passed": true,
+      "detail": "100/100点（合格70） タイトル、サムネの文字ともに出典の事実（米教育省が差別苦情の審査にAIを導入する件）を正確に表しており、誤解を招く要素はない。"
+    },
+    {
+      "name": "画像の権利",
+      "passed": true,
+      "detail": "3枚（CC BY 4.0, Public domain）"
+    },
+    {
+      "name": "尺（暴走防止の上限）",
+      "passed": true,
+      "detail": "71.6秒"
+    },
+    {
+      "name": "品質: 字幕の崩れ",
+      "passed": true,
+      "detail": "100/100点（合格70）"
+    },
+    {
+      "name": "品質: 声の崩れ",
+      "passed": true,
+      "detail": "100/100点（合格70）"
+    },
+    {
+      "name": "音声",
+      "passed": true,
+      "detail": "VOICEVOX"
+    }
+  ],
+  "status": "uploaded",
+  "skip_reason": "",
+  "video_path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-11T214717/video.mp4",
+  "youtube_video_id": "MXqw5Ct9ONg",
+  "thumbnail_path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-11T214717/thumbnail.png",
+  "thumbnail_note": "設定済み",
+  "thumbnail_theme": "plain/gradient/navy",
+  "description": "海外では公民権への影響や審査の公平性、費用の妥当性に懸念の声が上がっている\n行政手続きの効率化と公平性をめぐり、今後の対応が注目されている\n\n■ニュースの出典\nNPR（Bluesky公式アカウント）: https://n.pr/4CVPUqs\n\n■紹介した反応（引用元）\n1. [海外] https://bsky.app/profile/iansociologo.bsky.social/post/3n4fb3b7y7k2i\n2. [海外] https://bsky.app/profile/paulwartenberg.bsky.social/post/3n4falk35nk2d\n3. [海外] https://bsky.app/profile/galegreenoak.bsky.social/post/3n4fd5ykt4s26\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星、VOICEVOX:WhiteCUL、VOICEVOX:春日部つむぎ、VOICEVOX:冥鳴ひまり\n\n■画像\n・Donald Trump III 2025.jpg / DHSgov / Public domain / https://commons.wikimedia.org/wiki/File:Donald_Trump_III_2025.jpg\n・Dept of Education missing letters Washington DC 2026-03-15 08-05-07 1.jpg / G. Edward Johnson / CC BY 4.0 / https://commons.wikimedia.org/wiki/File:Dept_of_Education_missing_letters_Washington_DC_2026-03-15_08-05-07_1.jpg\n・Rock formation in the Atacama Desert.jpg / Lisa Germany/ESO / CC BY 4.0 / https://commons.wikimedia.org/wiki/File:Rock_formation_in_the_Atacama_Desert.jpg\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #行政AI #海外の反応",
+  "candidates": [
+    {
+      "id": "bsky:3n4f5xfawf22g",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "*stares directly at the camera*",
+      "url": "https://bsky.app/profile/chadstanton.blacksky.app/post/3n4f5xfawf22g",
+      "author": "chadstanton.blacksky.app",
+      "posted_at": "2026-12-11T10:16:02.972Z",
+      "fetched_at": "2026-12-11T12:52:15.311634+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 92,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fb3b7y7k2i",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Telling about the politics of AI that its initial rollout in the federal government was to weaken civil rights.",
+      "url": "https://bsky.app/profile/iansociologo.bsky.social/post/3n4fb3b7y7k2i",
+      "author": "iansociologo.bsky.social",
+      "posted_at": "2026-12-11T11:11:54.188Z",
+      "fetched_at": "2026-12-11T12:52:15.311620+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 17,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4falk35nk2d",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "And I am willing to bet these private market AIs are going to cost more than the in-house Gov't hired lawyers that got fired. /rage",
+      "url": "https://bsky.app/profile/paulwartenberg.bsky.social/post/3n4falk35nk2d",
+      "author": "paulwartenberg.bsky.social",
+      "posted_at": "2026-12-11T11:03:06.599Z",
+      "fetched_at": "2026-12-11T12:52:15.311612+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 9,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4f7awesvc2o",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "It will be just like health care where private companies make profits by denying your claims.",
+      "url": "https://bsky.app/profile/river-fog.bsky.social/post/3n4f7awesvc2o",
+      "author": "river-fog.bsky.social",
+      "posted_at": "2026-12-11T10:39:16.656Z",
+      "fetched_at": "2026-12-11T12:52:15.311541+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 8,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fd5ykt4s26",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Let me guess, AI will scan for the words diversity, equity, and inclusion, then toss the complaints out.",
+      "url": "https://bsky.app/profile/galegreenoak.bsky.social/post/3n4fd5ykt4s26",
+      "author": "galegreenoak.bsky.social",
+      "posted_at": "2026-12-11T11:49:13.247Z",
+      "fetched_at": "2026-12-11T12:52:15.311563+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 5,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4ffqp37h22s",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Unless the complainant is white and male",
+      "url": "https://bsky.app/profile/alisonola.bsky.social/post/3n4ffqp37h22s",
+      "author": "alisonola.bsky.social",
+      "posted_at": "2026-12-11T12:35:28.323Z",
+      "fetched_at": "2026-12-11T12:52:15.311569+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fdozfjbs2i",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "It's as if the Education Department outsourced learning from mistakes.",
+      "url": "https://bsky.app/profile/olivop.bsky.social/post/3n4fdozfjbs2i",
+      "author": "olivop.bsky.social",
+      "posted_at": "2026-12-11T11:58:44.556Z",
+      "fetched_at": "2026-12-11T12:52:15.311573+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fejkw2kk2u",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "It will all be torn up soon. Everything this corrupt administration has done will be reversed!",
+      "url": "https://bsky.app/profile/michaelismad.bsky.social/post/3n4fejkw2kk2u",
+      "author": "michaelismad.bsky.social",
+      "posted_at": "2026-12-11T12:13:35.339Z",
+      "fetched_at": "2026-12-11T12:52:15.311577+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4f7gzxrys2w",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Stupid is as stupid does...",
+      "url": "https://bsky.app/profile/irony-enthusiast.bsky.social/post/3n4f7gzxrys2w",
+      "author": "irony-enthusiast.bsky.social",
+      "posted_at": "2026-12-11T10:42:41.752Z",
+      "fetched_at": "2026-12-11T12:52:15.311582+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4f6z67vjc2z",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "AI is racist. It was built by white men.",
+      "url": "https://bsky.app/profile/farmerg.bsky.social/post/3n4f6z67vjc2z",
+      "author": "farmerg.bsky.social",
+      "posted_at": "2026-12-11T10:34:56.447Z",
+      "fetched_at": "2026-12-11T12:52:15.311631+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4feygp3q22y",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Because nobody wants to READ them, let alone Act on them. Astounding.",
+      "url": "https://bsky.app/profile/velvethydrangea.bsky.social/post/3n4feygp3q22y",
+      "author": "velvethydrangea.bsky.social",
+      "posted_at": "2026-12-11T12:21:54.231Z",
+      "fetched_at": "2026-12-11T12:52:15.311585+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fdvvadk22h",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "In light of who runs the department and how cruel the policies are, every announcement feels like education is getting beat to death in a ring. If only it was just for show.",
+      "url": "https://bsky.app/profile/spaldy.bsky.social/post/3n4fdvvadk22h",
+      "author": "spaldy.bsky.social",
+      "posted_at": "2026-12-11T12:02:35.068Z",
+      "fetched_at": "2026-12-11T12:52:15.311617+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fah5ux2k2z",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Almost like our RIF notice was full of complete fabrications…",
+      "url": "https://bsky.app/profile/affidavitbowie.bsky.social/post/3n4fah5ux2k2z",
+      "author": "affidavitbowie.bsky.social",
+      "posted_at": "2026-12-11T11:00:39.591Z",
+      "fetched_at": "2026-12-11T12:52:15.311624+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fdhz45is2v",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "“The shift follows the decimation of the Education Department's civil rights arm last year, at the same time that thousands of complaints filed with the office were piling up.”",
+      "url": "https://bsky.app/profile/hypervisible.blacksky.app/post/3n4fdhz45is2v",
+      "author": "hypervisible.blacksky.app",
+      "posted_at": "2026-12-11T11:54:49.358Z",
+      "fetched_at": "2026-12-11T12:52:15.624345+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 41,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4de4drmwo2a",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Education Dept. strips American Bar Association’s ability to oversee law schools",
+      "url": "https://bsky.app/profile/billspaced.com/post/3n4de4drmwo2a",
+      "author": "billspaced.com",
+      "posted_at": "2026-12-10T17:00:51.546Z",
+      "fetched_at": "2026-12-11T12:52:15.983809+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 1,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4d4jpc7ua2v",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Is the federal government making it easier to hide workplace discrimination? With @@realDonaldTrump moving to end demographic data collection, the future of civil rights is under the lens. #BlackSky",
+      "url": "https://bsky.app/profile/blackpressusa.bsky.social/post/3n4d4jpc7ua2v",
+      "author": "blackpressusa.bsky.social",
+      "posted_at": "2026-12-10T14:45:10.455Z",
+      "fetched_at": "2026-12-11T12:52:16.460466+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    }
+  ],
+  "assets": [
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-11T214717/person_ccd7defd3f.jpg",
+      "kind": "photo",
+      "title": "Donald Trump III 2025.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Donald_Trump_III_2025.jpg",
+      "author": "DHSgov",
+      "license": "Public domain",
+      "license_url": "",
+      "famous": false,
+      "subject": false
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-11T214717/asset_f347bffd46.jpg",
+      "kind": "photo",
+      "title": "Dept of Education missing letters Washington DC 2026-03-15 08-05-07 1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dept_of_Education_missing_letters_Washington_DC_2026-03-15_08-05-07_1.jpg",
+      "author": "G. Edward Johnson",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "famous": false,
+      "subject": false
+    },
+    {
+      "path": "/home/runner/work/keizai-shorts/keizai-shorts/out/2026-12-11T214717/asset_d12e9d7cde.jpg",
+      "kind": "photo",
+      "title": "Rock formation in the Atacama Desert.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rock_formation_in_the_Atacama_Desert.jpg",
+      "author": "Lisa Germany/ESO",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "famous": false,
+      "subject": false
+    }
+  ],
+  "audio": {
+    "style": "pop",
+    "bpm": 140,
+    "key": "F",
+    "progression": [
+      0,
+      5,
+      7,
+      0,
+      0,
+      5,
+      7,
+      7
+    ],
+    "source": "generated-in-repo (CC0)",
+    "bgm_volume": 0.16
+  },
+  "topic": "tech"
+}
