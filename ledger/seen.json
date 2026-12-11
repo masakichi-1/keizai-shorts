@@ -132,10 +132,10 @@
     "updated_at": "2026-12-07T13:59:22.797056+00:00"
   },
   "bn-2c167aba83": {
-    "attempts": 1,
-    "last_run": "2026-12-11T064641",
-    "status": "skipped",
-    "updated_at": "2026-12-10T21:51:09.792972+00:00"
+    "attempts": 2,
+    "last_run": "2026-12-11T114722",
+    "status": "uploaded",
+    "updated_at": "2026-12-11T02:52:30.010224+00:00"
   },
   "bn-30791de5ec": {
     "attempts": 2,
