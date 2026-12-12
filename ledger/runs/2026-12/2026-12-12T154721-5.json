@@ -1,0 +1,221 @@
+{
+  "run_id": "2026-12-12T154721",
+  "mode": "private",
+  "news": {
+    "id": "bn-0060f314e6",
+    "title": "SoftBank bought and then quickly sold a data-center company after becoming concerned about its potential connections to former Megaspeed executive Alice Huang",
+    "summary": "Nvidia CEO Jensen Huang had talked up the firm, SkyVault, to SoftBank’s Masayoshi Son.",
+    "url": "https://on.wsj.com/4jKi0fw",
+    "source_name": "The Wall Street Journal（Bluesky公式アカウント）",
+    "region": "overseas",
+    "published_at": "2026-12-12T04:41:26.222489+00:00",
+    "source_kind": "press",
+    "body_text": "SoftBank bought and then quickly sold a data-center company after becoming concerned about its potential connections to former Megaspeed executive Alice Huang\nNvidia CEO Jensen Huang had talked up the firm, SkyVault, to SoftBank’s Masayoshi Son.\nNvidia CEO Jensen Huang had talked up the firm, SkyVault, to SoftBank’s Masayoshi Son. on.wsj.com/4jKi0fw\n出典: The Wall Street Journal https://on.wsj.com/4jKi0fw",
+    "topic": "corporate",
+    "attention": {
+      "outlets": 1.0,
+      "cross_sources": 0.0,
+      "hn": 3.0,
+      "recency": 1.88,
+      "social": 2.22,
+      "total": 8.1,
+      "keywords": 1.0,
+      "rank_score": 8.4,
+      "engagement": {
+        "reactions": 0.9,
+        "likes": 6.13,
+        "total": 7.03
+      },
+      "final": 15.43
+    },
+    "social_uri": "at://did:plc:i3fhjvvkbmirhyu4aeihhrnv/app.bsky.feed.post/3n4h3pycugx2u",
+    "social_count": 15,
+    "related_social_uris": [
+      "at://did:plc:jbvnehrrdqoulco4rf5gxg5r/app.bsky.feed.post/3n4hcn7szrg27"
+    ]
+  },
+  "script": {
+    "hook": "ソフトバンクが買収後に即売却",
+    "news_points": [
+      "ソフトバンクがデータセンター企業を買収したものの、直後に売却した。",
+      "元メガスピード幹部のアリス・ファン氏との繋がりに対する懸念が理由とされる。",
+      "エヌビディアのジェンスン・ファンCEOがソフトバンクの孫正義氏に同社を紹介していた。"
+    ],
+    "key_figure": null,
+    "reactions": [],
+    "summary_line": "ソフトバンクのデータセンター企業買収と即時売却を巡る報道",
+    "title": "ソフトバンクが買収したデータセンター企業を即売却",
+    "confidence": 0.3,
+    "usable": false,
+    "skip_reason": "反応の候補数が少なく、本題に対する有意義な議論が不足しているため",
+    "category": "企業買収",
+    "impact": "",
+    "thumb_text": "ソフトバンクが即売却",
+    "thumb_style": "analysis",
+    "point_summaries": [],
+    "subject_en": "SoftBank",
+    "thumb_lead": "データセンター企業",
+    "thumb_quotes": []
+  },
+  "gates": [
+    {
+      "name": "LLMの自己判定",
+      "passed": false,
+      "detail": "反応の候補数が少なく、本題に対する有意義な議論が不足しているため"
+    },
+    {
+      "name": "ソース許可リスト",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "反応の件数・配分",
+      "passed": false,
+      "detail": "どちらの反応も3件未満: 日本0件 / 海外0件"
+    },
+    {
+      "name": "出典・原文の保持",
+      "passed": true,
+      "detail": "0件すべて原文・URL・取得時刻あり"
+    },
+    {
+      "name": "引用の改変なし",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "文脈の確認",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "数値の照合",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "投資助言の禁止",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "未確定情報の扱い",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "影響の一言（断定なし）",
+      "passed": true,
+      "detail": "なし"
+    },
+    {
+      "name": "文字数",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "LLMファクトチェック",
+      "passed": true,
+      "detail": "confidence 0.8"
+    },
+    {
+      "name": "免責表示",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "公開モード",
+      "passed": true,
+      "detail": "private"
+    }
+  ],
+  "status": "skipped",
+  "skip_reason": "LLMの自己判定: 反応の候補数が少なく、本題に対する有意義な議論が不足しているため / 反応の件数・配分: どちらの反応も3件未満: 日本0件 / 海外0件",
+  "video_path": "",
+  "youtube_video_id": "",
+  "thumbnail_path": "",
+  "thumbnail_note": "",
+  "thumbnail_theme": "",
+  "description": "ソフトバンクのデータセンター企業買収と即時売却を巡る報道\n\n■ニュースの出典\nThe Wall Street Journal（Bluesky公式アカウント）: https://on.wsj.com/4jKi0fw\n\n■紹介した反応（引用元）\n\n■この動画について\nニュースの要約・翻訳・構成にAIを使い、出典との自動照合を経て公開しています。反応は公開投稿から短く引用し、翻訳には原文を併記しています。\n音声: VOICEVOX:青山龍星\n\n■注意事項・著作権について\n・この動画は、経済ニュースとそれに対する反応を紹介・解説するものです。\n・ニュース記事の文章や写真は使わず、内容を独自に要約しています。記事の著作権は各報道機関・発表元に帰属します（出典は上に記載）。\n・紹介した反応は公開投稿の一部を引用したもので、世論全体を代表するものではありません。各投稿の著作権は投稿者に帰属し、内容は投稿者の意見であって当チャンネルの見解ではありません。\n・翻訳は意味を変えないように行っていますが、正確な内容は原文（上記リンク）をご確認ください。\n・ご自身の投稿の掲載をやめてほしい場合や、内容の誤りに気づいた場合は、コメントでお知らせください。確認のうえ削除・訂正します。\n・利用規約: https://masakichi-1.github.io/keizai-shorts-site/terms.html\n\n※本動画は情報提供を目的としたもので、特定の金融商品の売買を勧めるものではありません。投資判断はご自身の責任で行ってください。内容の正確性は保証しません。\n\n#経済ニュース #企業買収",
+  "candidates": [
+    {
+      "id": "bsky:3n4feylizj22l",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "\"Go ask Alice, I think she knows\" 😜\n\npca.st/lwbggpzd",
+      "url": "https://bsky.app/profile/foreignsubstance.bsky.social/post/3n4feylizj22l",
+      "author": "foreignsubstance.bsky.social",
+      "posted_at": "2026-12-11T12:21:59.276Z",
+      "fetched_at": "2026-12-12T06:51:15.733995+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 2,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4fni5ltvk2y",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "Better Offline | Monologue: Did SoftBank Work With Alice Huang?\nomny.fm/shows/better...\n\nEd Zitron on links between SoftBank, SkyVault, Alice Huang and the Stargate data center project.",
+      "url": "https://bsky.app/profile/yunod.sustainabletranslator.scot/post/3n4fni5ltvk2y",
+      "author": "yunod.sustainabletranslator.scot",
+      "posted_at": "2026-12-11T14:53:51.494Z",
+      "fetched_at": "2026-12-12T06:51:15.733998+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4h4olpamy2u",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "SoftBank exits data-center startup over possible Alice Huang association\n\n#stocks #SoftBank #AliceHuang",
+      "url": "https://bsky.app/profile/raydn.us/post/3n4h4olpamy2u",
+      "author": "raydn.us",
+      "posted_at": "2026-12-12T04:58:32.835Z",
+      "fetched_at": "2026-12-12T06:51:15.734005+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    },
+    {
+      "id": "bsky:3n4h7hlsyzn2u",
+      "platform": "bluesky",
+      "lang": "en",
+      "side": "overseas",
+      "text": "SoftBank sold its data centre startup SkyVault amid reports of a possible link to Alice Huang. The sale was reported by the Wall Street Journal.\n\nSource: CNA",
+      "url": "https://bsky.app/profile/sipirtu.com/post/3n4h7hlsyzn2u",
+      "author": "sipirtu.com",
+      "posted_at": "2026-12-12T05:48:19.628Z",
+      "fetched_at": "2026-12-12T06:51:15.734012+00:00",
+      "translation_ja": "",
+      "stance": "",
+      "context_ok": true,
+      "highlights": [],
+      "engagement": 0,
+      "point": "",
+      "strong": false,
+      "related": false
+    }
+  ],
+  "assets": [],
+  "audio": {},
+  "topic": "corporate"
+}
